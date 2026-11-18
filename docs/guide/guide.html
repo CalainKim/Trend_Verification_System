@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Trend Monitor 사용 가이드</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    color: #1a1d22; font-size: 10.5pt; line-height: 1.7; margin: 0;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .eyebrow { display: flex; align-items: center; gap: 8px; color: #5d6066; font-size: 10pt; margin-bottom: 6px; }
+  .dots { display: inline-flex; gap: 3px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  h1 { font-size: 26pt; margin: 0 0 10px; letter-spacing: -0.5px; }
+  .lead { font-size: 11.5pt; margin: 0 0 18px; color: #2a2d33; }
+  .box { background: #f4f3ef; border-radius: 14px; padding: 16px 20px; margin: 0 0 18px; }
+  .box .url { font-family: "SF Mono", Menlo, monospace; font-size: 12.5pt; font-weight: 600; margin-bottom: 8px; }
+  .box ul { margin: 0; padding-left: 18px; color: #3d4147; }
+  .box li { margin: 2px 0; }
+  .pw { font-family: "SF Mono", Menlo, monospace; background: #fff; border: 1px solid #ddd9d0; border-radius: 6px; padding: 1px 7px; font-weight: 600; color: #1a1d22; }
+  h2 { font-size: 15pt; margin: 26px 0 10px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 16px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul.l { margin: 0 0 8px; padding-left: 18px; }
+  ul.l li { margin: 3px 0; }
+  ul.l li ul { padding-left: 16px; color: #5d6066; }
+  b { font-weight: 700; }
+  .muted { color: #5d6066; }
+  figure { margin: 12px 0 16px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 92mm; width: auto; border: 1px solid #e3e1db; border-radius: 10px; }
+  figure.half img { max-height: 70mm; }
+  figcaption { font-size: 9pt; color: #5d6066; margin-top: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.8pt; break-inside: avoid; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e3e1db; vertical-align: top; }
+  th { background: #f4f3ef; font-weight: 700; }
+  .flow { background: #f4f3ef; border-radius: 12px; padding: 12px 16px; font-size: 10pt; margin: 8px 0 12px; break-inside: avoid; }
+  .flow .row { display: flex; gap: 10px; align-items: baseline; margin: 3px 0; }
+  .flow .k { min-width: 74px; font-weight: 700; }
+  ol.steps { padding-left: 20px; margin: 0 0 8px; }
+  ol.steps li { margin: 5px 0; }
+  .tag { display: inline-block; font-size: 8.5pt; padding: 0 7px; border-radius: 999px; background: #e8e6df; color: #3d4147; margin-left: 4px; }
+  .break { break-before: page; }
+</style>
+</head>
+<body>
+
+<div class="eyebrow"><span class="dots"><i style="background:#1a1d22"></i><i style="background:#c9c5ba"></i></span>사용 가이드</div>
+<h1>Trend Monitor</h1>
+<p class="lead">29CM, 코오롱몰, 하이버 판매 순위와 네이버, 구글 검색량을 매일 모아, 순위가 갑자기 오른 상품이 오래 갈 흐름인지 며칠 뒤 사라질 반짝 상승인지를 판정하고 그 판정을 과거 자료로 검증하는 웹 서비스입니다.</p>
+
+<div class="box">
+  <div class="url">https://trend-monitor.pages.dev</div>
+  <ul>
+    <li>비밀번호 <span class="pw">trendcheck-test</span> (소개 화면은 비밀번호 없이 열람)</li>
+    <li>한 번 들어오면 같은 브라우저에서 7일 동안 다시 묻지 않음</li>
+    <li>화면의 숫자는 실제 수집 자료, 이번 판은 11월 17일 확인 기준</li>
+    <li>PC 브라우저 권장, 휴대폰에서는 홈 화면에 앱처럼 설치 가능</li>
+  </ul>
+</div>
+
+<figure><img src="1-landing.jpg" alt="소개 화면"><figcaption>소개 화면. 누구나 볼 수 있다</figcaption></figure>
+
+<h2>1. 들어가는 법</h2>
+<ol class="steps">
+  <li>소개 화면에서 <b>Open Trend Monitor</b>를 누릅니다.</li>
+  <li>로그인 화면에서 비밀번호 <span class="pw">trendcheck-test</span>를 넣습니다.</li>
+  <li>Trend Monitor 화면이 열립니다. 로그인 화면 아래에서 각 화면을 미리 볼 수도 있습니다.</li>
+</ol>
+<figure class="half"><img src="2-login.jpg" alt="로그인 화면"><figcaption>로그인 화면</figcaption></figure>
+
+<h2>2. 화면 구성</h2>
+<table>
+  <tr><th style="width:30%">화면</th><th>보여 주는 것</th></tr>
+  <tr><td><b>Weekly overview</b><br><span class="muted">유형과 상품</span></td><td>이번 주 상의 유형(후드, 맨투맨 등)별 순위와 점수, 1위 유형의 추이</td></tr>
+  <tr><td><b>Trends now</b><br><span class="muted">지금 유행</span></td><td>카테고리를 넘어 공통으로 뜨는 속성(소재, 핏, 무늬)</td></tr>
+  <tr><td><b>Rising items</b><br><span class="muted">급상승 상품</span></td><td>10계단 이상 오른 상품과 새로 들어온 상품, 거르기 결과</td></tr>
+  <tr><td><b>Verification log</b><br><span class="muted">검증 기록</span></td><td>일주일 전 판정한 상품이 실제로 남았는지, 판정의 채점 결과</td></tr>
+  <tr><td><b>Weekly brief</b><br><span class="muted">주간 요약</span></td><td>보고용 요약 문장과 CSV 내려받기</td></tr>
+  <tr><td><b>심층 검증 버튼</b></td><td>AI 가 상품이나 유형 하나를 단계별로 검증하고 보고서를 씀</td></tr>
+</table>
+
+<h2>3. 이번 주 개요</h2>
+<ul class="l">
+  <li><b>1위 유형</b>: 이번 주 가장 점수가 높은 상의 유형과 최근 몇 주 점수 추이</li>
+  <li><b>유형별 점수</b>: TOP100 안 상품 수, 순위가 오른 상품 수, 오른 브랜드 수로 매긴 점수</li>
+  <li><b>이번 주 판정</b>: 지속, 소멸, 보류로 판정한 상품 개수</li>
+</ul>
+<figure><img src="3-overview.jpg" alt="이번 주 개요"><figcaption>Weekly overview 화면 예시</figcaption></figure>
+
+<h2>4. 급상승 상품과 상품 상세</h2>
+<p>Rising items 에서 상품 하나를 누르면 상세가 열립니다.</p>
+<ul class="l">
+  <li><b>순위 변화</b>: 기준 주부터 감지 주까지 순위가 어떻게 움직였는지</li>
+  <li><b>검색 추이</b>: 같은 속성의 한국과 미국 구글 검색 흐름</li>
+  <li><b>필터 점검</b>: 우연한 상승을 거르는 확인 결과
+    <ul>
+      <li>커머스, 검색, 브랜드: 통과 여부를 표시하고 실제로 거름</li>
+      <li>할인, 해외 선행: 재기만 하고 거르지 않음(검증에서 효과가 확인되지 않음)</li>
+    </ul>
+  </li>
+  <li><b>상품 심층 검증</b>: 아래 버튼으로 AI 검증을 시작</li>
+</ul>
+<figure><img src="4-item.jpg" alt="상품 상세"><figcaption>상품 상세 예시. 판매자 상품 사진은 흐리게 처리했다</figcaption></figure>
+
+<h2>5. AI 심층 검증</h2>
+<p>상품 상세의 <b>상품 심층 검증</b>, 유형 화면의 <b>유형 심층 검증</b>을 누르면 Claude(Anthropic 의 AI)가 단계별 검증 보고서를 씁니다.</p>
+<ul class="l">
+  <li><b>AI 가 보는 것</b>: 그 주까지의 순위 흐름, 검색 흐름, 거르기 결과, 할인율 같은 근거 숫자. 이후 결과는 보지 않음</li>
+  <li><b>AI 가 내는 것</b>: 판정(지속, 소멸, 보류)과 이유, 반대 근거, 모르는 점. 근거 번호를 달아 어떤 숫자를 보고 판단했는지 추적 가능</li>
+  <li><b>여는 시간</b>: 비용 때문에 평소에는 닫아 두고 시연 때만 엽니다. 오늘은 <b>11월 18일 23:07 까지</b> 열려 있습니다</li>
+  <li><b>보안</b>: AI 호출 열쇠는 서버에만 있고 화면에는 내려가지 않음</li>
+</ul>
+
+<h2>6. 검증 기록과 판정 기준</h2>
+<p>판정은 "왜 올랐나" 대신 "일주일 뒤에도 남는가"를 봅니다. 광고로 오른 순위는 광고가 끝나면 내려가고, 그것은 밖에서도 보이기 때문입니다.</p>
+<div class="flow">
+  <div class="row"><span class="k">기준 주</span><span>11/03, 순위가 오르기 전</span></div>
+  <div class="row"><span class="k">감지 주</span><span>11/10, 순위가 오른 주</span></div>
+  <div class="row"><span class="k">확인 주</span><span>11/17, 일주일 뒤</span></div>
+  <div class="row" style="margin-top:6px"><span class="k">지속</span><span>오른 만큼의 절반 이상이 확인 주에도 남아 있음</span></div>
+  <div class="row"><span class="k">소멸</span><span>그보다 많이 내려감</span></div>
+</div>
+<p>Verification log 는 지난주에 오른 상품이 실제로 남았는지를 표로 쌓고, 판정의 채점 결과를 위에 함께 보여 줍니다.</p>
+<table>
+  <tr><th>채점 항목</th><th>결과 (정답을 가린 139건)</th></tr>
+  <tr><td>AI 가 답한 문항</td><td>95건 (나머지 44건은 근거가 모자라 보류)</td></tr>
+  <tr><td>답한 문항의 정확도</td><td>77.9%</td></tr>
+  <tr><td>무조건 "내려간다"로 찍었을 때</td><td>66.3%</td></tr>
+  <tr><td>차이</td><td>+11.6%p</td></tr>
+</table>
+<p class="muted">오른 상품의 대부분은 실제로 내려가므로 정확도는 항상 "찍었을 때"와 나란히 적습니다. 수집을 시작한 지 두 달이라 자료가 쌓이면 다시 확인합니다.</p>
+<figure><img src="5-verification-log.jpg" alt="검증 기록"><figcaption>Verification log 화면 예시</figcaption></figure>
+
+<div style="break-inside:avoid"><h2>7. 주간 요약</h2>
+<p>이번 주 숫자를 보고용 문장으로 만들어 줍니다. 복사해서 메신저에 붙이거나 CSV 로 내려받습니다.</p>
+<figure><img src="6-weekly-brief.jpg" alt="주간 요약"><figcaption>Weekly brief 화면 예시</figcaption></figure></div>
+
+<h2>8. 자료 출처</h2>
+<table>
+  <tr><th style="width:30%">채널</th><th>모으는 것</th><th style="width:22%">수집</th></tr>
+  <tr><td>29CM 판매 순위</td><td>순위, 가격, 할인율, 리뷰 수</td><td>9/6 부터 매일 2회</td></tr>
+  <tr><td>코오롱몰 베스트</td><td>순위, 좋아요 수, 자사 브랜드 여부</td><td>11/5 부터 매일 2회</td></tr>
+  <tr><td>하이버 실시간 랭킹</td><td>순위, 브랜드</td><td>11/5 부터 매일 2회</td></tr>
+  <tr><td>구글 트렌드</td><td>주간 검색 지수(한국, 미국 등)</td><td>2021년부터</td></tr>
+  <tr><td>네이버 데이터랩, 쇼핑인사이트</td><td>검색어 트렌드, 분야별 클릭 지수</td><td>2021년부터</td></tr>
+</table>
+<p class="muted">29CM 와 무신사는 같은 계열로 보아 "여러 곳에서 함께 올랐다"를 셀 때 하나로 칩니다. 무신사 랭킹은 사이트 수집 규칙을 지켜 모으지 않습니다.</p>
+
+<h2>9. 써 보기</h2>
+<ol class="steps">
+  <li>소개 화면에서 <b>Open Trend Monitor</b> → 비밀번호 <span class="pw">trendcheck-test</span></li>
+  <li><b>Weekly overview</b> 에서 이번 주 1위 유형과 점수 추이 확인</li>
+  <li><b>Rising items</b> 에서 상품 하나를 눌러 순위 변화, 검색 추이, 필터 점검 확인</li>
+  <li>상품 상세 아래 <b>상품 심층 검증</b> → AI 보고서에서 판정, 이유, 반대 근거 확인<span class="tag">오늘 23:07 까지</span></li>
+  <li><b>Verification log</b> 에서 지난 판정이 실제로 맞았는지와 채점 결과 확인</li>
+  <li><b>Weekly brief</b> 에서 요약 문장 복사 또는 CSV 내려받기</li>
+</ol>
+
+<h2>10. 알아 둘 점</h2>
+<ul class="l">
+  <li><b>분석 범위는 상의</b>: 하의, 아우터, 신발도 모으고 있지만 판정은 상의만 합니다</li>
+  <li><b>판정은 보조 도구</b>: AI 판정은 사람의 판단을 돕는 근거이며, 최종 결정은 사람이 합니다</li>
+  <li><b>계절 효과</b>: 작년 같은 시기의 쇼핑몰 순위가 없어, 계절 때문에 오른 것과 유행을 아직 완전히 가리지 못합니다</li>
+  <li><b>설명 문서</b>: 구조와 판정 방법의 자세한 설명은 github.com/CalainKim/Trend_Verification_System 에 있습니다</li>
+</ul>
+
+</body>
+</html>

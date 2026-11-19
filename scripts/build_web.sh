@@ -57,6 +57,10 @@ mkdir -p "$WORK"
     --assets design/runtime --relay -o "$OUT/app/index.html"
 # 랜딩과 같은 무신사 색감. 원본은 다시 받아오는 파일이라 여기서 덧씌운다
 ./.venv/bin/python scripts/apply_monitor_theme.py "$OUT/app/index.html"
+# 수집 대상 쇼핑몰과 검색 서비스 이름을 일반 이름으로 바꾼다. 남으면 멈춘다 (2026-11-19 무신사 피드백)
+./.venv/bin/python scripts/anonymize_web.py "$OUT/app/index.html"
+# 이번 주 신호를 가상 셀러의 상품과 재고에 맞춰 행동을 제안하는 화면 (/app/actions/)
+./.venv/bin/python scripts/build_actions.py -o "$OUT/app/actions/index.html" --link "$OUT/app/index.html"
 
 echo
 echo "### 1-1. 랜딩을 붙인다 (/)"
@@ -66,12 +70,13 @@ cp "$LANDING/index.html" "$OUT/index.html"
 cp "$LANDING/login.html" "$OUT/login.html"
 mkdir -p "$OUT/assets/fonts"
 cp "$LANDING/assets/musinsa-logo.png" "$OUT/assets/"
-cp -R "$LANDING/assets/brands" "$OUT/assets/brands"
 cp -R "$LANDING/assets/stack" "$OUT/assets/stack"
 # 로그인 화면 아래 "Inside Trend Monitor" 가 쓰는 실제 모니터 화면 다섯 장
 cp -R "$LANDING/assets/monitor" "$OUT/assets/monitor"
 # 홈 화면 앱(PWA). 서비스 워커는 범위가 사이트 전체가 되도록 맨 위에 둔다
 cp "$LANDING/manifest.webmanifest" "$LANDING/sw.js" "$LANDING/offline.html" "$OUT/"
+# 공개 화면에도 쇼핑몰, 검색 서비스 이름이 남지 않았는지 같은 검사를 거친다
+./.venv/bin/python scripts/anonymize_web.py "$OUT/index.html" "$OUT/login.html" "$OUT/offline.html"
 cp -R "$LANDING/assets/pwa" "$OUT/assets/pwa"
 # 서비스 워커를 브라우저가 오래 기억하면 고친 것이 늦게 퍼진다. 매번 새로 묻게 한다
 cat > "$OUT/_headers" <<'HD'

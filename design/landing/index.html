@@ -120,7 +120,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .src .mark img{display:block;width:auto}
 .src small{font-size:11px;color:var(--color-muted-soft);letter-spacing:.04em}
 .src.sm .mark{height:34px;padding:0 13px;border-radius:9px;font-size:13px}
-.w-naver{font-weight:800;font-size:13px;letter-spacing:.02em}
+.w-mark{font-weight:800;font-size:13px;letter-spacing:.02em}
 .w-gt{font-weight:500;font-size:13px}
 
 .stage{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:28px}
@@ -774,11 +774,11 @@ body{font-weight:500}
 
     <!-- 지금 수집 중인 채널. --x/--y 는 넓은 화면, --mx/--my 는 폰 위치 -->
     <div class="sources" id="sources" aria-hidden="true">
-      <div class="src" style="--x:16%;--y:28%;--mx:24%;--my:20%;--rgb:224,224,224"><span class="mark"><img src="assets/brands/29cm.svg" alt="29CM" style="height:18px"></span><small>커머스 랭킹</small></div>
-      <div class="src" style="--x:82%;--y:26%;--mx:74%;--my:16%;--rgb:214,214,214"><span class="mark"><img src="assets/brands/kolonmall.png" alt="KOLON MALL" style="height:14px"></span><small>커머스 랭킹</small></div>
-      <div class="src" style="--x:80%;--y:76%;--mx:74%;--my:78%;--rgb:158,158,158"><span class="mark"><img src="assets/brands/hiver.svg" alt="hiver" style="height:17px"></span><small>커머스 랭킹</small></div>
-      <div class="src sm" style="--x:20%;--y:74%;--mx:26%;--my:82%;--rgb:189,189,189"><span class="mark w-naver">NAVER 데이터랩</span><small>검색어</small></div>
-      <div class="src sm" style="--x:50%;--y:18%;--mx:50%;--my:30%;--rgb:36,94,255"><span class="mark w-gt">Google Trends</span><small>해외 선행</small></div>
+      <div class="src" style="--x:16%;--y:28%;--mx:24%;--my:20%;--rgb:224,224,224"><span class="mark w-mark">COMMERCE A</span><small>커머스 랭킹</small></div>
+      <div class="src" style="--x:82%;--y:26%;--mx:74%;--my:16%;--rgb:214,214,214"><span class="mark w-mark">COMMERCE B</span><small>커머스 랭킹</small></div>
+      <div class="src" style="--x:80%;--y:76%;--mx:74%;--my:78%;--rgb:158,158,158"><span class="mark w-mark">COMMERCE C</span><small>커머스 랭킹</small></div>
+      <div class="src sm" style="--x:20%;--y:74%;--mx:26%;--my:82%;--rgb:189,189,189"><span class="mark w-mark">SEARCH</span><small>국내 검색</small></div>
+      <div class="src sm" style="--x:50%;--y:18%;--mx:50%;--my:30%;--rgb:36,94,255"><span class="mark w-gt">GLOBAL SEARCH</span><small>해외 검색</small></div>
     </div>
 
     <div class="stage" aria-live="polite">
@@ -846,9 +846,9 @@ body{font-weight:500}
       <div class="sh">
         <div>
           <p class="lbl rv"><b>02</b>How it works</p>
-          <h2 class="h2 words" data-words>We don't predict trends.<br><span class="dim">유행이었는지를 검증합니다</span></h2>
+          <h2 class="h2 words" data-words>From signal to action.<br><span class="dim">검증된 신호를 다음 행동으로 잇습니다</span></h2>
         </div>
-        <p class="lead rv d2">네 단계를 차례로 거칩니다. 앞 단계를 통과한 후보만 다음 단계로 넘어갑니다.</p>
+        <p class="lead rv d2">네 단계를 차례로 거쳐 판정하고, 그 판정을 노출, 리오더, 소싱 같은 행동으로 잇습니다. 앞 단계를 통과한 후보만 다음 단계로 넘어갑니다.</p>
       </div>
 
       <!-- 네 단계: 포트폴리오 HoverExpand (Tween UI Card Hover Expand) 를 옮겼다 -->
@@ -858,13 +858,13 @@ body{font-weight:500}
           <div class="win">
             <div class="win-bar"><span><b>수집 현황</b>오늘</span><span class="ex">예시 화면</span></div>
             <div class="win-body">
-              <div class="ch" style="--c:#bdbdbd;--d:0ms"><span class="nm">네이버 데이터랩</span><span class="ty">검색</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
-              <div class="ch" style="--c:#bdbdbd;--d:70ms"><span class="nm">네이버 쇼핑인사이트</span><span class="ty">쇼핑</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
-              <div class="ch" style="--c:#9e9e9e;--d:140ms"><span class="nm">Google Trends</span><span class="ty">해외</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
+              <div class="ch" style="--c:#bdbdbd;--d:0ms"><span class="nm">국내 검색</span><span class="ty">검색</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
+              <div class="ch" style="--c:#bdbdbd;--d:70ms"><span class="nm">쇼핑 관심 지수</span><span class="ty">쇼핑</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
+              <div class="ch" style="--c:#9e9e9e;--d:140ms"><span class="nm">해외 검색</span><span class="ty">해외</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
               <div class="ch" style="--c:#d6d6d6;--d:210ms"><span class="nm">뉴스 아카이브</span><span class="ty">뉴스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
-              <div class="ch" style="--c:#e0e0e0;--d:280ms"><span class="nm"><img src="assets/brands/29cm.svg" alt="29CM"></span><span class="ty">커머스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
-              <div class="ch" style="--c:#e0e0e0;--d:350ms"><span class="nm"><img src="assets/brands/kolonmall.png" alt="KOLON MALL" style="height:9px"></span><span class="ty">커머스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
-              <div class="ch" style="--c:#e0e0e0;--d:420ms"><span class="nm"><img src="assets/brands/hiver.svg" alt="hiver" style="height:10px"></span><span class="ty">커머스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
+              <div class="ch" style="--c:#e0e0e0;--d:280ms"><span class="nm">커머스 A</span><span class="ty">커머스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
+              <div class="ch" style="--c:#e0e0e0;--d:350ms"><span class="nm">커머스 B</span><span class="ty">커머스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
+              <div class="ch" style="--c:#e0e0e0;--d:420ms"><span class="nm">커머스 C</span><span class="ty">커머스</span><svg class="spark" viewBox="0 0 100 22" preserveAspectRatio="none"></svg><time class="today"></time></div>
             </div>
           </div>
           </div>
@@ -948,7 +948,7 @@ body{font-weight:500}
           <div class="hx-txt">
             <p class="hx-l"><i></i>판정 <span>CONFIRM / HOLD / REJECT</span></p>
             <h3>확정, 보류, 기각으로<br>판정합니다</h3>
-            <p class="hx-s">판정마다 근거 문장을 남깁니다. 정답을 가린 문제지로 채점해 판정기 자체를 검증합니다.</p>
+            <p class="hx-s">판정마다 근거 문장을 남기고, 정답을 가린 문제지로 판정기 자체를 검증합니다. 여러 주 이어진 신호만 리오더와 소싱 제안으로 넘어갑니다.</p>
           </div>
           <p class="hx-n" aria-hidden="true">.04</p>
         </article>
@@ -974,7 +974,7 @@ body{font-weight:500}
           <p class="cap">검색, 쇼핑, 해외, 뉴스와 커머스 랭킹 셋을 매일 모읍니다.</p>
           <div class="viz">
             <div class="chips7">
-              <span style="--c:#bdbdbd;--d:300ms">데이터랩</span><span style="--c:#bdbdbd;--d:360ms">쇼핑인사이트</span><span style="--c:#9e9e9e;--d:420ms">Google Trends</span><span style="--c:#d6d6d6;--d:480ms">뉴스</span><span style="--c:#e0e0e0;--d:540ms">29CM</span><span style="--c:#e0e0e0;--d:600ms">코오롱몰</span><span style="--c:#e0e0e0;--d:660ms">하이버</span>
+              <span style="--c:#bdbdbd;--d:300ms">국내 검색</span><span style="--c:#bdbdbd;--d:360ms">쇼핑 지수</span><span style="--c:#9e9e9e;--d:420ms">해외 검색</span><span style="--c:#d6d6d6;--d:480ms">뉴스</span><span style="--c:#e0e0e0;--d:540ms">커머스 A</span><span style="--c:#e0e0e0;--d:600ms">커머스 B</span><span style="--c:#e0e0e0;--d:660ms">커머스 C</span>
             </div>
             <p class="note">*2026-11-05 기준</p>
           </div>
@@ -1084,8 +1084,9 @@ body{font-weight:500}
         <div class="tl">
           <div class="ev" style="--d:200ms"><time>2026.11.03</time><span class="chip">채점</span><h4>연습용 문제지를 공개했습니다</h4><p>봉인 세트 제출 횟수도 함께 기록합니다.</p></div>
           <div class="ev" style="--d:450ms"><time>2026.11.04</time><span class="chip">화면</span><h4>과거 시점으로 돌아가 맞혀 볼 수 있습니다</h4><p>결과를 가린 채 그 주의 신호만 보고 판정합니다.</p></div>
-          <div class="ev" style="--d:700ms"><time>2026.11.05</time><span class="chip">수집</span><h4>코오롱몰과 하이버를 추가했습니다</h4><p>커머스 채널이 하나에서 셋으로 늘었습니다.</p></div>
-          <div class="ev new" style="--d:950ms"><time>2026.11.05</time><span class="chip">배포</span><h4>웹 배포판을 공개했습니다</h4><p>승인된 분은 링크로 모니터에 들어오실 수 있습니다.</p></div>
+          <div class="ev" style="--d:700ms"><time>2026.11.05</time><span class="chip">수집</span><h4>커머스 채널을 둘 더 붙였습니다</h4><p>커머스 채널이 하나에서 셋으로 늘었습니다.</p></div>
+          <div class="ev" style="--d:950ms"><time>2026.11.05</time><span class="chip">배포</span><h4>웹 배포판을 공개했습니다</h4><p>승인된 분은 링크로 모니터에 들어오실 수 있습니다.</p></div>
+          <div class="ev new" style="--d:1200ms"><time>2026.11.19</time><span class="chip">화면</span><h4>이번 주 할 일을 제안합니다</h4><p>신호를 셀러의 재고에 맞춰 노출, 리오더, 소싱, 관망 가운데 하나로 잇습니다.</p></div>
         </div>
       </div>
     </div>
@@ -1102,7 +1103,7 @@ body{font-weight:500}
         <i class="ct-blob a" aria-hidden="true"></i><i class="ct-blob b" aria-hidden="true"></i>
         <div class="ct-in">
           <div>
-            <p class="ct-live"><span class="dot" aria-hidden="true"><i></i><i></i></span><b>Live</b>매일 오전 10시 수집</p>
+            <p class="ct-live"><span class="dot" aria-hidden="true"><i></i><i></i></span><b>Live</b>매일 갱신</p>
             <h2 class="h2"><span class="shimmer">Find out what's real.</span><br><span class="dim">트렌드 모니터에서<br>확인하실 수 있습니다.</span></h2>
             <p class="lead">이번 주 신호와 판정 근거를 한 화면에서 보실 수 있습니다.</p>
             <div class="acts">
@@ -1131,7 +1132,7 @@ body{font-weight:500}
   <div class="ft-top">
     <div>
       <span class="logo"><img src="assets/musinsa-logo.png" alt=""><span><small>MUSINSA</small><b>TrendCheck</b></span></span>
-      <p class="desc">흩어진 패션 신호를 모으고, 과거의 데이터만으로 진짜 트렌드였는지 판정합니다. 아주대학교 소프트웨어학과 2026-2 자기주도프로젝트, 산업체 연계 무신사.</p>
+      <p class="desc">흩어진 패션 신호에서 여러 주 이어진 진짜 신호를 골라, 노출, 리오더, 소싱 같은 다음 행동으로 잇습니다. 아주대학교 소프트웨어학과 2026-2 자기주도프로젝트, 산업체 연계 무신사.</p>
     </div>
     <nav aria-label="서비스"><h5>SERVICE</h5><a class="tlink" href="app/">Trend Monitor</a></nav>
     <nav aria-label="소개"><h5>ABOUT</h5><a class="tlink" href="#stack">Stack</a><a class="tlink" href="#what">How it works</a><a class="tlink" href="#nums">Results</a><a class="tlink" href="#rules">Principles</a><a class="tlink" href="#news">Changelog</a></nav>
@@ -1441,7 +1442,7 @@ const WALL=[['python','Python'],['claude','Claude'],['cloudflare','Cloudflare'],
   ['html5','HTML'],['css','CSS'],['github','GitHub'],['cloudflareworkers','Cloudflare Workers']];
 const GROUPS=[
   ['사용 언어',[['python','Python'],['javascript','JavaScript'],['sqlite','SQL'],['html5','HTML/CSS'],['gnubash','Bash']]],
-  ['수집과 분석',[['python','requests'],['python','BeautifulSoup'],['pandas','pandas'],['python','pytrends'],['sqlite','SQLite, sqlite-vec'],['huggingface','sentence-transformers']]],
+  ['분석',[['pandas','pandas'],['sqlite','SQLite, sqlite-vec'],['huggingface','sentence-transformers']]],
   ['판정',[['claude','Claude API'],['anthropic','Anthropic SDK']]],
   ['운영과 배포',[['githubactions','GitHub Actions'],['cloudflareworkers','Cloudflare Pages, Workers'],['pytest','pytest'],['git','Git']]],
   ['화면과 영상',[['react','React'],['blender','Blender'],['ffmpeg','ffmpeg']]],

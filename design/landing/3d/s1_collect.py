@@ -1,4 +1,4 @@
-"""01 수집: 채널 로고 타일에서 빛 구슬이 흘러나와 가운데 주황 코어로 모인다."""
+"""01 수집: 채널 타일(쇼핑몰 이름은 공개하지 않는다)에서 빛 구슬이 흘러나와 가운데 주황 코어로 모인다."""
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -17,19 +17,19 @@ area_light((0, -8, -5), (0, 0, 0), 120, 8, '#ffffff', hide_reflect=False)
 
 # 타일: 채널마다 하나. (이름, 질감, 위치, 크기 배율, 점 색, 점 비중)
 SRC_WIDE = [
-    ('29cm',   '29cm.png',      (-3.35, 0.0,  1.80), 0.85,  COL['collect'], 1.3),
-    ('kolon',  'kolonmall.png', ( 3.30, 0.0,  1.90), 0.85,  COL['verify'],  1.3),
-    ('hiver',  'hiver.png',     ( 3.30, 0.0, -1.85), 0.85,  COL['analyze'], 1.3),
-    ('naver',  'naver.png',     (-3.30, 0.0, -1.90), 0.75, COL['search'],  0.8),
-    ('google', 'google.png',    ( 0.00, 4.0,  1.80), 0.7, COL['pri'],     0.6),
+    ('29cm',   'gen_commerce_a.png',      (-3.35, 0.0,  1.80), 0.85,  COL['collect'], 1.3),
+    ('kolon',  'gen_commerce_b.png', ( 3.30, 0.0,  1.90), 0.85,  COL['verify'],  1.3),
+    ('hiver',  'gen_commerce_c.png',     ( 3.30, 0.0, -1.85), 0.85,  COL['analyze'], 1.3),
+    ('naver',  'gen_search.png',     (-3.30, 0.0, -1.90), 0.75, COL['search'],  0.8),
+    ('google', 'gen_global.png',    ( 0.00, 4.0,  1.80), 0.7, COL['pri'],     0.6),
 ]
 # 세로: 가운데 문구를 피해 위아래로 엇갈려 쌓는다
 SRC_TALL = [
-    ('29cm',   '29cm.png',      (-0.80, 0.0,  3.70), 0.8,  COL['collect'], 1.3),
-    ('kolon',  'kolonmall.png', ( 0.85, 0.0,  2.35), 0.8,  COL['verify'],  1.3),
-    ('hiver',  'hiver.png',     (-0.85, 0.0, -2.35), 0.8,  COL['analyze'], 1.3),
-    ('naver',  'naver.png',     ( 0.85, 0.0, -3.70), 0.72, COL['search'],  0.8),
-    ('google', 'google.png',    ( 1.30, 2.5,  4.10), 0.62, COL['pri'],     0.6),
+    ('29cm',   'gen_commerce_a.png',      (-0.80, 0.0,  3.70), 0.8,  COL['collect'], 1.3),
+    ('kolon',  'gen_commerce_b.png', ( 0.85, 0.0,  2.35), 0.8,  COL['verify'],  1.3),
+    ('hiver',  'gen_commerce_c.png',     (-0.85, 0.0, -2.35), 0.8,  COL['analyze'], 1.3),
+    ('naver',  'gen_search.png',     ( 0.85, 0.0, -3.70), 0.72, COL['search'],  0.8),
+    ('google', 'gen_global.png',    ( 1.30, 2.5,  4.10), 0.62, COL['pri'],     0.6),
 ]
 SRC = SRC_TALL if PORTRAIT else SRC_WIDE
 tile_mat = mat_principled('tile', '#2b2a26', rough=0.28, coat=0.9)

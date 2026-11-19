@@ -16,7 +16,7 @@ const PRECACHE = [
   // 랜딩은 처음 설치할 때 담는다. 서비스 워커는 처음 열린 화면에는 끼어들지 못한다
   '/',
   '/assets/pwa/icon-192.png',
-  '/assets/musinsa-logo.png',
+  '/assets/tc-mark.png',
 ];
 
 self.addEventListener('install', (event) => {

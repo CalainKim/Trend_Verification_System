@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MUSINSA TrendCheck</title>
+<title>TrendCheck</title>
 <meta name="description" content="흩어진 패션 신호를 모으고, 과거의 데이터만으로 진짜 트렌드였는지 판정하는 검증 시스템입니다.">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -16,7 +16,7 @@
 // 홈 화면 앱(PWA). 배포 주소에서만 등록되고, 미리보기에서 실패해도 화면에는 영향이 없다
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 </script>
-<link rel="icon" href="assets/musinsa-logo.png">
+<link rel="icon" href="assets/tc-mark.png">
 <style>
 /* 글꼴: V9 디자인 시스템의 Pretendard 를 먼저 쓰고, 없으면 CDN 으로 받는다 */
 @font-face{font-family:"Pretendard Variable";src:url("../runtime/_ds/trendcheck-design-system-f78377aa-b6bb-412f-bf41-b7913ec99fcb/assets/fonts/PretendardVariable.woff2") format("woff2-variations"),url("assets/fonts/PretendardVariable.woff2") format("woff2-variations"),url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-display:swap}
@@ -748,8 +748,8 @@ body{font-weight:500}
 <header class="hd" id="hd">
   <!-- 포트폴리오 상단 메뉴(Aceternity Navbar Menu 를 옮긴 것)의 모양: 가운데 떠 있는 유리 알약 -->
   <nav class="hd-pill" aria-label="주요 메뉴">
-    <a class="logo" href="#top" aria-label="MUSINSA TrendCheck 처음으로">
-      <img src="assets/musinsa-logo.png" alt="">
+    <a class="logo" href="#top" aria-label="TrendCheck 처음으로">
+      <img src="assets/tc-mark.png" alt="">
       <b>TrendCheck</b>
     </a>
     <div class="nav">
@@ -1131,13 +1131,13 @@ body{font-weight:500}
 <footer class="ft">
   <div class="ft-top">
     <div>
-      <span class="logo"><img src="assets/musinsa-logo.png" alt=""><span><small>MUSINSA</small><b>TrendCheck</b></span></span>
-      <p class="desc">흩어진 패션 신호에서 여러 주 이어진 진짜 신호를 골라, 노출, 리오더, 소싱 같은 다음 행동으로 잇습니다. 아주대학교 소프트웨어학과 2026-2 자기주도프로젝트, 산업체 연계 무신사.</p>
+      <span class="logo"><img src="assets/tc-mark.png" alt=""><span><small>Ajou SW</small><b>TrendCheck</b></span></span>
+      <p class="desc">흩어진 패션 신호에서 여러 주 이어진 진짜 신호를 골라, 노출, 리오더, 소싱 같은 다음 행동으로 잇습니다. 아주대학교 소프트웨어학과 2026-2 자기주도프로젝트, 산업체 연계 과제.</p>
     </div>
     <nav aria-label="서비스"><h5>SERVICE</h5><a class="tlink" href="app/">Trend Monitor</a></nav>
     <nav aria-label="소개"><h5>ABOUT</h5><a class="tlink" href="#stack">Stack</a><a class="tlink" href="#what">How it works</a><a class="tlink" href="#nums">Results</a><a class="tlink" href="#rules">Principles</a><a class="tlink" href="#news">Changelog</a></nav>
   </div>
-  <div class="ft-meta"><span>ⓒ2026 MUSINSA TrendCheck</span><span>SEOUL KST <span id="clk"></span></span></div>
+  <div class="ft-meta"><span>ⓒ2026 TrendCheck</span><span>SEOUL KST <span id="clk"></span></span></div>
   <div class="wm" aria-hidden="true"></div>
 </footer>
 

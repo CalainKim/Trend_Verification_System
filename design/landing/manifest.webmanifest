@@ -1,7 +1,7 @@
 {
-  "name": "MUSINSA TrendCheck",
+  "name": "TrendCheck",
   "short_name": "TrendCheck",
-  "description": "흩어진 패션 신호를 모으고, 과거의 데이터만으로 진짜 트렌드였는지 판정합니다.",
+  "description": "여러 주 이어진 진짜 신호를 골라 노출, 리오더, 소싱 같은 다음 행동으로 잇습니다.",
   "lang": "ko",
   "id": "/app/",
   "start_url": "/app/",

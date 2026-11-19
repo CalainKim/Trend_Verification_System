@@ -53,6 +53,16 @@ mkdir -p "$OUT/app"
 WORK="build/.web"
 mkdir -p "$WORK"
 ./.venv/bin/python scripts/patch_design.py "$SRC" -o "$WORK/patched.html"
+# 무신사 로고와 MUSINSA 글자 로고를 중립 로고(TC)로 바꾼다. 묶기 전에 해야 그림이 바뀐다
+./.venv/bin/python - "$WORK/patched.html" <<'PYLOGO'
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+for a, b in [("assets/musinsa-logo.png", "assets/tc-mark.png"),
+             ('alt="MUSINSA"', 'alt="TrendCheck"'), ("MUSINSA TrendCheck", "TrendCheck")]:
+    s = s.replace(a, b)
+open(p, "w", encoding="utf-8").write(s)
+PYLOGO
 ./.venv/bin/python scripts/bundle_design.py "$WORK/patched.html" \
     --assets design/runtime --relay -o "$OUT/app/index.html"
 # 랜딩과 같은 무신사 색감. 원본은 다시 받아오는 파일이라 여기서 덧씌운다
@@ -69,7 +79,7 @@ cp "$LANDING/index.html" "$OUT/index.html"
 # 비밀번호 입력 창. Pages 가 /login 으로 내준다
 cp "$LANDING/login.html" "$OUT/login.html"
 mkdir -p "$OUT/assets/fonts"
-cp "$LANDING/assets/musinsa-logo.png" "$OUT/assets/"
+cp "$LANDING/assets/tc-mark.png" "$OUT/assets/"
 cp -R "$LANDING/assets/stack" "$OUT/assets/stack"
 # 로그인 화면 아래 "Inside Trend Monitor" 가 쓰는 실제 모니터 화면 다섯 장
 cp -R "$LANDING/assets/monitor" "$OUT/assets/monitor"

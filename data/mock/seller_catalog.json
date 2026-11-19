@@ -1,0 +1,18 @@
+{
+  "_note": "가상 셀러 데이터다. 실제 판매자 자료가 없어 행동 제안이 어떻게 나오는지 보여 주려고 지어냈다. 숫자는 실제 매출과 무관하다.",
+  "seller": "가상 셀러 A (남녀 캐주얼, 예시)",
+  "as_of": "2026-11-19",
+  "items": [
+    {"sku": "A-BL-01", "name": "[예시] 루즈핏 코튼 블라우스 아이보리", "type": "블라우스", "price": 49000, "stock": 120, "sold_7d": 20, "lead_time_days": 14},
+    {"sku": "A-BL-02", "name": "[예시] 스트라이프 셔링 블라우스", "type": "블라우스", "price": 52000, "stock": 90, "sold_7d": 15, "lead_time_days": 14},
+    {"sku": "A-BL-03", "name": "[예시] 리본 타이 블라우스 블랙", "type": "블라우스", "price": 55000, "stock": 80, "sold_7d": 12, "lead_time_days": 14},
+    {"sku": "A-LS-01", "name": "[예시] 헤비 코튼 롱슬리브 화이트", "type": "롱슬리브", "price": 32000, "stock": 30, "sold_7d": 35, "lead_time_days": 21},
+    {"sku": "A-LS-02", "name": "[예시] 레이어드 롱슬리브 차콜", "type": "롱슬리브", "price": 34000, "stock": 18, "sold_7d": 21, "lead_time_days": 21},
+    {"sku": "A-HD-01", "name": "[예시] 기모 오버핏 후드 멜란지", "type": "후드", "price": 59000, "stock": 260, "sold_7d": 42, "lead_time_days": 21},
+    {"sku": "A-HD-02", "name": "[예시] 피그먼트 후드 집업 네이비", "type": "후드", "price": 69000, "stock": 180, "sold_7d": 30, "lead_time_days": 21},
+    {"sku": "A-SW-01", "name": "[예시] 로고 자수 맨투맨 그레이", "type": "맨투맨", "price": 45000, "stock": 70, "sold_7d": 28, "lead_time_days": 21},
+    {"sku": "A-SW-02", "name": "[예시] 스웨트 크루넥 오트밀", "type": "맨투맨", "price": 42000, "stock": 40, "sold_7d": 20, "lead_time_days": 21},
+    {"sku": "A-KN-01", "name": "[예시] 울 블렌드 라운드 니트", "type": "니트", "price": 79000, "stock": 210, "sold_7d": 9, "lead_time_days": 30},
+    {"sku": "A-KN-02", "name": "[예시] 케이블 카디건 크림", "type": "니트", "price": 89000, "stock": 150, "sold_7d": 5, "lead_time_days": 30}
+  ]
+}

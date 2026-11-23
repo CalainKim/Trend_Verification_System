@@ -1,0 +1,4 @@
+observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
+2018-10-08,2026-11-23T12:38:39+00:00,youtube,모크넥,q=코디;block=28d,upload_count,11.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""모크넥 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
+2018-10-08,2026-11-23T12:39:21+00:00,youtube,빈티지,q=코디;block=28d,upload_count,196.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""빈티지 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
+2018-10-08,2026-11-23T12:38:45+00:00,youtube,폴로셔츠,q=코디;block=28d,upload_count,44.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""폴로셔츠 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195

@@ -32,6 +32,7 @@ CHANNELS = frozenset(
         "commerce_rank",   # 29CM. 무신사 계열이라 무신사와 같은 채널이다
         "kolon_rank",      # 코오롱몰. 2026-11-05 부터
         "hiver_rank",      # 하이버(브랜디 계열). 2026-11-05 부터
+        "youtube",         # 유튜브 업로드 수 (공식 Data API). 초기 신호 포착, 2026-11-23 부터
     }
 )
 

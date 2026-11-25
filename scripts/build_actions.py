@@ -206,11 +206,14 @@ th{{background:#efede7;font-size:13px}}
 '''
 
 
-LINK = ('<a href="actions/" id="tc-actions-link" style="position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:9999;'
-        'display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;'
-        'background:rgba(22,24,28,.86);color:#fff;font:600 14px Pretendard,sans-serif;text-decoration:none;'
-        'box-shadow:0 8px 24px rgba(0,0,0,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)">'
-        '이번 주 할 일 <span aria-hidden="true">→</span></a>')
+LINK = ('<div id="tc-actions-link" style="position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:9999;'
+        'display:flex;gap:8px">'
+        + ''.join(f'<a href="{href}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;'
+                  'border-radius:999px;background:rgba(22,24,28,.86);color:#fff;font:600 14px Pretendard,sans-serif;'
+                  'text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);backdrop-filter:blur(10px);'
+                  f'-webkit-backdrop-filter:blur(10px)">{label} <span aria-hidden="true">→</span></a>'
+                  for href, label in (("signals/", "초기 신호"), ("actions/", "이번 주 할 일")))
+        + '</div>')
 
 
 def add_link(app: Path) -> bool:

@@ -1,4 +1,8 @@
 observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
 2018-10-08,2026-11-23T12:38:39+00:00,youtube,모크넥,q=코디;block=28d,upload_count,11.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""모크넥 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
 2018-10-08,2026-11-23T12:39:21+00:00,youtube,빈티지,q=코디;block=28d,upload_count,196.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""빈티지 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
+2018-10-08,2026-11-24T08:30:43+00:00,youtube,셔링,q=코디;block=28d,upload_count,39.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""셔링 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-837722c9
+2018-10-08,2026-11-25T08:30:16+00:00,youtube,스카프,q=코디;block=28d,upload_count,165.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""스카프 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-7d85378e
+2018-10-08,2026-11-25T08:31:09+00:00,youtube,컷오프,q=코디;block=28d,upload_count,0.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""컷오프 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-7d85378e
 2018-10-08,2026-11-23T12:38:45+00:00,youtube,폴로셔츠,q=코디;block=28d,upload_count,44.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""폴로셔츠 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
+2018-10-08,2026-11-24T08:31:01+00:00,youtube,핀턱,q=코디;block=28d,upload_count,20.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""핀턱 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-837722c9

@@ -1,4 +1,6 @@
 observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
 2018-04-23,2026-11-23T12:38:37+00:00,youtube,모크넥,q=코디;block=28d,upload_count,2.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""모크넥 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
 2018-04-23,2026-11-23T12:39:06+00:00,youtube,빈티지,q=코디;block=28d,upload_count,122.0,"{""block_days"": 28, ""capped"": false, ""pages"": 3, ""query"": ""빈티지 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
+2018-04-23,2026-11-24T08:30:38+00:00,youtube,셔링,q=코디;block=28d,upload_count,34.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""셔링 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-837722c9
 2018-04-23,2026-11-23T12:38:43+00:00,youtube,폴로셔츠,q=코디;block=28d,upload_count,27.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""폴로셔츠 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-011d3195
+2018-04-23,2026-11-24T08:30:57+00:00,youtube,핀턱,q=코디;block=28d,upload_count,16.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""핀턱 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-837722c9

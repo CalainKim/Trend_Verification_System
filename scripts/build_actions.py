@@ -212,7 +212,7 @@ LINK = ('<div id="tc-actions-link" style="position:fixed;left:50%;transform:tran
                   'border-radius:999px;background:rgba(22,24,28,.86);color:#fff;font:600 14px Pretendard,sans-serif;'
                   'text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);backdrop-filter:blur(10px);'
                   f'-webkit-backdrop-filter:blur(10px)">{label} <span aria-hidden="true">→</span></a>'
-                  for href, label in (("signals/", "초기 신호"), ("actions/", "이번 주 할 일")))
+                  for href, label in (("actions/", "이번 주 할 일"),))
         + '</div>')
 
 

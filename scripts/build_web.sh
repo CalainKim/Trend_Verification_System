@@ -71,10 +71,6 @@ PYLOGO
 ./.venv/bin/python scripts/anonymize_web.py "$OUT/app/index.html"
 # 이번 주 신호를 가상 셀러의 상품과 재고에 맞춰 행동을 제안하는 화면 (/app/actions/)
 ./.venv/bin/python scripts/build_actions.py -o "$OUT/app/actions/index.html" --link "$OUT/app/index.html"
-# 초기 신호 프로토타입 (/app/signals/). 지금은 예시 데이터로 된 화면 틀이다
-mkdir -p "$OUT/app/signals"
-cp design/signals/index.html "$OUT/app/signals/index.html"
-./.venv/bin/python scripts/anonymize_web.py "$OUT/app/signals/index.html"
 
 echo
 echo "### 1-1. 랜딩을 붙인다 (/)"

@@ -631,6 +631,10 @@ def main(argv=None) -> int:
     print(f"추론 {n}곳을 {MODEL}, max_tokens {MAX_TOKENS}, "
           f"effort {EFFORT} 로 교체하고 실패를 콘솔에 남김")
 
+    from patch_signals import add_signals_tab
+    src, n = add_signals_tab(src)
+    print(f"왼쪽 메뉴에 초기 신호 화면을 붙였다 ({n}곳)")
+
     args.out.write_text(src, encoding="utf-8")
     print(f"\n{args.out}")
     return 0

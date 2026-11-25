@@ -11,7 +11,7 @@ patch_design.py 가 부른다.
   첫 화면   초기 신호로 연다. 오른쪽 속성 칸은 닫힌 채로, 시작 안내 창은 띄우지 않는다
            (2026-11-25, 화면이 복잡하다는 의견)
   화면     기존 화면과 같은 제목, 타일, 카드, 줄 스타일과 디자인 시스템 색 변수만 쓴다
-  데이터   data/mock/signals.json (예시). 수집 자료가 쌓이면 같은 모양으로 바꾼다
+  데이터   data/mock/signals.json. 수집 자료가 쌓이면 같은 모양으로 바꾼다
 """
 from __future__ import annotations
 
@@ -33,27 +33,21 @@ SUB = "font-size:12px;color:var(--color-muted)"
 TEMPLATE = f"""
               <sc-if value="{{{{ pn.isSignals }}}}" hint-placeholder-val="{{{{ false }}}}">
                 <span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>
-                <span style="{SUB}">쇼핑몰 판매가 오르기 전에 바깥에서 먼저 주목받기 시작한 특징과 표현입니다. 지금은 예시 데이터이고, 수집 자료가 쌓이면 바뀝니다.</span>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
-                  <sc-for list="{{{{ sigTiles }}}}" as="t" hint-placeholder-count="4"><div data-anim="rise" data-anim-i="{{{{ $index }}}}" style="{CARD};padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--color-body)">{{{{ t.label }}}}</span><span style="font-size:26px;font-variant-numeric:tabular-nums">{{{{ t.value }}}}</span><span style="font-size:11px;color:var(--color-muted)">{{{{ t.sub }}}}</span></div></sc-for>
-                </div>
-                <section data-anim="rise" style="{CARD};display:flex;flex-direction:column">
-                  <div style="{HEAD}">전체 구조</div>
-                  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 20px 18px">
-                    <sc-for list="{{{{ sigFlow }}}}" as="f" hint-placeholder-count="5"><div style="border:1px solid var(--color-hairline);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:{{{{ f.bg }}}}"><span style="font-size:11px;color:var(--color-muted)">{{{{ f.who }}}}</span><span style="font-size:13px;font-weight:600">{{{{ f.t }}}}</span><span style="font-size:11px;color:var(--color-body)">{{{{ f.s }}}}</span></div></sc-for>
-                  </div>
-                </section>
+                <span style="{SUB}">쇼핑몰 판매가 오르기 전에 바깥에서 먼저 주목받기 시작한 특징과 표현입니다.</span>
+                <x-import component="MagicBento" from="./MagicBento.jsx" items="{{{{ sigBento }}}}" columns="{{{{ 4 }}}}" row-height="{{{{ 150 }}}}" gap="{{{{ 12 }}}}" radius="{{{{ 12 }}}}" hint-size="100%,480px"></x-import>
                 <sc-for list="{{{{ sigCards }}}}" as="c" hint-placeholder-count="4"><section data-anim="rise" data-anim-i="{{{{ $index }}}}" style="{CARD};display:flex;flex-direction:column">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;{HEAD}"><span>{{{{ c.name }}}}</span><span style="{CHIP}">{{{{ c.kind }}}}</span><span style="{CHIP};background:var(--color-ink);color:var(--color-canvas)">{{{{ c.change }}}}</span><span style="flex:1"></span><span style="font-size:12px;font-weight:400;color:var(--color-muted)">{{{{ c.meta }}}}</span></div>
-                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;padding:14px 20px">
-                    <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">유튜브 업로드</span><span style="font-size:18px;font-variant-numeric:tabular-nums">{{{{ c.youtube }}}}</span></div>
-                    <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">블로그 언급</span><span style="font-size:18px;font-variant-numeric:tabular-nums">{{{{ c.blog }}}}</span></div>
-                    <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">최근 7일 언급</span><span style="font-size:18px;font-variant-numeric:tabular-nums">{{{{ c.mentions }}}}</span></div>
-                  </div>
-                  <div style="padding:0 20px 14px;display:flex;flex-direction:column;gap:6px">
-                    <span style="{SUB}">반응 (한 글에 여러 반응이 있으면 따로 셉니다)</span>
-                    <div style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--color-surface-strong)"><span style="width:{{{{ c.likeW }}}};background:var(--color-ink)"></span><span style="width:{{{{ c.wornW }}}};background:var(--color-body)"></span><span style="width:{{{{ c.dislikeW }}}};background:var(--color-hairline-strong)"></span></div>
-                    <span style="font-size:12px;color:var(--color-body)">{{{{ c.reactText }}}}</span>
+                  <div style="display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;padding:14px 20px 16px;align-items:center">
+                    <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                      <span style="{SUB}">유튜브와 블로그 언급, 최근 5주</span>
+                      <div style="position:relative;height:86px;margin:4px 0 14px"><svg viewBox="0 0 300 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><path d="{{{{ c.area }}}}" fill="var(--color-surface-strong)"></path><path d="{{{{ c.blogPath }}}}" fill="none" stroke="var(--color-ink)" stroke-width="2" vector-effect="non-scaling-stroke"></path><path d="{{{{ c.ytPath }}}}" fill="none" stroke="var(--color-body)" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"></path></svg>
+                        <sc-for list="{{{{ c.wk }}}}" as="w" hint-placeholder-count="5"><span style="position:absolute;left:{{{{ w.x }}}};bottom:-16px;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;color:var(--color-muted)">{{{{ w.t }}}}</span></sc-for></div>
+                      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--color-body)"><span>실선 블로그 <b style="font-family:var(--font-mono);color:var(--color-ink)">{{{{ c.blog }}}}</b></span><span>점선 유튜브 <b style="font-family:var(--font-mono);color:var(--color-ink)">{{{{ c.youtube }}}}</b></span><span>최근 7일 <b style="font-family:var(--font-mono);color:var(--color-ink)">{{{{ c.mentions }}}}</b>건</span></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:14px">
+                      <div style="position:relative;width:76px;height:76px;flex:none"><svg width="76" height="76" viewBox="0 0 42 42" style="transform:rotate(-90deg)"><circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-hairline-soft)" stroke-width="4"></circle><circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-hairline-strong)" stroke-width="4" pathLength="100" stroke-dasharray="{{{{ c.wornDash }}}}"></circle><circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-ink)" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="{{{{ c.likeDash }}}}"></circle></svg><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1"><span style="font-size:16px;font-weight:600;font-variant-numeric:tabular-nums">{{{{ c.likePct }}}}</span><span style="font-size:10px;color:var(--color-muted)">호평</span></span></div>
+                      <div style="display:flex;flex-direction:column;gap:4px;font-size:12px"><span style="{SUB}">반응</span><span>호평 <b style="font-family:var(--font-mono)">{{{{ c.likePct }}}}</b></span><span>착용 경험 <b style="font-family:var(--font-mono)">{{{{ c.wornPct }}}}</b></span><span>불만 <b style="font-family:var(--font-mono)">{{{{ c.dislikePct }}}}</b></span></div>
+                    </div>
                   </div>
                   <div style="padding:8px 20px;font-size:12px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);border-top:1px solid var(--color-hairline);{ROWB}">근거 원문</div>
                   <sc-for list="{{{{ c.quotes }}}}" as="q" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:10px 20px;font-size:13px;{ROWB}"><span>{{{{ q.pre }}}}<span style="background:var(--color-surface-strong);border-radius:4px;padding:0 3px;font-weight:600">{{{{ q.hit }}}}</span>{{{{ q.post }}}}</span><span style="{SUB}">{{{{ q.src }}}}</span></div></sc-for>
@@ -88,21 +82,53 @@ def _js(data: dict) -> str:
     return "const SIG = " + json.dumps(data, ensure_ascii=False) + ";\n"
 
 
+BENTO_JS = r"""sigBento: (() => { const E = React.createElement, L = (t) => E('span', { style: { fontSize: 12, fontWeight: 600, color: 'var(--color-muted)' } }, t), N = (t, sz) => E('span', { style: { fontFamily: 'var(--font-mono)', fontSize: sz || 30, lineHeight: 1, fontVariantNumeric: 'tabular-nums' } }, t);
+        const pc = v => parseInt(String(v).replace(/[^0-9-]/g, ''), 10) || 0, Wk = SIG.weeks || [];
+        const ss = SIG.signals.slice().sort((a, b) => pc(b.change) - pc(a.change)), top = ss[0];
+        const sum = top.series.youtube.map((v, i) => v + top.series.blog[i]), mx = Math.max(1, ...sum);
+        const pts = sum.map((v, i) => [i * 300 / Math.max(1, sum.length - 1), 92 - v / mx * 84]);
+        const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+        const R = SIG.signals.reduce((a, x) => ({ like: a.like + x.reaction.like, worn: a.worn + x.reaction.worn, dislike: a.dislike + x.reaction.dislike }), { like: 0, worn: 0, dislike: 0 }), RT = Math.max(1, R.like + R.worn + R.dislike);
+        const pct = v => Math.round(v / RT * 100);
+        const ring = (p, label, sub) => E('div', { key: 'ring', style: { position: 'relative', width: 72, height: 72, flex: 'none' } }, E('svg', { width: 72, height: 72, viewBox: '0 0 42 42', style: { transform: 'rotate(-90deg)' } }, E('circle', { cx: 21, cy: 21, r: 17, fill: 'none', stroke: 'var(--color-hairline-soft)', strokeWidth: 4 }), E('circle', { className: 'mb-draw', cx: 21, cy: 21, r: 17, fill: 'none', stroke: 'var(--color-ink)', strokeWidth: 4, strokeLinecap: 'round', pathLength: 100, strokeDasharray: p + ' 100' })), E('span', { style: { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', lineHeight: 1.1 } }, E('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 600 } }, label), sub ? E('span', { style: { fontSize: 10, color: 'var(--color-muted)' } }, sub) : null));
+        const row = (l, v, k) => E('div', { key: k || l, style: { display: 'flex', justifyContent: 'space-between', fontSize: 12, gap: 8 } }, E('span', null, l), N(v, 13));
+        const smx = Math.max(1, ...SIG.sources.map(x => x.v)), cmx = Math.max(1, ...ss.map(x => pc(x.change)));
+        const CK = E('svg', { width: 11, height: 11, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' }, E('path', { d: 'M5 12.5l4.5 4.5L19 7.5' }));
+        return [
+          { id: 'stop', colSpan: 2, rowSpan: 2, title: top.name, content: [L('가장 빠르게 늘어난 신호'), E('div', { key: 'h', style: { display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' } }, E('span', { style: { fontSize: 28, fontWeight: 400, letterSpacing: '-0.6px' } }, top.name), N(top.change, 22)),
+            E('div', { key: 's', style: { position: 'relative', flex: 1, minHeight: 0, margin: '14px 10px 18px' } }, E('svg', { viewBox: '0 0 300 100', preserveAspectRatio: 'none', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible' } }, E('path', { d: path + ' L300 100 L0 100 Z', fill: 'var(--color-surface-strong)' }), E('path', { className: 'mb-draw', pathLength: 1, d: path, fill: 'none', stroke: 'var(--color-ink)', strokeWidth: 2, vectorEffect: 'non-scaling-stroke' })),
+              pts.map((p, k) => E('span', { key: 'v' + k, style: { position: 'absolute', left: (p[0] / 3) + '%', top: p[1] + '%', transform: 'translate(-50%, -150%)', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: k === pts.length - 1 ? 700 : 500, color: k === pts.length - 1 ? 'var(--color-ink)' : 'var(--color-body)', textShadow: '0 0 3px var(--color-surface-card), 0 0 3px var(--color-surface-card)' } }, sum[k])),
+              pts.map((p, k) => E('span', { key: 'd' + k, style: { position: 'absolute', left: (p[0] / 3) + '%', top: p[1] + '%', width: 7, height: 7, margin: '-3.5px 0 0 -3.5px', borderRadius: 4, background: 'var(--color-ink)', boxShadow: '0 0 0 2px var(--color-surface-card)' } })),
+              Wk.map((w, k) => E('span', { key: 'w' + k, style: { position: 'absolute', left: (k * 100 / Math.max(1, Wk.length - 1)) + '%', bottom: -16, transform: 'translateX(-50%)', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--color-muted)' } }, w))),
+            E('span', { key: 'f', style: { fontSize: 13, color: 'var(--color-body)' } }, '유튜브와 블로그 언급 ', E('b', { style: { fontFamily: 'var(--font-mono)', color: 'var(--color-ink)' } }, sum[0] + ' → ' + sum[sum.length - 1]), ', 처음 늘기 시작 ' + top.first)] },
+          { id: 'srank', colSpan: 2, title: '신호별 증가율', content: [L('신호별 증가율, 최근 7일'), E('div', { key: 'b', style: { display: 'grid', gridTemplateColumns: 'repeat(' + ss.length + ', minmax(0,1fr))', gap: 10, alignItems: 'end', flex: 1, minHeight: 0 } }, ss.map((x, i) => E('div', { key: x.name, 'data-tip': x.name + ' ' + x.change, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, height: '100%', justifyContent: 'flex-end' } },
+            E('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 11 } }, x.change), E('span', { style: { width: '70%', height: Math.max(6, pc(x.change) / cmx * 70) + '%', borderRadius: 3, background: i === 0 ? 'var(--color-ink)' : 'var(--color-hairline-strong)' } }), E('span', { style: { fontSize: 10, color: 'var(--color-body)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' } }, x.name))))] },
+          { id: 'sreact', title: '반응', content: [L('반응 비율'), E('div', { key: 'r', style: { display: 'flex', alignItems: 'center', gap: 12, flex: 1 } }, ring(pct(R.like), pct(R.like) + '%', '호평'), E('div', { style: { display: 'flex', flexDirection: 'column', gap: 4, flex: 1 } }, row('호평', pct(R.like) + '%'), row('착용', pct(R.worn) + '%'), row('불만', pct(R.dislike) + '%')))] },
+          { id: 'snew', title: '처음 보는 표현', content: [L('처음 보는 표현'), N(SIG.newTerms.length + '개'), E('span', { key: 'x', style: { fontSize: 12, color: 'var(--color-body)' } }, (SIG.newTerms[0] || {}).t + ' 외, 최근 6주')] },
+          { id: 'seval', title: '검증', content: [L('검색의 선행 포착'), E('div', { key: 'e', style: { display: 'flex', alignItems: 'center', gap: 12, flex: 1 } }, ring(10, '3/30'), E('div', { style: { display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--color-body)' } }, E('span', null, '판매 반응 30건 중'), E('span', null, '유튜브는 수집 중')))] },
+          { id: 'ssrc', title: '소스별 언급', content: [L('소스별 언급, 최근 7일'), ...SIG.sources.map(x => E('div', { key: x.n, style: { display: 'grid', gridTemplateColumns: '52px 1fr 34px', alignItems: 'center', gap: 8, fontSize: 12 } }, E('span', null, x.n), E('span', { style: { height: 6, borderRadius: 3, background: 'var(--color-surface-strong)', position: 'relative', overflow: 'hidden' } }, E('i', { style: { position: 'absolute', inset: 0, width: Math.round(x.v / smx * 100) + '%', background: 'var(--color-ink)', borderRadius: 3 } })), N(x.v ? x.v : '준비', 12)))] },
+          { id: 'sflow', colSpan: 2, title: '흐름', content: [L('신호에서 행동까지'), E('div', { key: 'f', className: 'mb-flow', style: { '--n': 5 } }, E('span', { className: 'mb-rail' }, E('i')), ['외부 신호 포착', '관련 상품 찾기', '쇼핑몰 반응', '지속 판정', '행동 제안'].map((t, i) => E('div', { key: t, className: 'mb-step', style: { '--i': i } }, E('span', { className: 'mb-st' }, E('span', { className: 'mb-pend' }), E('span', { className: 'mb-spin' }), E('span', { className: 'mb-done' }, CK)), E('span', null, t)))),
+            E('span', { key: 'm', className: 'mb-flowmsg' }, '앞의 둘은 새로 만드는 단계, 뒤의 셋은 기존 시스템')] },
+        ]; })(),
+      """
+
+
 def _ret() -> str:
-    """return 객체에 넣을 화면용 값. 기존 INK, MUTED 변수를 그대로 쓴다."""
+    """return 객체에 넣을 화면용 값. 기존 INK, MUTED 변수와 MagicBento 를 그대로 쓴다."""
     stages = json.dumps(STAGES, ensure_ascii=False)
-    return (
-        "sigTiles: [{ label: '이번 주 신호', value: SIG.signals.length + '개', sub: '예시 데이터' }, "
-        "{ label: '처음 보는 표현', value: SIG.newTerms.length + '개', sub: '최근 6주 사이 등장' }, "
-        "{ label: '검색의 선행 포착', value: '3 / 30', sub: '판매 반응 30건 중 (실제 결과)' }, "
-        "{ label: '유튜브 과거 자료', value: '141 / 594', sub: '블록 수집 중' }],\n"
-        "      sigFlow: [['1. 외부 신호 포착', '유튜브, 블로그, 커뮤니티', 1], ['2. 관련 상품 찾기', '태그 사전 (품목 26, 속성 286)', 1], "
-        "['3. 쇼핑몰 반응 확인', '순위 변화', 0], ['4. 지속 판정', '일주일 뒤에도 버티는가', 0], ['5. 행동 제안', '배치, 발주, 마케팅', 0]]"
-        ".map(([t, s, isNew]) => ({ t, s, who: isNew ? '새로 만드는 앞단' : '기존 시스템', bg: isNew ? 'var(--color-surface-strong)' : 'var(--color-surface-card)' })),\n"
-        f"      sigCards: SIG.signals.map(x => ({{ ...x, meta: '처음 늘기 시작 ' + x.first, likeW: x.reaction.like + '%', wornW: x.reaction.worn + '%', dislikeW: x.reaction.dislike + '%', "
-        "reactText: `호평 ${x.reaction.like}%, 착용 경험 ${x.reaction.worn}%, 불만 ${x.reaction.dislike}%`, "
+    card = (
+        "sigCards: SIG.signals.map(x => { const ys = x.series.youtube, bs = x.series.blog, mx = Math.max(1, ...ys, ...bs), n = Math.max(1, bs.length - 1); "
+        "const P = a => a.map((v, i) => (i ? 'L' : 'M') + (i * 300 / n).toFixed(1) + ' ' + (92 - v / mx * 84).toFixed(1)).join(' '); "
+        "const r = x.reaction, T = Math.max(1, r.like + r.worn + r.dislike); "
+        "return { ...x, meta: '처음 늘기 시작 ' + x.first, blogPath: P(bs), ytPath: P(ys), area: P(bs) + ' L300 100 L0 100 Z', "
+        "wk: (SIG.weeks || []).map((t, i, a) => ({ t, x: (i * 100 / Math.max(1, a.length - 1)) + '%' })), "
+        "likePct: Math.round(r.like / T * 100) + '%', wornPct: Math.round(r.worn / T * 100) + '%', dislikePct: Math.round(r.dislike / T * 100) + '%', "
+        "likeDash: Math.round(r.like / T * 100) + ' 100', wornDash: Math.round((r.like + r.worn) / T * 100) + ' 100', "
         "tags: x.tags.map(v => ({ v })), prods: x.products, "
-        f"stages: {stages}.map((t, j) => ({{ t, bg: j < x.stage ? 'var(--color-surface-strong)' : j === x.stage ? INK : 'transparent', fg: j === x.stage ? 'var(--color-canvas)' : j < x.stage ? INK : MUTED }})) }})),\n"
+        f"stages: {stages}.map((t, j) => ({{ t, bg: j < x.stage ? 'var(--color-surface-strong)' : j === x.stage ? INK : 'transparent', fg: j === x.stage ? 'var(--color-canvas)' : j < x.stage ? INK : MUTED }})) }}; }}),\n"
+    )
+    return (
+        BENTO_JS + card +
         "      sigNew: SIG.newTerms, sigEval: SIG.eval,\n"
         "      sigHook: JSON.stringify({ type: 'trend_signal', detected_at: SIG.signals[0].first, label: SIG.signals[0].name, tags: SIG.signals[0].tags, "
         "change_7d: SIG.signals[0].change, reaction: SIG.signals[0].reaction, evidence: SIG.signals[0].quotes.map(q => q.src) }, null, 2),\n      "
@@ -190,7 +216,7 @@ EDITS = [
     ("{ retro: '그때 뭐가 떴나',", "{ signals: '초기 신호', actions: '이번 주 할 일', retro: '그때 뭐가 떴나',"),
     ("isSettings: k === 'settings',", "isSettings: k === 'settings', isSignals: k === 'signals', isActions: k === 'actions',"),
     ("help: { ledger: '판정이 일주일 뒤에 맞았는지",
-     "help: { signals: '바깥에서 먼저 늘기 시작한 특징과 표현입니다. 카드마다 근거 원문과 함께 볼 상품, 지금 몇 단계까지 왔는지 보세요. 지금은 예시 데이터입니다.', "
+     "help: { signals: '바깥에서 먼저 늘기 시작한 특징과 표현입니다. 카드마다 근거 원문과 함께 볼 상품, 지금 몇 단계까지 왔는지 보세요.', "
      "actions: '리오더와 소싱은 되돌리기 어렵고 리드타임이 있어 여러 주 이어진 신호에만 제안합니다. 셀러 데이터는 가상입니다.', "
      "ledger: '판정이 일주일 뒤에 맞았는지"),
     ("sideTitle: { trend: '탐색',", "sideTitle: { signals: '이번 주 신호', actions: '이번 주 할 일', trend: '탐색',"),

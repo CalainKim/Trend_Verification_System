@@ -63,14 +63,25 @@ for a, b in [("assets/musinsa-logo.png", "assets/tc-mark.png"),
     s = s.replace(a, b)
 open(p, "w", encoding="utf-8").write(s)
 PYLOGO
+# 메뉴 아이콘 두 개(신호, 할 일)를 원본 부품을 건드리지 않고 복사본에만 더한다
+rm -rf "$WORK/runtime" && cp -R design/runtime "$WORK/runtime"
+./.venv/bin/python - "$WORK/runtime/PillNavV.jsx" <<'PYICON'
+import sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+old = "const ICONS = {\n"
+assert old in s, "PillNavV ICONS 기준점이 없다"
+s = s.replace(old, old + "  spark: ['M12 3v4M12 17v4M3 12h4M17 12h4', 'M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8'], "
+              "flag: ['M5 21V4', 'M5 4h11l-2 4 2 4H5'],\n", 1)
+open(p, "w", encoding="utf-8").write(s)
+PYICON
 ./.venv/bin/python scripts/bundle_design.py "$WORK/patched.html" \
-    --assets design/runtime --relay -o "$OUT/app/index.html"
+    --assets "$WORK/runtime" --relay -o "$OUT/app/index.html"
 # 랜딩과 같은 무신사 색감. 원본은 다시 받아오는 파일이라 여기서 덧씌운다
 ./.venv/bin/python scripts/apply_monitor_theme.py "$OUT/app/index.html"
 # 수집 대상 쇼핑몰과 검색 서비스 이름을 일반 이름으로 바꾼다. 남으면 멈춘다 (2026-11-19 무신사 피드백)
 ./.venv/bin/python scripts/anonymize_web.py "$OUT/app/index.html"
-# 이번 주 신호를 가상 셀러의 상품과 재고에 맞춰 행동을 제안하는 화면 (/app/actions/)
-./.venv/bin/python scripts/build_actions.py -o "$OUT/app/actions/index.html" --link "$OUT/app/index.html"
+# 이번 주 할 일은 별도 페이지 대신 모니터 메뉴 5번 화면으로 들어간다 (patch_signals.py)
 
 echo
 echo "### 1-1. 랜딩을 붙인다 (/)"

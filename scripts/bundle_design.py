@@ -228,6 +228,9 @@ def inline_fonts(css: str, css_dir: Path) -> tuple[str, int]:
 REVIEW_PANEL = r"""
 <script>
 (function () {
+  // 평소 화면에는 띄우지 않는다. 검증 파트가 판정을 만들 때만 주소 끝에 ?review=1 을 붙여 연다
+  // (2026-11-25, 화면이 복잡하다는 의견으로 숨김)
+  if (!/[?&]review=1/.test(location.search)) return;
   // window.CASES 는 x-dc 스크립트가 런타임에 의해 비동기로 평가된 뒤에 생긴다.
   // body 끝에서 바로 읽으면 아직 없어서 패널이 설치되지 않는다. 생길 때까지
   // 기다린다. 30초 안에 안 생기면 Claude Design 쪽이거나 문제지가 없는 것이다.

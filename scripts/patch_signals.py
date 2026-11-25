@@ -30,96 +30,149 @@ CHIP = ("display:inline-flex;align-items:center;padding:2px 8px;border-radius:99
         "background:var(--color-surface-strong);color:var(--color-body)")
 SUB = "font-size:12px;color:var(--color-muted)"
 
-SEG = """<div style="display:flex;gap:4px;flex-wrap:wrap;padding:4px;border:1px solid var(--color-hairline);border-radius:999px;background:var(--color-surface-card);align-self:flex-start"><sc-for list="{{{{ {lst} }}}}" as="v" hint-placeholder-count="6"><button onClick="{{{{ v.go }}}}" style="border:0;cursor:pointer;font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;background:{{{{ v.bg }}}};color:{{{{ v.fg }}}}">{{{{ v.label }}}}</button></sc-for></div>"""
-CHEV = ('<span style="display:inline-flex;transition:transform 200ms ease;transform:rotate({{{{ {v}.rot }}}})">'
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>')
+# 아래 조각은 모두 원본 v9 에 이미 있는 것을 그대로 옮겼다.
+#   JR      기간 선택의 '빠른 선택' JellyRadio (부품, 젤리 효과)
+#   HEAD    '유형 점수' 카드 머리 + ? 도움말 (data-q, data-tip)
+#   TH, ROW '유형 점수' 표의 머리줄과 펼치는 줄 (button, aria-expanded, style-hover, ▾/▴, data-anim rise)
+#   RING    유형 카드의 점수 고리 (data-anim fade, data-count)
+#   BAR     점수 막대 (data-anim bar), SPARK 5주 꺾은선 (data-anim draw)
+JR = ('<div style="margin:0 -7px;overflow:hidden;align-self:stretch"><x-import component="JellyRadio" from="./JellyRadio.jsx" '
+      'items="{{{{ {v}.items }}}}" value="{{{{ {v}.value }}}}" on-change="{{{{ {v}.change }}}}" chip-color="var(--color-surface-strong)" '
+      'active-color="var(--color-ink)" text-color="var(--color-ink)" active-text-color="var(--color-canvas)" size="sm" gap="{{{{ 4 }}}}" '
+      'radius="{{{{ 14 }}}}" swell="{{{{ 0.12 }}}}" barge="{{{{ 3 }}}}" aria-label="{label}" hint-size="100%,40px"></x-import></div>')
+Q = ('<span data-q="1" tabindex="0" role="button" aria-label="도움말" data-tip="{tip}" style="display:inline-flex;align-items:center;'
+     'justify-content:center;width:18px;height:18px;border-radius:9px;border:1px solid var(--color-hairline-strong);font-size:11px;'
+     'font-weight:600;color:var(--color-muted);cursor:help;flex:none">?</span>')
+SEC = f'section data-anim="rise" style="{CARD};display:flex;flex-direction:column"'
+HEAD = '<div style="display:flex;align-items:center;gap:8px;padding:14px 20px 12px;flex-wrap:wrap"><span style="font-size:17px;font-weight:600">{t}</span>{q}</div>'
+TH = ('<div style="display:grid;grid-template-columns:{g};gap:10px;padding:8px 20px;border-top:1px solid var(--color-hairline);'
+      'border-bottom:1px solid var(--color-hairline-soft);font-size:11px;color:var(--color-muted)">{cells}</div>')
+ROWO = ('<div style="display:flex;flex-direction:column;border-bottom:1px solid var(--color-hairline-soft);background:{{{{ {v}.bg }}}};transition:background 120ms ease">'
+        '<button onClick="{{{{ {v}.toggle }}}}" aria-expanded="{{{{ {v}.exp }}}}" style="display:grid;grid-template-columns:{g};gap:10px;align-items:center;'
+        'padding:9px 20px;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--font-sans);color:var(--color-ink)" '
+        'style-hover="background:var(--color-canvas-soft)">')
+ROWC = '<span style="font-size:11px;color:var(--color-muted)">{{{{ {v}.caret }}}}</span></button>'
+OPEN = '<sc-if value="{{{{ {v}.exp }}}}" hint-placeholder-val="{{{{ false }}}}"><div data-anim="rise" style="padding:4px 20px 16px;display:flex;flex-direction:column;gap:10px">'
+PLAIN = ('<div data-tip="{tip}" style="display:grid;grid-template-columns:{g};gap:10px;align-items:center;padding:9px 20px;'
+         'border-bottom:1px solid var(--color-hairline-soft);font-size:13px">')
 RING = ('<div style="position:relative;width:{sz}px;height:{sz}px;flex:none"><svg width="{sz}" height="{sz}" viewBox="0 0 42 42" style="transform:rotate(-90deg)">'
-        '<circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-hairline-soft)" stroke-width="5"></circle>'
-        '<circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-ink)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{{{ {dash} }}}}"></circle></svg>'
-        '<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:{fs}px;font-weight:600;font-variant-numeric:tabular-nums">{{{{ {lab} }}}}</span></div>')
+        '<circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-hairline-soft)" stroke-width="4"></circle>'
+        '<circle cx="21" cy="21" r="17" fill="none" stroke="var(--color-ink)" stroke-width="4" stroke-linecap="round" pathLength="100" data-anim="fade" stroke-dasharray="{{{{ {dash} }}}}"></circle></svg>'
+        '<span data-count="{{{{ {n} }}}}" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:{fs}px;font-weight:600;font-variant-numeric:tabular-nums">{{{{ {n} }}}}</span></div>')
+BAR = ('<span style="flex:1;height:{h}px;border-radius:{r}px;background:var(--color-hairline-soft);overflow:hidden"><span data-anim="bar" '
+       'style="display:block;height:100%;transform-origin:left;border-radius:{r}px;width:{{{{ {w} }}}};background:{c}"></span></span>')
+SPARK = ('<svg width="72" height="28" viewBox="0 0 120 28" preserveAspectRatio="none" style="flex:none;overflow:visible"><path d="{{{{ {d} }}}}" '
+         'pathLength="1" data-anim="draw" fill="none" stroke="var(--color-ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>')
+PARTS = ('<sc-for list="{{{{ {v}.parts }}}}" as="p" hint-placeholder-count="3"><div data-tip="{{{{ p.desc }}}}" style="display:grid;grid-template-columns:40px minmax(0,1fr) 44px;'
+         'gap:10px;align-items:center;font-size:13px"><span style="font-weight:600">{{{{ p.label }}}}</span><span style="height:8px;border-radius:4px;background:var(--color-hairline-soft);overflow:hidden">'
+         '<span data-anim="bar" style="display:block;height:100%;transform-origin:left;background:var(--color-ink);width:{{{{ p.w }}}}"></span></span>'
+         '<span style="text-align:right;font-variant-numeric:tabular-nums">{{{{ p.v }}}}</span></div></sc-for>')
+KV = ('<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:12px;color:var(--color-body);padding-top:8px;'
+      'border-top:1px solid var(--color-hairline-soft)">{body}</div>')
+PILL = 'border:1px solid var(--color-hairline);border-radius:8px;padding:3px 10px;font-size:12px;background:var(--color-surface-card)'
+
+G_SIG = 'minmax(120px,1.4fr) minmax(90px,1fr) 128px 60px 56px 14px'
+G_ASP = 'minmax(56px,80px) minmax(0,1fr) minmax(0,1fr) minmax(90px,1fr) 14px'
+G_WEAR = 'minmax(120px,1.2fr) 64px minmax(120px,1fr) 44px'
+G_NEW = 'minmax(110px,1fr) 64px 72px minmax(150px,2fr) minmax(90px,1fr)'
+G_EVAL = 'minmax(90px,1fr) 100px 72px 56px minmax(130px,1.5fr)'
+G_ACT = 'minmax(64px,100px) minmax(120px,160px) 56px minmax(0,1fr) 14px'
+
+
+def _th(g, *cells):
+    return TH.format(g=g, cells="".join(f"<span>{c}</span>" for c in cells))
+
 
 TEMPLATE = f"""
               <sc-if value="{{{{ pn.isSignals }}}}" hint-placeholder-val="{{{{ false }}}}">
-                <span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>
-                <span style="{SUB}">쇼핑몰 판매가 오르기 전에 바깥에서 먼저 주목받기 시작한 특징과 표현입니다.</span>
-                {SEG.format(lst='sigViews')}
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>{Q.format(tip='쇼핑몰 판매가 오르기 전에 유튜브, 블로그에서 먼저 늘기 시작한 특징과 표현입니다. 위에서 보기를 골라 하나씩 봅니다.')}</span><span style="{SUB}">유튜브, 블로그, 10/27에서 11/24</span></div>
+                {JR.format(v='sigJr', label='초기 신호 보기')}
 
                 <sc-if value="{{{{ sigVSum }}}}" hint-placeholder-val="{{{{ true }}}}">
                   <x-import component="MagicBento" from="./MagicBento.jsx" items="{{{{ sigBento }}}}" columns="{{{{ 4 }}}}" row-height="{{{{ 150 }}}}" gap="{{{{ 12 }}}}" radius="{{{{ 12 }}}}" hint-size="100%,480px"></x-import>
                 </sc-if>
 
                 <sc-if value="{{{{ sigVList }}}}" hint-placeholder-val="{{{{ false }}}}">
-                  <section data-anim="rise" style="{CARD};display:flex;flex-direction:column;overflow:hidden">
-                    <div style="display:grid;grid-template-columns:minmax(0,1.5fr) 150px 70px 44px 20px;gap:14px;padding:8px 20px;font-size:11px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);{ROWB}"><span>신호</span><span>언급, 최근 5주</span><span>증가</span><span>호평</span><span></span></div>
-                    <sc-for list="{{{{ sigRows }}}}" as="c" hint-placeholder-count="4"><div>
-                      <div onClick="{{{{ c.toggle }}}}" style="display:grid;grid-template-columns:minmax(0,1.5fr) 150px 70px 44px 20px;gap:14px;align-items:center;padding:12px 20px;cursor:pointer;background:{{{{ c.rowBg }}}};{ROWB}">
-                        <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{{{ c.name }}}}</span><span style="{CHIP}">{{{{ c.kind }}}}</span></span>
-                        <svg viewBox="0 0 300 100" preserveAspectRatio="none" style="width:150px;height:30px;overflow:visible"><path d="{{{{ c.area }}}}" fill="var(--color-surface-strong)"></path><path d="{{{{ c.blogPath }}}}" fill="none" stroke="var(--color-ink)" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
-                        <span style="font-family:var(--font-mono);font-size:13px;font-weight:600">{{{{ c.change }}}}</span>
-                        {RING.format(sz=36, dash='c.likeDash', lab='c.likeNum', fs=10)}
-                        {CHEV.format(v='c')}
+                  <{SEC}>
+                    {HEAD.format(t='이번 주 신호', q=Q.format(tip='줄을 누르면 반응 비율, 근거 원문, 함께 볼 상품, 지금 몇 단계인지 펼쳐집니다. 따로 쓴 사람이 재공유보다 많아야 여러 사람이 각자 찾기 시작한 것입니다.'))}
+                    {_th(G_SIG, '신호', '호평', '언급, 5주', '<span style="display:block;text-align:right">증가</span>', '<span style="display:block;text-align:right">작성자</span>', '')}
+                    <sc-for list="{{{{ sigRows }}}}" as="r" hint-placeholder-count="4">
+                      {ROWO.format(v='r', g=G_SIG)}
+                        <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{{{ r.name }}}}</span><span style="{CHIP}">{{{{ r.kind }}}}</span></span>
+                        <span style="display:flex;align-items:center;gap:8px;min-width:0"><span data-count="{{{{ r.likeNum }}}}" style="font-size:18px;font-variant-numeric:tabular-nums;width:26px;text-align:right;flex:none">{{{{ r.likeNum }}}}</span>{BAR.format(h=6, r=3, w='r.likeW', c='var(--color-ink)')}</span>
+                        <span data-tip="블로그 언급, 최근 5주" style="display:flex;align-items:center;gap:6px">{SPARK.format(d='r.spark')}<span style="font-size:12px;color:var(--color-body);font-variant-numeric:tabular-nums;white-space:nowrap">{{{{ r.sparkTxt }}}}</span></span>
+                        <span style="font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">{{{{ r.change }}}}</span>
+                        <span data-tip="따로 쓴 사람 {{{{ r.authors }}}}명, 재공유 {{{{ r.reshares }}}}건" style="font-size:13px;text-align:right;font-variant-numeric:tabular-nums">{{{{ r.authors }}}}</span>
+                      {ROWC.format(v='r')}
+                      {OPEN.format(v='r')}
+                          {PARTS.format(v='r')}
+                          <sc-for list="{{{{ r.quotes }}}}" as="q" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-size:13px"><span>{{{{ q.pre }}}}<span style="background:var(--color-surface-strong);border-radius:4px;padding:0 3px;font-weight:600">{{{{ q.hit }}}}</span>{{{{ q.post }}}}</span><span style="{SUB}">{{{{ q.src }}}}</span></div></sc-for>
+                          {KV.format(body='<span>따로 쓴 사람</span><span style="font-variant-numeric:tabular-nums;color:var(--color-ink)">{{ r.authors }}명</span><span>재공유</span><span style="font-variant-numeric:tabular-nums;color:var(--color-ink)">{{ r.reshares }}건</span><span>블로그, 유튜브</span><span style="font-variant-numeric:tabular-nums;color:var(--color-ink)">{{ r.blog }}, {{ r.youtube }}</span><span>처음 늘기 시작</span><span style="font-variant-numeric:tabular-nums;color:var(--color-ink)">{{ r.first }}</span>')}
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><sc-for list="{{{{ r.products }}}}" as="p" hint-placeholder-count="3"><span data-anim="pop" data-anim-i="{{{{ $index }}}}" style="{PILL}">{{{{ p.n }}}}</span></sc-for><span style="flex:1"></span><sc-for list="{{{{ r.stages }}}}" as="st" hint-placeholder-count="5"><span style="padding:2px 9px;border-radius:999px;font-size:11px;border:1px solid var(--color-hairline);background:{{{{ st.bg }}}};color:{{{{ st.fg }}}}">{{{{ st.t }}}}</span></sc-for></div>
+                        </div></sc-if>
                       </div>
-                      <sc-if value="{{{{ c.open }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display:flex;flex-direction:column;background:var(--color-canvas-soft);{ROWB}">
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;padding:14px 20px">
-                          <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">따로 쓴 사람</span><span style="font-size:18px;font-variant-numeric:tabular-nums">{{{{ c.authors }}}}명</span></div>
-                          <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">재공유</span><span style="font-size:18px;font-variant-numeric:tabular-nums">{{{{ c.reshares }}}}건</span></div>
-                          <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">블로그, 유튜브</span><span style="font-size:18px;font-variant-numeric:tabular-nums">{{{{ c.blog }}}}, {{{{ c.youtube }}}}</span></div>
-                          <div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">반응</span><span style="font-size:13px">호평 {{{{ c.likePct }}}}, 착용 {{{{ c.wornPct }}}}, 불만 {{{{ c.dislikePct }}}}</span></div>
-                        </div>
-                        <sc-for list="{{{{ c.quotes }}}}" as="q" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:8px 20px;font-size:13px;border-top:1px solid var(--color-hairline-soft)"><span>{{{{ q.pre }}}}<span style="background:var(--color-surface-strong);border-radius:4px;padding:0 3px;font-weight:600">{{{{ q.hit }}}}</span>{{{{ q.post }}}}</span><span style="{SUB}">{{{{ q.src }}}}</span></div></sc-for>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 20px 14px;border-top:1px solid var(--color-hairline-soft)"><sc-for list="{{{{ c.prods }}}}" as="p" hint-placeholder-count="3"><span style="border:1px solid var(--color-hairline);border-radius:8px;padding:3px 10px;font-size:12px;background:var(--color-surface-card)">{{{{ p.n }}}}</span></sc-for><span style="flex:1"></span><sc-for list="{{{{ c.stages }}}}" as="st" hint-placeholder-count="5"><span style="padding:2px 9px;border-radius:999px;font-size:11px;border:1px solid var(--color-hairline);background:{{{{ st.bg }}}};color:{{{{ st.fg }}}}">{{{{ st.t }}}}</span></sc-for></div>
-                      </div></sc-if>
-                    </div></sc-for>
+                    </sc-for>
                   </section>
                 </sc-if>
 
                 <sc-if value="{{{{ sigVAsp }}}}" hint-placeholder-val="{{{{ false }}}}">
-                  {SEG.format(lst='aspChips')}
-                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
-                    <div style="{CARD};padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--color-body)">'{{{{ asp.feature }}}}' 언급</span><span style="font-size:26px;font-variant-numeric:tabular-nums">{{{{ asp.total }}}}건</span><span style="font-size:11px;color:var(--color-muted)">최근 7일, 여러 품목 합계</span></div>
-                    <div style="{CARD};padding:16px 18px;display:flex;align-items:center;gap:14px">{RING.format(sz=64, dash='asp.posDash', lab='asp.posPct', fs=13)}<div style="display:flex;flex-direction:column;gap:3px;font-size:12px"><span style="{SUB}">좋게 본 글</span><span>좋다 <b style="font-family:var(--font-mono)">{{{{ asp.pos }}}}</b></span><span>불편하다 <b style="font-family:var(--font-mono)">{{{{ asp.neg }}}}</b></span></div></div>
-                    <div style="{CARD};padding:16px 18px;display:flex;flex-direction:column;gap:4px;grid-column:span 2"><span style="font-size:12px;color:var(--color-body)">찾은 공통점</span><span style="font-size:15px;line-height:1.6">{{{{ asp.insight }}}}</span></div>
-                  </div>
-                  <section data-anim="rise" style="{CARD};display:flex;flex-direction:column;overflow:hidden">
-                    <div style="{HEAD}">품목마다 좋게 본 점과 불편한 점</div>
-                    <div style="display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 120px;gap:14px;padding:8px 20px;font-size:11px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);{ROWB}"><span>품목</span><span>좋게 본 점</span><span>불편한 점</span><span>비율</span></div>
-                    <sc-for list="{{{{ asp.items }}}}" as="it" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:6px;padding:12px 20px;{ROWB}">
-                      <div style="display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) 120px;gap:14px;align-items:center;font-size:13px"><span style="font-weight:600">{{{{ it.item }}}}</span><span>{{{{ it.pos }}}} <b style="font-family:var(--font-mono)">{{{{ it.posN }}}}</b></span><span style="color:var(--color-body)">{{{{ it.neg }}}} <b style="font-family:var(--font-mono)">{{{{ it.negN }}}}</b></span><span style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--color-surface-strong)"><span style="width:{{{{ it.posW }}}};background:var(--color-ink)"></span></span></div>
-                      <span style="{SUB}">"{{{{ it.quote }}}}"</span>
-                    </div></sc-for>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px 20px 16px"><span style="{SUB}">이 특징을 가진 상품</span><sc-for list="{{{{ asp.products }}}}" as="p" hint-placeholder-count="3"><span style="border:1px solid var(--color-hairline);border-radius:8px;padding:3px 10px;font-size:12px">{{{{ p.n }}}} <span style="color:var(--color-muted)">{{{{ p.c }}}}</span></span></sc-for></div>
+                  {JR.format(v='aspJr', label='특징 고르기')}
+                  <section data-anim="rise" style="{CARD};padding:22px;display:flex;flex-direction:column;gap:14px">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:28px;font-weight:400;letter-spacing:-0.5px">{{{{ asp.feature }}}}</span><span style="{CHIP}">특징</span>{Q.format(tip='같은 특징이라도 좋게 쓴 글과 불편하다고 쓴 글을 나눠 셉니다. 한국어 감성 분석 모델로 문장마다 판단합니다.')}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;border-top:1px solid var(--color-hairline-soft);padding-top:14px">
+                      <div style="display:flex;flex-direction:column;gap:2px;flex:none"><span style="font-size:12px;color:var(--color-muted)">언급, 최근 7일</span><span style="display:flex;align-items:baseline;gap:4px;white-space:nowrap"><span data-count="{{{{ asp.total }}}}" style="font-size:40px;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums">{{{{ asp.total }}}}</span><span style="font-size:13px;color:var(--color-muted)">건</span></span></div>
+                      <div style="display:flex;align-items:center;gap:12px;flex:none">{RING.format(sz=52, dash='asp.posDash', n='asp.posNum', fs=15)}<div style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--color-body)"><span>좋게 본 글 <span style="font-variant-numeric:tabular-nums;color:var(--color-ink)">{{{{ asp.pos }}}}</span></span><span>불편한 글 <span style="font-variant-numeric:tabular-nums;color:var(--color-ink)">{{{{ asp.neg }}}}</span></span></div></div>
+                      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--color-muted)">찾은 공통점</span><span style="font-size:14px;line-height:1.6;text-wrap:pretty">{{{{ asp.insight }}}}</span></div>
+                    </div>
+                  </section>
+                  <{SEC}>
+                    {HEAD.format(t='품목마다 좋게 본 점과 불편한 점', q=Q.format(tip='줄을 누르면 실제 문장과 좋음, 불편함 건수를 막대로 봅니다.'))}
+                    {_th(G_ASP, '품목', '좋게 본 점', '불편한 점', '좋게 본 비율', '')}
+                    <sc-for list="{{{{ asp.items }}}}" as="it" hint-placeholder-count="3">
+                      {ROWO.format(v='it', g=G_ASP)}
+                        <span style="font-size:14px;font-weight:600">{{{{ it.item }}}}</span>
+                        <span style="font-size:13px">{{{{ it.pos }}}}</span>
+                        <span style="font-size:13px;color:var(--color-body)">{{{{ it.neg }}}}</span>
+                        <span style="display:flex;align-items:center;gap:8px"><span data-count="{{{{ it.posNum }}}}" style="font-size:13px;font-variant-numeric:tabular-nums;width:24px;text-align:right;flex:none">{{{{ it.posNum }}}}</span>{BAR.format(h=6, r=3, w='it.posW', c='var(--color-ink)')}</span>
+                      {ROWC.format(v='it')}
+                      {OPEN.format(v='it')}
+                          <span style="font-size:14px">"{{{{ it.quote }}}}"</span>
+                          {PARTS.format(v='it')}
+                        </div></sc-if>
+                      </div>
+                    </sc-for>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px 20px 16px"><span style="{SUB}">이 특징을 가진 상품</span><sc-for list="{{{{ asp.products }}}}" as="p" hint-placeholder-count="3"><span data-anim="pop" data-anim-i="{{{{ $index }}}}" style="{PILL}">{{{{ p.n }}}} <span style="color:var(--color-muted)">{{{{ p.c }}}}</span></span></sc-for></div>
                   </section>
                 </sc-if>
 
                 <sc-if value="{{{{ sigVWear }}}}" hint-placeholder-val="{{{{ false }}}}">
-                  <section data-anim="rise" style="{CARD};display:flex;flex-direction:column;overflow:hidden">
-                    <div style="{HEAD}">입는 방식</div>
-                    <div style="display:grid;grid-template-columns:minmax(140px,1.2fr) 80px minmax(140px,1fr) 64px minmax(160px,1.6fr);gap:14px;padding:8px 20px;font-size:11px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);{ROWB}"><span>방식</span><span>최근 6주</span><span>실제로 입은 글 / 추천 글</span><span>사람</span><span>원문</span></div>
-                    <sc-for list="{{{{ sigWear }}}}" as="w" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:minmax(140px,1.2fr) 80px minmax(140px,1fr) 64px minmax(160px,1.6fr);gap:14px;align-items:center;padding:12px 20px;font-size:13px;{ROWB}"><span style="font-weight:600">{{{{ w.way }}}}</span><span style="font-family:var(--font-mono);font-size:12px">{{{{ w.trend }}}}</span><span style="display:flex;align-items:center;gap:8px"><span style="flex:1;display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--color-surface-strong)"><span style="width:{{{{ w.wornW }}}};background:var(--color-ink)"></span></span><span style="font-family:var(--font-mono);font-size:12px">{{{{ w.worn }}}} / {{{{ w.rec }}}}</span></span><span style="font-family:var(--font-mono);font-size:12px">{{{{ w.authors }}}}명</span><span style="color:var(--color-body)">{{{{ w.quote }}}}</span></div></sc-for>
-                    <div style="padding:12px 20px 16px;{SUB}">코디를 추천한 글보다 본인이 실제로 입었다고 쓴 글이 많고, 그런 사람이 여럿일 때 입는 방식이 바뀌는 신호로 봅니다.</div>
+                  <{SEC}>
+                    {HEAD.format(t='입는 방식', q=Q.format(tip='코디를 추천한 글보다 본인이 실제로 입었다고 쓴 글이 많고, 그런 사람이 여럿일 때 입는 방식이 바뀌는 신호로 봅니다. 줄에 올리면 원문이 보입니다.'))}
+                    {_th(G_WEAR, '방식', '6주', '실제로 입은 글 / 추천 글', '<span style="display:block;text-align:right">사람</span>')}
+                    <sc-for list="{{{{ sigWear }}}}" as="w" hint-placeholder-count="3">{PLAIN.format(tip='{{ w.quote }}', g=G_WEAR)}<span style="font-size:14px;font-weight:600">{{{{ w.way }}}}</span><span style="font-family:var(--font-mono);font-size:12px">{{{{ w.trend }}}}</span><span style="display:flex;align-items:center;gap:8px">{BAR.format(h=8, r=4, w='w.wornW', c='var(--color-ink)')}<span style="font-family:var(--font-mono);font-size:12px;white-space:nowrap">{{{{ w.worn }}}} / {{{{ w.rec }}}}</span></span><span data-count="{{{{ w.authors }}}}" style="text-align:right;font-variant-numeric:tabular-nums">{{{{ w.authors }}}}</span></div></sc-for>
+                    <div style="height:8px"></div>
                   </section>
                 </sc-if>
 
                 <sc-if value="{{{{ sigVNew }}}}" hint-placeholder-val="{{{{ false }}}}">
-                  <section data-anim="rise" style="{CARD};display:flex;flex-direction:column;overflow:hidden">
-                    <div style="{HEAD}">처음 보는 표현</div>
-                    <div style="display:grid;grid-template-columns:minmax(120px,1fr) 70px 80px minmax(160px,2fr) minmax(100px,1fr);gap:12px;padding:8px 20px;font-size:11px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);{ROWB}"><span>표현</span><span>처음 본 날</span><span>최근 6주</span><span>처음 본 문장</span><span>연결 후보 태그</span></div>
-                    <sc-for list="{{{{ sigNew }}}}" as="n" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:minmax(120px,1fr) 70px 80px minmax(160px,2fr) minmax(100px,1fr);gap:12px;padding:10px 20px;font-size:13px;{ROWB}"><span style="font-weight:600">{{{{ n.t }}}}</span><span style="font-family:var(--font-mono);font-size:12px">{{{{ n.first }}}}</span><span style="font-family:var(--font-mono);font-size:12px">{{{{ n.trend }}}}</span><span>{{{{ n.s }}}}</span><span><span style="{CHIP}">{{{{ n.link }}}}</span></span></div></sc-for>
+                  <{SEC}>
+                    {HEAD.format(t='처음 보는 표현', q=Q.format(tip='태그 사전에 없는 말이 늘기 시작하면 처음 나온 문장 하나와 함께 남깁니다. 어느 태그와 이어질지는 후보입니다.'))}
+                    {_th(G_NEW, '표현', '처음 본 날', '6주', '처음 본 문장', '연결 후보 태그')}
+                    <sc-for list="{{{{ sigNew }}}}" as="n" hint-placeholder-count="3">{PLAIN.format(tip='{{ n.s }}', g=G_NEW)}<span style="font-size:14px;font-weight:600">{{{{ n.t }}}}</span><span style="font-family:var(--font-mono);font-size:12px">{{{{ n.first }}}}</span><span style="font-family:var(--font-mono);font-size:12px">{{{{ n.trend }}}}</span><span>{{{{ n.s }}}}</span><span><span style="{CHIP}">{{{{ n.link }}}}</span></span></div></sc-for>
+                    <div style="height:8px"></div>
                   </section>
                 </sc-if>
 
                 <sc-if value="{{{{ sigVEval }}}}" hint-placeholder-val="{{{{ false }}}}">
-                  <section data-anim="rise" style="{CARD};display:flex;flex-direction:column;overflow:hidden">
-                    <div style="{HEAD}">검증: 판매 반응보다 먼저 잡았나</div>
-                    <div style="display:grid;grid-template-columns:minmax(100px,1fr) 110px 90px 70px minmax(140px,1.5fr);gap:12px;padding:8px 20px;font-size:11px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);{ROWB}"><span>소스</span><span>30건 중 미리 잡음</span><span>앞선 날수</span><span>헛경보</span><span>상태</span></div>
-                    <sc-for list="{{{{ sigEval }}}}" as="e" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:minmax(100px,1fr) 110px 90px 70px minmax(140px,1.5fr);gap:12px;padding:10px 20px;font-size:13px;{ROWB}"><span style="font-weight:600">{{{{ e.src }}}}</span><span style="font-variant-numeric:tabular-nums">{{{{ e.caught }}}}</span><span style="font-variant-numeric:tabular-nums">{{{{ e.lead }}}}</span><span style="font-variant-numeric:tabular-nums">{{{{ e.fa }}}}</span><span style="color:var(--color-muted)">{{{{ e.status }}}}</span></div></sc-for>
-                    <div style="padding:12px 20px 16px;{SUB}">판매 반응은 쇼핑 클릭 지수로 정한 "팔리기 시작한 날" 30건입니다. 반년 안에 먼저 잡으면 미리 잡은 것으로 칩니다.</div>
+                  <{SEC}>
+                    {HEAD.format(t='검증: 판매 반응보다 먼저 잡았나', q=Q.format(tip='판매 반응은 쇼핑 클릭 지수로 정한 팔리기 시작한 날 30건입니다. 반년 안에 먼저 잡으면 미리 잡은 것으로 칩니다.'))}
+                    {_th(G_EVAL, '소스', '30건 중 미리 잡음', '앞선 날수', '헛경보', '상태')}
+                    <sc-for list="{{{{ sigEval }}}}" as="e" hint-placeholder-count="4">{PLAIN.format(tip='{{ e.status }}', g=G_EVAL)}<span style="font-size:14px;font-weight:600">{{{{ e.src }}}}</span><span style="font-variant-numeric:tabular-nums">{{{{ e.caught }}}}</span><span style="font-variant-numeric:tabular-nums">{{{{ e.lead }}}}</span><span style="font-variant-numeric:tabular-nums">{{{{ e.fa }}}}</span><span style="color:var(--color-muted)">{{{{ e.status }}}}</span></div></sc-for>
+                    <div style="height:8px"></div>
                   </section>
-                  <section data-anim="rise" style="{CARD};display:flex;flex-direction:column">
-                    <div style="{HEAD}">연동: 쇼핑몰로 보내는 신호 (웹훅)</div>
-                    <div style="padding:12px 20px 0;{SUB}">신호가 생기면 쇼핑몰이 지정한 주소로 아래 모양의 데이터를 보냅니다. 쇼핑몰은 태그 ID 로 자기 상품을 찾아 배치나 발주 검토에 씁니다.</div>
-                    <div style="margin:12px 20px 20px;padding:14px 16px;background:var(--color-canvas);border-radius:8px;white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;line-height:1.6">{{{{ sigHook }}}}</div>
+                  <{SEC}>
+                    {HEAD.format(t='연동: 쇼핑몰로 보내는 신호', q=Q.format(tip='신호가 생기면 쇼핑몰이 지정한 주소로 아래 모양의 데이터를 보냅니다(웹훅). 쇼핑몰은 태그 ID 로 자기 상품을 찾아 배치나 발주 검토에 씁니다.'))}
+                    <div style="margin:0 20px 20px;padding:14px 16px;background:var(--color-canvas);border-radius:8px;white-space:pre-wrap;font-family:var(--font-mono);font-size:12px;line-height:1.6">{{{{ sigHook }}}}</div>
                   </section>
                 </sc-if>
               </sc-if>
@@ -179,20 +232,22 @@ def _ret() -> str:
     return (
         BENTO_JS + card +
         "      sigNew: SIG.newTerms, sigEval: SIG.eval,\n"
-        "      ...(() => { const v = s.sigView || 'sum', V = [['sum', '요약'], ['list', '신호'], ['asp', '특징과 감성'], ['wear', '입는 방식'], ['new', '처음 보는 표현'], ['eval', '검증과 연동']]; "
-        "return { sigViews: V.map(([k, label]) => ({ label, bg: v === k ? INK : 'transparent', fg: v === k ? 'var(--color-canvas)' : 'var(--color-body)', go: () => this.setState({ sigView: k }) })), "
+        "      ...(() => { const V = [['sum', '요약'], ['list', '신호'], ['asp', '특징과 감성'], ['wear', '입는 방식'], ['new', '처음 보는 표현'], ['eval', '검증과 연동']], v = s.sigView || 'sum'; "
+        "return { sigJr: { items: V.map(x => x[1]), value: (V.find(x => x[0] === v) || V[0])[1], change: lab => { const k = (V.find(x => x[1] === lab) || V[0])[0]; this.setState({ sigView: k }); } }, "
         "sigVSum: v === 'sum', sigVList: v === 'list', sigVAsp: v === 'asp', sigVWear: v === 'wear', sigVNew: v === 'new', sigVEval: v === 'eval' }; })(),\n"
-        "      ...(() => { const op = s.sigOpen === undefined ? SIG.signals[0].name : s.sigOpen; "
-        "return { sigRows: SIG.signals.map(x => { const bs = x.series.blog, mx = Math.max(1, ...bs), n = Math.max(1, bs.length - 1); "
-        "const P = bs.map((v, i) => (i ? 'L' : 'M') + (i * 300 / n).toFixed(1) + ' ' + (92 - v / mx * 84).toFixed(1)).join(' '); "
-        "const r = x.reaction, T = Math.max(1, r.like + r.worn + r.dislike), lp = Math.round(r.like / T * 100), on = op === x.name; "
-        "return { ...x, blogPath: P, area: P + ' L300 100 L0 100 Z', likeDash: lp + ' 100', likeNum: lp, likePct: lp + '%', wornPct: Math.round(r.worn / T * 100) + '%', dislikePct: Math.round(r.dislike / T * 100) + '%', "
-        "prods: x.products, open: on, rot: on ? '180deg' : '0deg', rowBg: on ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ sigOpen: on ? null : x.name }), "
-        f"stages: {stages}.map((t, j) => ({{ t, bg: j < x.stage ? 'var(--color-surface-strong)' : j === x.stage ? INK : 'transparent', fg: j === x.stage ? 'var(--color-canvas)' : j < x.stage ? INK : MUTED }})) }}; }}) }}; }})(),\n"
+        "      sigRows: SIG.signals.map(x => { const bs = x.series.blog, mx = Math.max(1, ...bs), mn = Math.min(...bs), n = Math.max(1, bs.length - 1); "
+        "const spark = bs.map((v, i) => (i ? 'L' : 'M') + (i * 120 / n).toFixed(1) + ' ' + (26 - (v - mn) / Math.max(1, mx - mn) * 24).toFixed(1)).join(' '); "
+        "const r = x.reaction, T = Math.max(1, r.like + r.worn + r.dislike), pc = v => Math.round(v / T * 100), exp = s.sigOpen === x.name; "
+        "return { ...x, spark, sparkTxt: bs[0] + ' → ' + bs[bs.length - 1], likeNum: pc(r.like), likeW: pc(r.like) + '%', "
+        "parts: [['호평', r.like, '좋다, 예쁘다처럼 좋게 쓴 글'], ['착용', r.worn, '샀다, 입었다처럼 실제로 입은 글'], ['불만', r.dislike, '춥다, 불편하다처럼 불만을 쓴 글']].map(([label, v, desc]) => ({ label, desc, v: pc(v) + '%', w: pc(v) + '%' })), "
+        "exp, caret: exp ? '▴' : '▾', bg: exp ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ sigOpen: exp ? null : x.name }), "
+        f"stages: {stages}.map((t, j) => ({{ t, bg: j < x.stage ? 'var(--color-surface-strong)' : j === x.stage ? INK : 'transparent', fg: j === x.stage ? 'var(--color-canvas)' : j < x.stage ? INK : MUTED }})) }}; }}),\n"
         "      ...(() => { const A = SIG.aspects || [], f = s.sigAsp || (A[0] || {}).feature, a = A.find(x => x.feature === f) || A[0] || { items: [], products: [] }; "
         "const pp = Math.round(a.pos / Math.max(1, a.pos + a.neg) * 100); "
-        "return { aspChips: A.map(x => ({ label: x.feature, bg: x.feature === a.feature ? INK : 'transparent', fg: x.feature === a.feature ? 'var(--color-canvas)' : 'var(--color-body)', go: () => this.setState({ sigAsp: x.feature }) })), "
-        "asp: { ...a, posPct: pp + '%', posDash: pp + ' 100', items: a.items.map(it => ({ ...it, posW: Math.round(it.posN / Math.max(1, it.posN + it.negN) * 100) + '%' })) } }; })(),\n"
+        "return { aspJr: { items: A.map(x => x.feature), value: a.feature, change: lab => this.setState({ sigAsp: lab, aspOpen: null }) }, "
+        "asp: { ...a, posNum: pp, posDash: pp + ' 100', items: a.items.map(it => { const t = Math.max(1, it.posN + it.negN), q = Math.round(it.posN / t * 100), exp = s.aspOpen === it.item; "
+        "return { ...it, posNum: q, posW: q + '%', exp, caret: exp ? '▴' : '▾', bg: exp ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ aspOpen: exp ? null : it.item }), "
+        "parts: [{ label: '좋음', desc: it.pos, v: it.posN, w: q + '%' }, { label: '불편', desc: it.neg, v: it.negN, w: (100 - q) + '%' }] }; }) } }; })(),\n"
         "      sigWear: (SIG.wear || []).map(w => ({ ...w, wornW: Math.round(w.worn / Math.max(1, w.worn + w.rec) * 100) + '%' })),\n"
         "      sigHook: JSON.stringify({ type: 'trend_signal', detected_at: SIG.signals[0].first, label: SIG.signals[0].name, tags: SIG.signals[0].tags, "
         "change_7d: SIG.signals[0].change, reaction: SIG.signals[0].reaction, evidence: SIG.signals[0].quotes.map(q => q.src) }, null, 2),\n      "
@@ -201,21 +256,27 @@ def _ret() -> str:
 
 ACT_TEMPLATE = f"""
               <sc-if value="{{{{ pn.isActions }}}}" hint-placeholder-val="{{{{ false }}}}">
-                <span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">이번 주 할 일</span>
-                <span style="{SUB}">이번 주 신호를 셀러의 상품과 재고에 맞춰 다음 행동을 고릅니다. 셀러 상품, 재고, 판매는 가상 데이터입니다.</span>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">이번 주 할 일</span>{Q.format(tip='이번 주 신호를 셀러의 상품과 재고에 맞춰 다음 행동을 고릅니다. 리오더와 소싱은 되돌리기 어려워 여러 주 이어진 신호에만 제안합니다.')}</span><span style="{SUB}">셀러 상품, 재고, 판매는 가상 데이터</span></div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px">
-                  <sc-for list="{{{{ actTiles }}}}" as="t" hint-placeholder-count="4"><div data-anim="rise" data-anim-i="{{{{ $index }}}}" style="{CARD};padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--color-body)">{{{{ t.label }}}}</span><span style="font-size:24px;font-variant-numeric:tabular-nums">{{{{ t.value }}}}</span></div></sc-for>
+                  <sc-for list="{{{{ actTiles }}}}" as="t" hint-placeholder-count="4"><div data-anim="rise" data-anim-i="{{{{ $index }}}}" style="{CARD};padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:var(--color-body)">{{{{ t.label }}}}</span><span style="display:flex;align-items:baseline;gap:3px"><span data-count="{{{{ t.n }}}}" style="font-size:24px;font-variant-numeric:tabular-nums">{{{{ t.n }}}}</span><span style="font-size:13px;color:var(--color-muted)">개</span></span></div></sc-for>
                 </div>
-                <section data-anim="rise" style="{CARD};display:flex;flex-direction:column;overflow:hidden">
-                  <div style="display:grid;grid-template-columns:110px 150px 90px minmax(0,1fr) 20px;gap:14px;padding:8px 20px;font-size:11px;font-weight:600;color:var(--color-body);background:var(--color-canvas-soft);{ROWB}"><span>유형</span><span>행동</span><span>신호</span><span>이유</span><span></span></div>
-                  <sc-for list="{{{{ actRows }}}}" as="a" hint-placeholder-count="6"><div>
-                    <div onClick="{{{{ a.toggle }}}}" style="display:grid;grid-template-columns:110px 150px 90px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:12px 20px;cursor:pointer;font-size:13px;background:{{{{ a.rowBg }}}};{ROWB}"><span style="font-weight:600">{{{{ a.type }}}}</span><span style="display:flex;align-items:center;gap:6px"><span style="{CHIP};background:var(--color-ink);color:var(--color-canvas)">{{{{ a.action }}}}</span><span style="font-size:12px;font-weight:600">{{{{ a.qtyText }}}}</span></span><span style="color:var(--color-body)">{{{{ a.signal }}}}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-body)">{{{{ a.reason }}}}</span>{CHEV.format(v='a')}</div>
-                    <sc-if value="{{{{ a.open }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display:flex;flex-direction:column;background:var(--color-canvas-soft);{ROWB}">
-                      <div style="padding:12px 20px 0;font-size:14px;line-height:1.7">{{{{ a.reason }}}}</div>
-                      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;padding:12px 20px 14px"><sc-for list="{{{{ a.kv }}}}" as="k" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">{{{{ k.k }}}}</span><span style="font-size:15px;font-variant-numeric:tabular-nums">{{{{ k.v }}}}</span><span style="font-size:11px;color:var(--color-muted)">{{{{ k.s }}}}</span></div></sc-for></div>
-                      <sc-if value="{{{{ a.hasRefs }}}}" hint-placeholder-val="{{{{ false }}}}"><sc-for list="{{{{ a.refs }}}}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:48px 56px 120px minmax(0,1fr);gap:12px;padding:8px 20px;font-size:13px;border-top:1px solid var(--color-hairline-soft)"><span style="color:var(--color-muted)">{{{{ r.rank }}}}</span><span style="font-weight:600">{{{{ r.move }}}}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{{{ r.brand }}}}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{{{ r.name }}}}</span></div></sc-for></sc-if>
-                    </div></sc-if>
-                  </div></sc-for>
+                <{SEC}>
+                  {HEAD.format(t='상품별 다음 행동', q=Q.format(tip='줄을 누르면 근거 수치와 이번 주 오른 같은 유형 상품이 펼쳐집니다.'))}
+                  {_th(G_ACT, '유형', '행동', '신호', '이유', '')}
+                  <sc-for list="{{{{ actRows }}}}" as="a" hint-placeholder-count="6">
+                    {ROWO.format(v='a', g=G_ACT)}
+                      <span style="font-size:14px;font-weight:600">{{{{ a.type }}}}</span>
+                      <span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="{CHIP};background:var(--color-ink);color:var(--color-canvas);white-space:nowrap">{{{{ a.action }}}}</span><span style="font-size:12px;font-weight:600;white-space:nowrap">{{{{ a.qtyText }}}}</span></span>
+                      <span style="font-size:13px;color:var(--color-body)">{{{{ a.signal }}}}</span>
+                      <span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-body)">{{{{ a.reason }}}}</span>
+                    {ROWC.format(v='a')}
+                    {OPEN.format(v='a')}
+                        <span style="font-size:14px;line-height:1.7;text-wrap:pretty">{{{{ a.reason }}}}</span>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px"><sc-for list="{{{{ a.kv }}}}" as="k" hint-placeholder-count="5"><div style="display:flex;flex-direction:column;gap:2px"><span style="{SUB}">{{{{ k.k }}}}</span><span style="font-size:15px;font-variant-numeric:tabular-nums">{{{{ k.v }}}}</span><span style="font-size:11px;color:var(--color-muted)">{{{{ k.s }}}}</span></div></sc-for></div>
+                        <sc-if value="{{{{ a.hasRefs }}}}" hint-placeholder-val="{{{{ false }}}}"><div style="display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--color-hairline-soft)"><sc-for list="{{{{ a.refs }}}}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:48px 56px 120px minmax(0,1fr);gap:12px;font-size:13px"><span style="color:var(--color-muted)">{{{{ r.rank }}}}</span><span style="font-weight:600">{{{{ r.move }}}}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{{{ r.brand }}}}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{{{ r.name }}}}</span></div></sc-for></div></sc-if>
+                      </div></sc-if>
+                    </div>
+                  </sc-for>
                 </section>
               </sc-if>
 """
@@ -306,15 +367,15 @@ def add_signals_tab(src: str) -> tuple[str, int]:
         raise SystemExit("흐름 메뉴 패치: sideRowsMap 기준점을 못 찾았다")
     src = src.replace(anchor, "    " + _js(data) + "    const ACT = " + json.dumps(acts, ensure_ascii=False) + ";\n" + anchor +
                       "      signals: SIG.signals.map(x => ({ tag: x.kind, tagBg: 'var(--color-surface-strong)', tagFg: 'var(--color-body)', "
-                      "label: x.name, sub: x.change + ', ' + x.first + ' 부터', go: () => this.openTab('signals') })),\n"
+                      "label: x.name, sub: x.change + ', ' + x.first + ' 부터', go: () => { this.setState({ sigView: 'list', sigOpen: x.name }); this.openTab('signals'); } })),\n"
                       "      actions: ACT.map(x => ({ tag: x.action, tagBg: INK, tagFg: 'var(--color-canvas)', "
-                      "label: x.type, sub: '신호: ' + x.signal, go: () => this.openTab('actions') })),\n")
+                      "label: x.type, sub: '신호: ' + x.signal, go: () => { this.setState({ actOpen: x.type }); this.openTab('actions'); } })),\n")
     anchor = "      ledgerTiles: ["
     if src.count(anchor) != 1:
         raise SystemExit("흐름 메뉴 패치: ledgerTiles 기준점을 못 찾았다")
     act_ret = ("actTiles: (() => { const c = {}; ACT.forEach(x => { c[x.action] = (c[x.action] || 0) + 1; }); "
-               "return Object.entries(c).map(([label, v]) => ({ label, value: v + '개' })); })(),\n"
-               "      actRows: ACT.map(x => { const on = s.actOpen === x.type; return { ...x, open: on, rot: on ? '180deg' : '0deg', rowBg: on ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ actOpen: on ? null : x.type }) }; }),\n      ")
+               "return Object.entries(c).map(([label, n]) => ({ label, n })); })(),\n"
+               "      actRows: ACT.map(x => { const exp = s.actOpen === x.type; return { ...x, exp, caret: exp ? '▴' : '▾', bg: exp ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ actOpen: exp ? null : x.type }) }; }),\n      ")
     src = src.replace(anchor, "      " + _ret() + act_ret + "ledgerTiles: [")
     anchor = '              <sc-if value="{{ pn.isLedger }}" hint-placeholder-val="{{ false }}">'
     if src.count(anchor) != 1:

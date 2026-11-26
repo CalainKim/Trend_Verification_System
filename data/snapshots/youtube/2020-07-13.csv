@@ -1,0 +1,3 @@
+observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
+2020-07-13,2026-11-26T08:30:36+00:00,youtube,염색,q=코디;block=28d,upload_count,174.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""염색 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-c62117eb
+2020-07-13,2026-11-26T08:30:16+00:00,youtube,하프집업,q=코디;block=28d,upload_count,9.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""하프집업 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-c62117eb

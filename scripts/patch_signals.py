@@ -8,8 +8,8 @@ patch_design.py 가 부른다.
   메뉴     '흐름' 묶음 = 1 초기 신호, 2 유형과 상품, 3 급상승 상품, 4 검증 기록, 5 이번 주 할 일.
            '보고' 묶음 = 주간 요약, 알림, 기준 설정. '지금 유행(2차)'은 초기 신호와 겹쳐 메뉴에서 뺀다
            (명령 창으로는 연다). 새 아이콘 spark, flag 는 build_web.sh 가 부품 복사본에 더한다
-  첫 화면   초기 신호로 연다. 오른쪽 속성 칸은 닫힌 채로, 시작 안내 창은 띄우지 않는다
-           (2026-11-25, 화면이 복잡하다는 의견)
+  첫 화면   초기 신호로 연다. 오른쪽 속성 칸은 닫힌 채로. 처음 한 번은 4단계 시작 안내를 띄운다
+           (patch_onboard.py, 2026-11-26 처음 와서 뭘 할지 모르겠다는 의견)
   화면     기존 화면과 같은 제목, 타일, 카드, 줄 스타일과 디자인 시스템 색 변수만 쓴다
   데이터   data/mock/signals.json. 수집 자료가 쌓이면 같은 모양으로 바꾼다
 """
@@ -348,7 +348,6 @@ EDITS = [
     # 첫 화면: 초기 신호, 오른쪽 칸 닫힘, 시작 안내 창 없음
     ("act: 'trend', side: W >= 860, insp: W >= 1240,", "act: 'signals', side: W >= 860, insp: false,"),
     ("tabs: [{ id: 'ov', kind: 'overview' }], active: 'ov',", "tabs: [{ id: 'sig', kind: 'signals' }, { id: 'ov', kind: 'overview' }], active: 'sig',"),
-    ("guide: !saved.guideSeen,", "guide: false,"),
 ]
 
 
@@ -376,9 +375,11 @@ def add_signals_tab(src: str) -> tuple[str, int]:
     act_ret = ("actTiles: (() => { const c = {}; ACT.forEach(x => { c[x.action] = (c[x.action] || 0) + 1; }); "
                "return Object.entries(c).map(([label, n]) => ({ label, n })); })(),\n"
                "      actRows: ACT.map(x => { const exp = s.actOpen === x.type; return { ...x, exp, caret: exp ? '▴' : '▾', bg: exp ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ actOpen: exp ? null : x.type }) }; }),\n      ")
-    src = src.replace(anchor, "      " + _ret() + act_ret + "ledgerTiles: [")
+    from patch_onboard import RET as ONB_RET, add_onboarding
+    src = src.replace(anchor, "      " + _ret() + act_ret + ONB_RET + "ledgerTiles: [")
     anchor = '              <sc-if value="{{ pn.isLedger }}" hint-placeholder-val="{{ false }}">'
     if src.count(anchor) != 1:
         raise SystemExit("흐름 메뉴 패치: 검증 기록 화면 기준점을 못 찾았다")
     src = src.replace(anchor, TEMPLATE.rstrip("\n") + "\n" + ACT_TEMPLATE.rstrip("\n") + "\n\n" + anchor)
-    return src, n + 3
+    src = add_onboarding(src)
+    return src, n + 4

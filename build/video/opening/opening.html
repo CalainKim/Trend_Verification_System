@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>오프닝 모션</title>
+<style>
+/* 오프닝 14.5초, 1920x1080. 모든 움직임은 seek(t) 가 계산한다(타이머, CSS 전환 없음). */
+@font-face{font-family:GB;src:url("file:///Users/kim_doeun/Library/Fonts/GmarketSansTTFBold.ttf")}
+@font-face{font-family:GM;src:url("file:///Users/kim_doeun/Library/Fonts/GmarketSansTTFMedium.ttf")}
+@font-face{font-family:GL;src:url("file:///Users/kim_doeun/Library/Fonts/GmarketSansTTFLight.ttf")}
+:root{--p:#933895;--ink:#1d1320;--tail:#8b8b92}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:#4f0c55 url(assets/bg_page.jpg) 0 0/1920px 1080px no-repeat;font-family:GM,sans-serif}
+#endbg{position:absolute;inset:0;background:url(assets/bg_cover.jpg) 0 0/1920px 1080px no-repeat;opacity:0}
+#view{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 50%;overflow:hidden}
+#world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#world>*{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.scr{width:1500px;height:1050px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 50px 120px rgba(20,0,30,.45),0 8px 22px rgba(20,0,30,.25)}
+.scr img{width:100%;height:100%;display:block}
+.lab{font-family:GB;color:#fff;font-size:170px;letter-spacing:-4px;white-space:nowrap;width:1100px;text-align:right;line-height:1}
+.lab small{display:block;font-family:GM;font-size:80px;color:rgba(255,255,255,.6);letter-spacing:0;margin-bottom:16px}
+.pc{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.9) inset}
+.pc img{width:100%;height:100%;display:block}
+.sh{background:#12001a;border-radius:16px}
+.photo{border-radius:22px;overflow:hidden;background:#eee;border:5px solid #fff}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{height:64px;border-radius:32px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 26px;font-family:GM;font-size:28px;color:var(--ink);white-space:nowrap;box-shadow:0 0 0 1.5px rgba(29,19,32,.08)}
+.chip small{font-size:22px;color:#8f8496}
+.chip b{font-family:GB;color:var(--p);font-weight:400}
+.quote{height:auto;padding:20px 30px;border-radius:24px;flex-direction:column;align-items:flex-start;gap:6px}
+.quote span{font-size:32px}
+.tag{height:80px;border-radius:40px;background:#ffd43b;color:#3b0a40;font-family:GB;font-size:36px;padding:0 34px;display:flex;align-items:center;gap:16px;white-space:nowrap;box-shadow:0 18px 40px rgba(20,0,30,.35)}
+.tag i{font-style:normal;font-family:GM;font-size:28px;opacity:.85}
+.count{height:58px;border-radius:29px;background:#fff;font-family:GM;font-size:26px;padding:0 24px;display:flex;align-items:center;gap:12px;white-space:nowrap;color:#6d6372;box-shadow:0 0 0 1.5px rgba(147,56,149,.18)}
+.count b{font-family:GB;color:var(--p);font-weight:400}
+.tile{width:200px;height:200px;border-radius:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.46),rgba(255,255,255,.12));border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 20px 50px rgba(20,0,30,.3)}
+.tile svg{width:96px;height:96px}
+.tile.w{background:linear-gradient(145deg,#ffffff,#efe4f0)}
+/* 초점 흐림: 렌즈에 가까운 아래쪽과 먼 위쪽 */
+.dof{position:absolute;left:0;right:0;pointer-events:none}
+#dofB1{bottom:0;height:52%;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,transparent 100%)}
+#dofB2{bottom:0;height:26%;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 100%);mask-image:linear-gradient(to top,#000 10%,transparent 100%)}
+#dofT{top:0;height:30%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,transparent 100%)}
+#fogT{position:absolute;left:0;right:0;top:0;height:42%;background:url(assets/bg_page.jpg) 0 0/1920px 1080px no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,transparent 100%)}
+/* 끝 화면 */
+#end{position:absolute;inset:0;pointer-events:none}
+#badge{position:absolute;left:50%;top:56px;transform:translateX(-50%);height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 20px 0 8px;font-family:GM;font-size:22px;color:var(--ink);box-shadow:0 6px 20px rgba(26,33,51,.08),0 0 0 1px rgba(26,33,51,.05)}
+#badge em{width:34px;height:34px;border-radius:50%;background:#111;color:#fff;font-style:normal;font-family:GB;font-size:14px;display:flex;align-items:center;justify-content:center}
+.line{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+#l1{top:128px;font-family:GB;font-size:80px;letter-spacing:-2px;color:#fff}
+#l2{top:220px;font-family:GL;font-size:62px;letter-spacing:-1.5px;color:#ead5ee}
+.wd{display:inline-block;margin:0 .13em}
+.ft{position:absolute;border-radius:40px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 60px rgba(26,33,51,.18)}
+.ft img{width:100%;height:100%;object-fit:cover;display:block}
+.blob{position:absolute;border-radius:50%}
+</style></head>
+<body>
+<div id="endbg"></div>
+<div id="view"><div id="world"></div>
+  <div id="fogT"></div>
+  <div class="dof" id="dofT"></div><div class="dof" id="dofB1"></div><div class="dof" id="dofB2"></div>
+</div>
+<div id="over" style="position:absolute;inset:0;pointer-events:none"><div class="ft" id="op0"><img src="assets/tee.jpg"></div><div class="ft" id="op1"><img src="assets/shirt.jpg"></div><div class="ft" id="op2"><img src="assets/pants.jpg"></div></div>
+<div id="end">
+  <div class="blob" id="bl1"></div><div class="blob" id="bl2"></div>
+  <div class="ft" id="ft1"><img src="assets/tee.jpg"></div>
+  <div class="ft" id="ft2"><img src="assets/pants.jpg"></div>
+  <div class="tile" id="ft3" style="position:absolute"></div>
+  <div id="badge"><em>TC</em>트렌드세터</div>
+  <div class="line" id="l1"></div><div class="line" id="l2"></div>
+</div>
+<script src="assets/pieces.js"></script>
+<script>
+const W = 1920, H = 1080, F = 1700;          // 화면, 초점거리(perspective)
+const SW = 1500, SH = 1050, GAP = 120, STEP = SH + GAP;
+const D2R = Math.PI / 180;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const ss = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+const eo = u => { u = clamp(u); return 1 - Math.pow(1 - u, 3); };
+const eio = u => { u = clamp(u); return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const world = document.getElementById('world');
+const el = (html, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; world.appendChild(d); return d; };
+
+/* 아이콘(브랜드 로고 대신 일반 기호) */
+const IC = {
+  play: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#933895"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
+  talk: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 5h11a3 3 0 013 3v5a3 3 0 01-3 3H9l-4 3v-3a3 3 0 01-1-2V8a3 3 0 010-3z" opacity=".95"/><circle cx="8" cy="10.5" r="1.2" fill="#933895"/><circle cx="11.5" cy="10.5" r="1.2" fill="#933895"/><circle cx="15" cy="10.5" r="1.2" fill="#933895"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2" stroke-linecap="round"/></svg>',
+};
+
+/* ---------- 카메라: 속도 곡선을 적분한 비행 ---------- */
+const spd = t => t < .6 ? .5 * ss(t / .6) : t < 1.25 ? .5 : t < 1.6 ? lerp(.5, 1, ss(span(t, 1.25, 1.6))) :
+  t < 7.3 ? 1 + .06 * Math.sin((t - 1.6) * 1.1) : lerp(1, .12, ss(span(t, 7.3, 8.3)));
+const DT = 1 / 600, CUM = [0];
+for (let i = 1; i <= 15 * 600; i++) CUM.push(CUM[i - 1] + spd((i - .5) * DT) * DT);
+const Y0 = 380, Y1 = 4 * STEP + 330;              // 출발(1화면 위쪽 절반) → 도착(5화면 할 일 카드)
+const KAT = CUM[Math.round(8.2 * 600)];
+const flyY = t => Y0 + (Y1 - Y0) * CUM[Math.round(clamp(t, 0, 14.9) * 600)] / KAT;
+const tAt = y => { let lo = 0, hi = 8.2; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; flyY(m) < y ? lo = m : hi = m; } return lo; };
+
+const TILT = 56, OVER_D = 10200, CARD_S = 0.6, CARD_D = F / CARD_S, CARD_TOP = 336;
+function camera(t) {
+  let cx = SW / 2, cy, D, th = TILT, dof = 1;
+  const Df = lerp(1750, 2050, eo(t / 8.2));
+  if (t < 7.75) { cy = flyY(t); D = Df; }
+  else if (t < 9.25) {                                 // 솟아오르기: 로그 줌, 기울기 펴기
+    const u = span(t, 7.75, 9.25), e = ss(u);
+    D = Math.exp(lerp(Math.log(lerp(1750, 2050, eo(7.75 / 8.2))), Math.log(OVER_D), e));
+    th = lerp(TILT, 0, ss(span(t, 8.1, 9.0)));
+    cy = lerp(flyY(t), 2.5 * STEP - GAP / 2, ss(span(t, 7.9, 9.15)));
+    dof = 1 - ss(span(t, 7.8, 8.8));
+  } else if (t < 9.47) { D = OVER_D * (1 - .035 * ss(span(t, 9.25, 9.47))); th = 0; cy = 2.5 * STEP - GAP / 2; dof = 0; }
+  else {                                               // 다이브: 1화면 위 가장자리를 화면 위쪽에 고정하며 확대
+    const u = eio(span(t, 9.47, 9.97)), Dstart = OVER_D * .965;
+    D = Math.exp(lerp(Math.log(Dstart), Math.log(CARD_D), u));
+    if (t > 9.97) D = CARD_D * (1 - .02 * ss(span(t, 9.97, 14.5)));
+    const s = F / D, s0 = F / Dstart, top0 = H / 2 - (2.5 * STEP - GAP / 2) * s0;
+    const top = lerp(top0, CARD_TOP, u);
+    cy = (H / 2 - top) / s; th = 0; dof = 0;
+  }
+  return { cx, cy, D, th, dof };
+}
+
+/* ---------- 바닥: 화면 5장과 단계 이름 ---------- */
+const NAMES = [['01', '초기 신호'], ['02', '근거 원문'], ['03', '유형과 상품'], ['04', '검증 기록'], ['05', '이번 주 할 일']];
+const floor = [];
+for (let i = 0; i < 5; i++) {
+  const s = el(`<img src="assets/s${i}.jpg">`, 'scr'); floor.push({ e: s, x: 0, y: i * STEP, w: SW, h: SH, scr: i });
+  const l = el(`<small>${NAMES[i][0]}</small>${NAMES[i][1]}`, 'lab'); floor.push({ e: l, x: -1480, y: i * STEP + 330, w: 1100, h: 280, lab: 1 });
+}
+
+/* ---------- 떠오르는 조각 ---------- */
+const P = [];
+function piece(e, o) { const sh = el('', 'sh'); P.push(Object.assign({ e, sh, x: 0, y: 0, w: 100, h: 100, z: 60, a: 30, t0: 0, dur: 1.1 }, o)); }
+
+function build(meta) {
+  const LIFT = { hero: [70, 30], rate: [46, 22], lead: [40, 26], st1: [80, 34], st2: [110, 40], st3: [80, 34] };
+  for (const m of meta.pieces) {
+    const [z, a] = LIFT[m.name] || [60 + 20 * (m.name.charCodeAt(2) % 2), 34];
+    const e = el(`<img src="assets/${m.name}.png">`, 'pc');
+    const y = m.screen * STEP + m.y, t0 = m.screen === 0 ? 0.1 : tAt(y - 950);
+    piece(e, { x: m.x, y, w: m.w, h: m.h, z, a, t0, dur: m.screen === 0 ? 1.25 : 1.2 });
+  }
+  // 바깥 신호 타일 4개: 1화면 위 모서리 바깥
+  const tiles = [['play', -330, 140, 190], ['pen', -250, 470, 150], ['talk', 1640, 120, 180], ['bag', 1560, 460, 150]];
+  tiles.forEach(([ic, x, y, z], k) => piece(el(IC[ic], 'tile'), { x, y, w: 200, h: 200, z, a: 40, t0: .1 + k * .08, dur: 1.25, grow: 1 }));
+  // 3화면: 원문 인용 두 개, 옷 사진 세 장, 상품명 칩 세 개
+  const S3 = 2 * STEP;
+  piece(el('<span>“<b>스트라이프</b> 셔츠를 …”</span><small>셔츠 영상</small>', 'chip quote'), { x: 420, y: S3 + 110, w: 400, h: 108, z: 70, a: 30, t0: tAt(S3 + 110 - 950) });
+  piece(el('<span>“<b>줄무늬</b>가 올블랙에 …”</span><small>슬랙스 영상</small>', 'chip quote'), { x: 900, y: S3 + 150, w: 420, h: 108, z: 80, a: 30, t0: tAt(S3 + 150 - 950) });
+  const PH = [['tee', 'Stripe'], ['shirt', '스트라이프'], ['pants', '스트라이프']];
+  const PY = S3 + 420;
+  PH.forEach(([src, nm], k) => {
+    const x = 330 + k * 330, h = [130, 110, 120][k];
+    piece(el(`<img src="assets/${src}.jpg">`, 'photo'), { x, y: PY + [0, -30, 10][k], w: 270, h: 338, z: h, a: 46, t0: tAt(PY - 900) + k * .07, dur: 1.3, photo: 1 });
+    piece(el(`<small>상품명</small>${nm}`, 'chip'), { x: x + 135 - (nm.length > 6 ? 130 : 110), y: PY + 380, w: nm.length > 6 ? 260 : 220, h: 64, z: h + 30, a: 54, t0: tAt(PY - 820) + k * .07, dur: 1.2, name: k });
+  });
+  window.MERGE_T = tAt(PY) + .55;                      // 사진이 화면 가운데를 지난 직후
+  piece(el('#줄무늬 <i>pattern.stripe</i>', 'tag'), { x: 0, y: 0, w: 430, h: 80, z: 200, a: TILT, t0: 99, tagp: 1 });
+  piece(el('글자 일치 <b>0/3</b> → 사전 연결 <b>3/3</b>', 'count'), { x: 0, y: 0, w: 470, h: 58, z: 150, a: TILT, t0: 99, countp: 1 });
+  seek(0);
+}
+
+/* ---------- 끝 화면 글자 ---------- */
+function words(id, txt) { document.getElementById(id).innerHTML = txt.split(' ').map(w => `<span class="wd">${w}</span>`).join(''); }
+words('l1', '판매보다 먼저,'); words('l2', '바깥에서 뜨는 옷을 찾습니다');
+document.getElementById('ft3').innerHTML = IC.play;
+
+function place(e, x, y, z, rx, op, extra = '') {
+  e.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg)${extra}`;
+  e.style.opacity = op;
+}
+
+function seek(t) {
+  const c = camera(t);
+  world.style.transform = `translateZ(${F - c.D}px) rotateX(${c.th}deg) translate(${-c.cx}px,${-c.cy}px)`;
+  const dive = span(t, 9.47, 9.85);
+  for (const f of floor) {
+    f.e.style.width = f.w + 'px'; f.e.style.height = f.h + 'px';
+    let op = 1;
+    if (f.scr > 0 || f.lab) op = 1 - dive;
+    if (f.lab) op *= ss(span(t, 7.9, 8.8));            // 단계 이름은 솟아오를 때 드러난다
+    if (f.scr === 0) f.e.style.borderRadius = lerp(24, 56, span(t, 9.47, 9.97)) + 'px';
+    place(f.e, f.x, f.y, 0, 0, op);
+  }
+  const MT = window.MERGE_T || 99;
+  for (const p of P) {
+    let x = p.x, y = p.y, z = p.z, a = p.a, op = 1, sc = 1;
+    let u = eo(span(t, p.t0, p.t0 + p.dur));
+    if (p.grow) sc = lerp(.2, 1, u);
+    if (p.name !== undefined) {                        // 상품명 칩: 가운데로 모여 태그가 된다
+      const m = eio(span(t, MT + p.name * .06, MT + .9 + p.name * .06));
+      const tx = SW / 2 - p.w / 2, ty = flyY(Math.min(t, MT + .9)) - 330;
+      x = lerp(x, tx, m); y = lerp(y, ty, m); z = lerp(z * u, 200, m); a = lerp(a * u, TILT, m); u = 1;
+      op = 1 - ss(span(t, MT + .85, MT + 1.05)); sc = lerp(1, .8, m);
+    }
+    if (p.tagp || p.countp) {
+      const on = ss(span(t, MT + .85, MT + 1.15)), off = 1 - ss(span(t, MT + 2.35, MT + 2.7));
+      const ty = flyY(t) - (p.tagp ? 300 : 190);       // 카메라를 따라온다
+      x = SW / 2 - p.w / 2; y = ty; z = p.tagp ? 330 : 260; a = TILT; op = on * off; u = 1;
+      sc = p.tagp ? lerp(.7, 1, eo(span(t, MT + .85, MT + 1.25))) : 1;
+      if (p.countp) op *= ss(span(t, MT + 1.1, MT + 1.4));
+    }
+    const zz = z * u, aa = a * u;
+    if (t > 9.47) op *= 1 - dive;
+    p.e.style.width = p.w + 'px'; p.e.style.height = p.h + 'px';
+    place(p.e, x, y, zz, -aa, op, ` scale(${sc})`);
+    // 그림자: 바닥에 납작하게, 높이에 따라 퍼진다
+    const sh = p.sh; sh.style.width = p.w * sc + 'px'; sh.style.height = p.h * sc * Math.cos(aa * D2R) + 'px';
+    sh.style.filter = `blur(${7 + .5 * zz}px)`;
+    place(sh, x + p.w * (1 - sc) / 2 + .10 * zz, y + p.h * (1 - sc) / 2 + 4 + .36 * zz, 0, 0, .26 * op * (p.tagp || p.countp ? .6 : 1) * clamp(u * 3));
+  }
+  // 초점 흐림
+  const b = c.dof;
+  document.getElementById('dofB1').style.backdropFilter = `blur(${10 * b}px)`;
+  document.getElementById('dofB2').style.backdropFilter = `blur(${22 * b}px)`;
+  document.getElementById('dofT').style.backdropFilter = `blur(${3.5 * b}px)`;
+  document.getElementById('fogT').style.opacity = .7 * b;
+  document.getElementById('endbg').style.opacity = ss(span(t, 9.55, 10.05));
+  ['dofB1', 'dofB2', 'dofT'].forEach(id => document.getElementById(id).style.display = b > .01 ? 'block' : 'none');
+  overPhotos(t);
+  endCard(t);
+}
+
+/* 내려다보는 장면: 띠 오른쪽에 옷 사진 세 장, 다이브 때 밖으로 흩어진다 */
+function overPhotos(t) {
+  const L = [[1330, 300, 250, -7], [1600, 520, 230, 6], [1360, 780, 240, -3]];
+  L.forEach(([x, y, w, r], k) => {
+    const e = document.getElementById('op' + k);
+    const u = eo(span(t, 8.45 + k * .1, 9.05 + k * .1)), out = eio(span(t, 9.5, 9.95));
+    const op = u * (1 - out);
+    e.style.display = op > .005 ? 'block' : 'none'; if (op <= .005) return;
+    const dx = out * (x - 960) * .9, dy = out * (y - 540) * .9 + (1 - u) * 60 + Math.sin(t * 1.4 + k) * 5;
+    e.style.width = w + 'px'; e.style.height = w * 1.25 + 'px';
+    e.style.left = x - w / 2 + dx + 'px'; e.style.top = y - w * .625 + dy + 'px';
+    e.style.opacity = op; e.style.transform = `rotate(${r + out * r}deg) scale(${lerp(.6, 1, u) * (1 + out * .5)})`;
+    e.style.filter = `blur(${10 * (1 - u) + 14 * out}px)`;
+  });
+}
+
+function endCard(t) {
+  const on = t > 9.9;
+  document.getElementById('end').style.display = on ? 'block' : 'none';
+  if (!on) return;
+  const bd = document.getElementById('badge'); bd.style.opacity = ss(span(t, 10.02, 10.3));
+  const wd = (id, t0, step) => [...document.getElementById(id).children].forEach((w, i) => {
+    const u = eo(span(t, t0 + i * step, t0 + i * step + .34));
+    w.style.opacity = u; w.style.transform = `translateY(${16 * (1 - u)}px)`; w.style.filter = `blur(${12 * (1 - u)}px)`;
+  });
+  wd('l1', 10.12, .06); wd('l2', 10.36, .05);
+  // 카드 모서리의 옷 사진과 타일
+  const cardS = F / (CARD_D * (1 - .02 * ss(span(t, 9.97, 14.5))));
+  const cw = SW * cardS, cl = W / 2 - cw / 2, cr = W / 2 + cw / 2, ct = CARD_TOP;
+  const drift = Math.sin(t * 1.3) * 4, pop = k => eo(span(t, 9.9 + k * .07, 10.35 + k * .07));
+  const ft = (id, x, y, s, rot, k) => {
+    const e = document.getElementById(id), u = pop(k);
+    e.style.width = s + 'px'; e.style.height = s * (id === 'ft3' ? 1 : 1.2) + 'px';
+    e.style.left = x - s / 2 + 'px'; e.style.top = y - s / 2 + drift * (k % 2 ? -1 : 1) + 'px';
+    e.style.transform = `rotate(${rot}deg) scale(${lerp(.4, 1, u)})`; e.style.opacity = u;
+    e.style.filter = `blur(${8 * (1 - u)}px)`;
+  };
+  ft('ft1', cl + 10, ct + 30, 170, -9, 0);
+  ft('ft2', cr - 6, ct + 46, 160, 8, 1);
+  ft('ft3', cr + 70, ct + 420, 150, -6, 2);
+  document.getElementById('ft3').style.borderRadius = '40px';
+  const blob = (id, x, y, r, col, k) => {
+    const e = document.getElementById(id), u = ss(span(t, 9.95, 10.8));
+    Object.assign(e.style, { width: r + 'px', height: r + 'px', left: x - r / 2 + Math.sin(t * .7 + k) * 20 + 'px', top: y - r / 2 + 'px', background: col, filter: 'blur(80px)', opacity: .28 * u });
+  };
+  blob('bl1', 160, 1060, 480, '#f0b6ec', 0); blob('bl2', 1780, 1080, 520, '#ffffff', 1);
+}
+
+window.seek = seek;
+window.READY = (async () => {
+  const meta = window.PIECES;
+  build(meta);
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => 0)));
+  seek(0); return 1;
+})();
+</script>
+</body></html>

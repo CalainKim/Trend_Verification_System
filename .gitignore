@@ -39,7 +39,23 @@ private/
 build/html/
 
 # 보고서 산출물은 로컬에만 둔다
-build/
+build/*
+# SOFTCON 포스터와 발표 영상은 만드는 소스만 올린다. 결과물(mp4, pptx, pdf, 이미지)은 로컬에만 둔다
+!build/poster/
+build/poster/*
+!build/poster/*.py
+!build/poster/dg/
+build/poster/dg/*
+!build/poster/dg/*.html
+!build/video/
+build/video/*
+!build/video/make_pt_ppt.py
+!build/video/opening/
+build/video/opening/*
+!build/video/opening/*.html
+!build/video/opening/*.mjs
+!build/video/opening/*.py
+!build/video/opening/motion60_script.js
 docs/images/figures/
 docs/report-figures.html
 

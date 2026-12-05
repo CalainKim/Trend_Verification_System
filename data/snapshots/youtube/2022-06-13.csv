@@ -1,5 +1,7 @@
 observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
 2022-06-13,2026-12-04T08:30:32+00:00,youtube,더블넥,q=코디;block=28d,upload_count,2.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""더블넥 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-d653fab9
+2022-06-13,2026-12-05T08:30:16+00:00,youtube,레이어드,q=코디;block=28d,upload_count,200.0,"{""block_days"": 28, ""capped"": true, ""pages"": 4, ""query"": ""레이어드 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-29b85413
+2022-06-13,2026-12-05T08:31:13+00:00,youtube,맨투맨,q=코디;block=28d,upload_count,190.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""맨투맨 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-29b85413
 2022-06-13,2026-12-03T08:30:10+00:00,youtube,컷아웃,q=코디;block=28d,upload_count,155.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""컷아웃 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-6252bb07
 2022-06-13,2026-12-03T08:30:16+00:00,youtube,컷오프,q=코디;block=28d,upload_count,4.0,"{""block_days"": 28, ""capped"": false, ""pages"": 1, ""query"": ""컷오프 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-6252bb07
 2022-06-13,2026-12-04T08:30:16+00:00,youtube,타이,q=코디;block=28d,upload_count,175.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""타이 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-d653fab9

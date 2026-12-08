@@ -27,18 +27,12 @@ function relationTone(edge){
   return edge.reactionTone||'neutral';
 }
 function relationName(edge,center,repeated){if(edge.kind==='item'&&center?.kind==='brand')return center.label+' '+edge.label;if(edge.kind==='brand'&&edge.itemLabel&&!edge.label.includes(edge.itemLabel))return edge.label+' '+edge.itemLabel;if(edge.kind==='person'&&edge.itemLabel)return edge.label+' 착용 '+edge.itemLabel;const label=edge.label==='시어쉘 겉감'?'시어쉘':edge.label;return repeated&&edge.itemLabel?label+' '+edge.itemLabel:label;}
-function relationCounts(edge){const counts=Object.fromEntries((edge.reactions||[]).map(r=>[r.id,r.count]));return counts;}
-function RelationReaction({edge}){const counts=relationCounts(edge);return <div className="relation-reactions" aria-label="연결된 옷과 특징의 평가"><span data-tone="positive">긍정 {numeric(counts.positive)}</span><span data-tone="negative">부정 {numeric(counts.negative)}</span>{counts.mixed>0&&<span data-tone="mixed">함께 {numeric(counts.mixed)}</span>}<span>언급 {numeric(counts.mention)}</span>{counts.unknown>0&&<span>판단 보류 {numeric(counts.unknown)}</span>}</div>;}
-function RelationEvidence({title,edges,center,onSelect}){
+function RelationList({title,edges,center,onSelect}){
   if(!edges.length)return null;
   return <details className="relation-list"><summary>{title} ({numeric(edges.length)}개 관계)</summary>
-    {edges.map(e=><div className="relation-proof" key={e.edgeId}><div className="relation-row">
-      <button onClick={()=>onSelect(e.other)}>{e.label} <small>{e.itemLabel} / {e.relation}</small></button>
-      <span className="mono">{numeric(e.now)}건</span>
-    </div><RelationReaction edge={e}/><p className="relation-reason">{e.issueReason}</p>{e.toneReason&&<p className="relation-reason">{e.toneReason}</p>}
-    {!!e.comparison?.periods?.length&&<details className="relation-comparison"><summary>이 연결의 비교 근거</summary><div className="table-wrap"><table><thead><tr><th>기간</th><th>관심</th><th>긍정</th><th>부정</th><th>관심 비중</th></tr></thead><tbody>{[...e.comparison.periods].reverse().map(period=><tr key={period.start}><td>{period.start}<br/>{period.end}</td><td>{numeric(period.documents)}</td><td>{numeric(period.positive)}</td><td>{numeric(period.negative)}</td><td>{numeric(period.share)}%</td></tr>)}</tbody></table></div><p>{e.comparison.reason}</p></details>}
-    {(e.reactionEvidence||[]).map((q,i)=><Proof key={q.document+'/'+i} q={{...q,reaction:q.polarity==='positive'?'긍정':q.polarity==='negative'?'부정':q.polarity==='mixed'?'긍정과 부정':q.polarity}}/>)}
-    {e.evidence&&<details className="relation-comparison"><summary>관계를 확인한 문장</summary><Proof q={{...e.evidence,pathLabels:[center.label,e.itemLabel,e.label]}}/></details>}</div>)}
+    {edges.map(e=><div className="relation-row" key={e.edgeId}><button onClick={()=>onSelect(e.other)}>
+      {relationName(e,center,edges.filter(x=>x.label===e.label).length>1)} <small>({{positive:'긍정',negative:'부정',neutral:'중립'}[relationTone(e)]||'중립'})</small>
+    </button></div>)}
   </details>;
 }
 function RelationGraph({data,onSelect}){
@@ -58,15 +52,14 @@ function RelationGraph({data,onSelect}){
           <circle className="issue-dot" cx={x} cy={y} r="4"/>
           <text className="node-title" x={x} y={y-16} textAnchor="middle" style={{fontSize:name.length>11?11:13}}>{name}</text>
           <text className="node-direction" x={x} y={y+22} textAnchor="middle">({direction})</text>
-          <title>{e.issueReason}</title>
+          <title>{name} ({direction})</title>
         </g>
       </g>;})}
       <rect x={cx-54} y={cy-29} width="108" height="58" rx="3" fill="#304c3c"/><text x={cx} y={cy-2} textAnchor="middle" fill="#fff" style={{fontSize:14,fontWeight:600}}>{data.center.label.length>10?data.center.label.slice(0,10)+'…':data.center.label}</text><text x={cx} y={cy+17} textAnchor="middle" fill="#c6d7bd" style={{fontSize:10}}>{numeric(data.center.now)}건</text>
     </svg></div>:<Empty>현재 이슈로 떠오른 연결은 확인되지 않았습니다.<br/>관측된 연결과 이전 근거는 아래에서 볼 수 있습니다.</Empty>}
-    {!!edges.length&&<div className="graph-bottom"><span>연결된 이름을 누르면 중심이 바뀝니다.</span><span>{edges.length}개 이슈 연결</span></div>}
-    <RelationEvidence title="이슈가 된 이유와 반응" edges={edges} center={data.center} onSelect={onSelect}/>
-    <RelationEvidence title="그 밖의 관측된 연결" edges={observed} center={data.center} onSelect={onSelect}/>
-    <RelationEvidence title="이전 기간의 연결" edges={historical} center={data.center} onSelect={onSelect}/>
+    {!!edges.length&&<div className="graph-bottom"><span>{edges.length}개 이슈 연결</span></div>}
+    <RelationList title="그 밖의 관측된 연결" edges={observed} center={data.center} onSelect={onSelect}/>
+    <RelationList title="이전 기간의 연결" edges={historical} center={data.center} onSelect={onSelect}/>
   </>;
 }
 function Discovery({data,onSelect,onNext}){

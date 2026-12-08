@@ -1,0 +1,7 @@
+# Local monitor tests/build and approved public collection adapters.
+requests>=2.31
+beautifulsoup4>=4.12
+PyYAML>=6.0
+pytest>=8.0
+# Optional external analysis: requirements-poc.txt
+# Optional local product inference: numpy, onnxruntime, tokenizers

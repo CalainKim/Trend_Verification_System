@@ -115,6 +115,16 @@ class TestBaseRateSwap(unittest.TestCase):
         with self.assertRaises(SystemExit):
             patch_design.fix_base_rate(SRC)
 
+    def test_로컬에서_미채점이면_관측한_장부만_표시한다(self):
+        patch_design.DATA = self.tmp / "frontend_data.js"
+        patch_design.DATA.write_text(
+            'const SCORE = null;\nconst LEDGER = [["a",40,10,10,true],["b",40,10,90,false]];\n',
+            encoding="utf-8")
+        out, _ = patch_design.fix_base_rate(SRC, allow_unscored=True)
+        self.assertIn("기준 비율 미집계", out)
+        self.assertIn("2건 중 1건 남음 (50.0%)", out)
+        self.assertNotIn("54.1%", out)
+
 
 if __name__ == "__main__":
     unittest.main()

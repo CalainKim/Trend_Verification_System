@@ -1,0 +1,2 @@
+observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
+2023-03-20,2026-12-07T08:31:00+00:00,youtube,슬림핏,q=코디;block=28d,upload_count,200.0,"{""block_days"": 28, ""capped"": true, ""pages"": 4, ""query"": ""슬림핏 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-43382993

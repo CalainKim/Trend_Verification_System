@@ -7,7 +7,7 @@
 Python 3.12 또는 3.13과 Node.js가 필요하다. 확인 환경은 Windows, Python 3.13, Node 24다. 모든 명령은 이 저장소 최상위에서 실행한다. 다른 `Trend_Verification_System` 폴더나 작성자의 로컬 설정은 필요하지 않다.
 
 ```powershell
-git clone --branch codex/monitor-analysis-handoff https://github.com/CalainKim/Trend_Verification_System.git
+git clone --branch codex/ontology-product-map https://github.com/CalainKim/Trend_Verification_System.git
 cd Trend_Verification_System
 py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-monitor.txt
@@ -23,8 +23,8 @@ macOS/Linux에서는 `python3 -m venv .venv`와 `.venv/bin/python`으로 바꾸�
 
 | 위치 | 사용 방법 |
 |---|---|
-| 1 초기 신호 | 기간과 중심 이슈 선택. 관계 그래프에서 `살로몬 패딩 (부정)`, `시어쉘 (중립)`처럼 대상과 반응 방향을 확인한다. 이웃을 누르면 중심이 바뀐다. 원문과 기간 비교는 안쪽의 반응 검토·확산 비교에서 본다. |
-| 2 유형과 상품 | 기존 유형별 상품 순위·사진·차트를 유지한다. 상품 상세에서 등록된 브랜드·속성을 골라 4번 분석으로 연결한다. |
+| 1 초기 신호 | 기간과 중심 이슈 선택. 이름과 반응 방향으로 관계를 탐색하고, `연결 상품 N개 / 지도 보기`로 같은 개념의 상품 지도를 연다. 비교 자료가 부족하면 관측 연결 목록이 펼쳐지고 `관측 연결 보기`로 그래프를 탐색한다. 원문과 기간 비교는 반응 검토·확산 비교에서 본다. |
+| 2 유형과 상품 | 기존 유형별 상품 순위·사진·차트를 유지한다. 개요의 `온톨로지 상품 지도`에서 품목군·속성 분류를 펼쳐 고유 상품 수와 저장된 분류 근거를 본다. 상품 상세의 기존 4번 분석 연결도 유지한다. |
 | 3 급상승 상품 | 기존 실제 상품 랭킹과 상세를 유지한다. 분석 후 추천 상품 순위와 구분한다. |
 | 4 검증 기록 | 왼쪽에 기간·이슈별 저장 분석 목록, 오른쪽에 실행·판정 요약과 접이식 분기 지도. 질문을 누르면 답·연결 이유·원문 근거를 확인한다. 기존 상품 순위 검증 기록은 별도 접이식 영역으로 보존한다. |
 | 5 이번 주 할 일 | 완료된 분석의 주장·기간·판정·이유·한계와 내부 상품 최대 5개를 함께 본다. 품목을 펼치면 추가 적격 상품을 조회한다. 기존 이번 주 할 일도 유지한다. |
@@ -34,6 +34,25 @@ macOS/Linux에서는 `python3 -m venv .venv`와 `.venv/bin/python`으로 바꾸�
 질문 수는 12개로 고정하지 않는다. 대상·시점·증가·독립 확산·반응의 대상·반례·상품 적용 범위를 검토하고, 새 쟁점과 자료 공백에 따라 후속 질문이 달라진다. 저장된 예전 12문항 분석도 열 수 있지만 현재 실행 규칙은 적응형이다.
 
 ## DB 구성과 복원
+
+### 온톨로지 상품 지도
+
+지도는 아래 runtime 묶음의 상품 86,465개를 사용하며 추가 API 호출이나 임베딩 준비가 필요 없다. 73,806개에 세부 속성 근거가 있다. 1번에서 지도로 이동해도 이슈·기간·검색·반응 필터와 페이지·그래프 확대·분석 결과를 유지한다. 지도에서 `초기 신호` 버튼을 누르면 돌아온다. 상품 수는 판매처와 상품 ID의 조합을 기준으로 중복 제거하며 여러 태그가 붙은 상품은 상위 분류에서 한 번 센다. 현재 재고나 판매 가능 수, 분석 후 추천 수와는 다르다.
+
+시어쉘은 기존 `outerwear.market_name.sheer_shell` 분류의 12개와 원문 근거를 그대로 연결한다. 브랜드는 저장된 브랜드 필드를 사용하며 인물에게 상품 수를 직접 귀속하지 않는다. 새 표현은 지도 오른쪽 `새 표현 연결`에서 기존 속성에 연결하거나 속성 분류·적용 품목군·특정 품목·의미를 입력해 등록한다. 새 속성은 상품 근거를 연결하기 전까지 `미집계`다. 확인된 빈 결과는 `0개`로 구분한다.
+
+등록은 기존 사전과 같은 `private/term_discovery_review/registry.json`에 기록한다. 다른 사전 서버와 같은 저장소를 쓰려면 두 실행 환경에서 `RELATION_REGISTRY`를 같은 절대 경로로 설정한다. 기존 ID·관측 근거·변경 이력을 보존하고 버전이 뒤처진 저장은 409로 거절한다. 이 변경은 상품 DB를 다시 분류하거나 분석 허용 기준을 자동으로 바꾸지 않는다.
+
+기간을 9일에서 10일로 늘리면 이전 두 비교 기간까지 길어져 비교 자료가 부족해질 수 있다. 증가 판정은 그대로 제한하지만, 관측된 관계와 원문은 계속 탐색할 수 있다. 자료 부족을 `연결 없음`으로 표시하거나 비교 기간을 몰래 줄이지 않는다.
+
+추가 검사:
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests/test_monitor_catalog.py tests/test_monitor_relation_signals.py -q
+node tests/monitor_catalog.test.cjs
+```
+
+### 복원 파일
 
 실제 파일은 [검토용 데이터 릴리스](https://github.com/CalainKim/Trend_Verification_System/releases/tag/monitor-review-20261209)에 첨부한다. ZIP 안의 파일별 SHA-256·크기·테이블 건수와 저장소의 [다운로드 명세](../../data/monitor-bundles.json)를 함께 검증한다. 대용량 SQLite를 Git 이력에 직접 넣지 않는다. [GitHub 대용량 파일 안내](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 

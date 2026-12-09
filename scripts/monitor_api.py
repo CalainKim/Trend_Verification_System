@@ -64,11 +64,14 @@ class MonitorHandler:
 
     def do_GET(self):
         parsed=urlsplit(self.path)
-        if parsed.path not in ('/api/monitor/issues','/api/monitor/analysis','/api/monitor/analyses','/api/monitor/products','/api/monitor/settings','/api/monitor/product-issues'):
+        if parsed.path not in ('/api/monitor/issues','/api/monitor/analysis','/api/monitor/analyses','/api/monitor/products','/api/monitor/settings','/api/monitor/product-issues','/api/monitor/catalog'):
             return super().do_GET()
         params={k:v[-1] for k,v in parse_qs(parsed.query).items()}
         try:
-            if parsed.path=='/api/monitor/product-issues':
+            if parsed.path=='/api/monitor/catalog':
+                from monitor_catalog import view
+                result=view(params)
+            elif parsed.path=='/api/monitor/product-issues':
                 from monitor_product_issues import product_issues
                 result=product_issues(params)
             elif parsed.path=='/api/monitor/settings':
@@ -92,6 +95,8 @@ class MonitorHandler:
         except (OSError,sqlite3.Error) as exc: self.json_response(503,{'error':'로컬 색인을 읽을 수 없습니다. '+str(exc)})
 
     def do_POST(self):
+        if self.path == '/api/monitor/catalog/register':
+            return self.register_catalog()
         if self.path not in ('/api/monitor/verify','/api/monitor/analysis','/api/monitor/analysis/cancel','/api/monitor/analysis/resume'): return self.send_error(404)
         expected='http://127.0.0.1:'+str(self.server.server_port)
         if self.headers.get('Origin',expected)!=expected or self.headers.get_content_type()!='application/json':
@@ -116,4 +121,19 @@ class MonitorHandler:
                 result=request_data(params,True)
             self.json_response(200,result)
         except (ValueError,TypeError) as exc: self.json_response(400,{'error':str(exc)})
+        except (OSError,sqlite3.Error) as exc: self.json_response(503,{'error':str(exc)})
+
+    def register_catalog(self):
+        from monitor_catalog import register, RegistrationError
+        expected='http://127.0.0.1:'+str(self.server.server_port)
+        if self.headers.get('Origin',expected)!=expected or self.headers.get_content_type()!='application/json':
+            return self.send_error(403)
+        try:
+            size=int(self.headers.get('Content-Length','0'))
+            if not 0<size<=16384: raise ValueError('요청 크기가 올바르지 않습니다.')
+            params=json.loads(self.rfile.read(size))
+            if not isinstance(params,dict): raise ValueError('등록 내용을 확인하세요.')
+            self.json_response(200,register(params))
+        except RegistrationError as exc: self.json_response(exc.status,{'error':str(exc)})
+        except (ValueError,TypeError,AttributeError) as exc: self.json_response(400,{'error':str(exc)})
         except (OSError,sqlite3.Error) as exc: self.json_response(503,{'error':str(exc)})

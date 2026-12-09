@@ -85,7 +85,7 @@ def _th(g, *cells):
 
 TEMPLATE = f"""
               <sc-if value="{{{{ pn.isSignals }}}}" hint-placeholder-val="{{{{ false }}}}">
-                <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>{Q.format(tip='쇼핑몰 판매가 오르기 전에 유튜브, 블로그에서 먼저 늘기 시작한 특징과 표현입니다. 위에서 보기를 골라 하나씩 봅니다.')}</span><span style="{SUB}">유튜브, 블로그, 10/27에서 11/24</span></div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>{Q.format(tip='언급, 반응과 인용은 설명용 예시입니다. 검색 선행 평가는 실제 결과입니다.')}</span><span style="{SUB}">설명용 예시 (유튜브, 블로그 10/27~11/24) / 검색 선행 평가는 실측</span></div>
                 {JR.format(v='sigJr', label='초기 신호 보기')}
 
                 <sc-if value="{{{{ sigVSum }}}}" hint-placeholder-val="{{{{ true }}}}">
@@ -351,7 +351,7 @@ EDITS = [
 ]
 
 
-def add_signals_tab(src: str) -> tuple[str, int]:
+def add_signals_tab(src: str, live: bool = False) -> tuple[str, int]:
     """메뉴, 화면 판별, 데이터, 화면 구역을 끼워 넣는다. 바꾼 곳 수를 돌려준다."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
     acts = actions_data()
@@ -376,10 +376,95 @@ def add_signals_tab(src: str) -> tuple[str, int]:
                "return Object.entries(c).map(([label, n]) => ({ label, n })); })(),\n"
                "      actRows: ACT.map(x => { const exp = s.actOpen === x.type; return { ...x, exp, caret: exp ? '▴' : '▾', bg: exp ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ actOpen: exp ? null : x.type }) }; }),\n      ")
     from patch_onboard import RET as ONB_RET, add_onboarding
-    src = src.replace(anchor, "      " + _ret() + act_ret + ONB_RET + "ledgerTiles: [")
+    live_ret = """receiveIssues: rows => {
+        if (JSON.stringify(this.state.monitorRows || []) !== JSON.stringify(rows)) this.setState({monitorRows:rows});
+      },
+      receiveAnalyses: rows => { if (JSON.stringify(this.state.monitorAnalyses || []) !== JSON.stringify(rows)) this.setState({monitorAnalyses:rows}); },
+      monitorGoAnalysis: () => { this.setState({act:'ledger'}); this.openTab('ledger'); },
+      monitorGoProducts: () => { this.setState({act:'actions'}); this.openTab('actions'); },
+      monitorGoExplore: () => { this.setState({act:'signals'}); this.openTab('signals'); },
+      monitorGoHistory: () => { this.setState({act:'ledger'}); this.openTab('ledger'); },
+      monitorShowList: !s.side,
+      monitorRankToolbar: panes.some(p => !p.isSignals && !p.isActions && !p.isLedger) ? 'block' : 'none', """ if live else ""
+    src = src.replace(anchor, "      " + live_ret + _ret() + act_ret + ONB_RET + "ledgerTiles: [")
     anchor = '              <sc-if value="{{ pn.isLedger }}" hint-placeholder-val="{{ false }}">'
     if src.count(anchor) != 1:
         raise SystemExit("흐름 메뉴 패치: 검증 기록 화면 기준점을 못 찾았다")
-    src = src.replace(anchor, TEMPLATE.rstrip("\n") + "\n" + ACT_TEMPLATE.rstrip("\n") + "\n\n" + anchor)
-    src = add_onboarding(src)
+    template = TEMPLATE
+    if live:
+        src = src.replace("id: 'sig', kind: 'signals'", "id: 'signals:', kind: 'signals'")
+        src = src.replace("active: 'sig'", "active: 'signals:'")
+        template = '''
+              <sc-if value="{{ pn.isSignals }}" hint-placeholder-val="{{ true }}">
+                <x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="signals"
+                    on-list="{{ receiveIssues }}" on-analysis="{{ monitorGoAnalysis }}"
+                    show-list="{{ monitorShowList }}"
+                    hint-size="100%,660px"></x-import>
+              </sc-if>'''
+        src = src.replace("[['sum', '요약'], ['list', '신호']", "[['list', '신호']",1)
+        src = src.replace("v = s.sigView || 'sum'", "v = s.sigView && s.sigView !== 'sum' ? s.sigView : 'list'",1)
+        start = src.index('      signals: SIG.signals.map(')
+        end = src.index('      actions: ACT.map(',start)
+        src = src[:start] + """      signals: (s.monitorRows || []).map(x => ({tag:({person:'인물',item:'품목',brand:'브랜드',product:'상품'})[x.kind]||'특징',
+        tagBg:'var(--color-surface-strong)',tagFg:'var(--color-body)',label:x.label,sub:(x.searchWatch?'검색 관찰 · ':x.rankable?'상승 후보 · ':'')+x.now+'건',
+        go:()=>{ this.openTab('signals'); window.dispatchEvent(new CustomEvent('monitor-select',{detail:x.id})); } })),
+""" + src[end:]
+        src = src.replace("signals: '이번 주 신호'", "signals: '선택 기간 이슈'")
+    src = src.replace(anchor, template.rstrip("\n") + "\n" + ACT_TEMPLATE.rstrip("\n") + "\n\n" + anchor)
+    if live:
+        # Keep the original action table and rank ledger; add separate issue panels.
+        action_anchor = '<sc-if value="{{ pn.isActions }}" hint-placeholder-val="{{ false }}">'
+        src = src.replace(action_anchor, action_anchor + '''
+                <x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="actions" on-analyses="{{ receiveAnalyses }}"
+                    on-explore="{{ monitorGoExplore }}" on-history="{{ monitorGoHistory }}" on-analysis="{{ monitorGoAnalysis }}"
+                    hint-size="100%,420px"></x-import>''', 1)
+        src = src.replace(anchor, anchor + '''
+                <x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="history" show-list="{{ monitorShowList }}" on-analyses="{{ receiveAnalyses }}"
+                    on-analysis="{{ monitorGoAnalysis }}" on-products="{{ monitorGoProducts }}"
+                    on-explore="{{ monitorGoExplore }}" hint-size="100%,680px"></x-import>''', 1)
+        method = '''  openMonitorProduct = product => {
+    window.dispatchEvent(new CustomEvent('monitor-product',{detail:{name:product.name,brand:product.brand||''}}));
+    if (!product.brand) { this.setState({act:'ledger'}); this.openTab('ledger'); }
+  };
+'''
+        src = src.replace('  async runDeep(p, det) {', method + '  async runDeep(p, det) {\n    return this.openMonitorProduct(p);', 1)
+        src = src.replace('  async runTypeDeep(t) {', '  async runTypeDeep(t) {\n    return this.openMonitorProduct(t);', 1)
+        src = src.replace('  async runBench(t) {', '  async runBench(t) {\n    return this.openMonitorProduct(t);', 1)
+        src = src.replace('상품 심층 검증', '브랜드와 속성 분석')
+        src = src.replace('이 상품의 순위, 검색, 필터 점검, 같은 속성 상품을 모델에 넘겨 진짜 신호인지 판단합니다. 연결 전 데이터는 추측하지 않고 부족한 데이터로 적습니다.',
+                          '상품에서 확인된 브랜드나 속성을 고른 뒤 4번 검증 기록에서 해당 이슈를 분석합니다.')
+        src = src.replace('심층 검증 시작: 모델이 이 상품을 단계별로 검증하고 리포트를 씁니다', '브랜드나 속성을 선택해 4번 검증 기록에서 분석')
+        src = src.replace('<sc-if value="{{ pn.deep.showTimeline }}"', '''<x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="product"
+                    product-name="{{ pn.p.name }}" on-analysis="{{ monitorGoAnalysis }}"
+                    on-explore="{{ monitorGoExplore }}" hint-size="100%,0px"></x-import>
+                  <sc-if value="{{ pn.deep.showTimeline }}"''', 1)
+        # The commerce calendar belongs to commerce panes, including split view.
+        src = src.replace('<div style="position:relative;flex:none">', '<div style="position:relative;flex:none;display:{{ monitorRankToolbar }}">', 1)
+        src = src.replace("range: { from: '2026-10-25', to: '2026-11-01' }", "range: { from: WEEK.baseISO, to: WEEK.holdISO }")
+        src = src.replace("calMonth: '2026-10'", "calMonth: WEEK.holdISO.slice(0,7)")
+        src = src.replace("const LIVE = { from: '2026-10-25', to: '2026-11-01' }, DATA = new Set(['2026-10-05', '2026-10-12', '2026-10-19', '2026-10-25', '2026-10-26', '2026-11-01', '2026-11-02']), MAX = '2026-11-02';", "const LIVE = { from: WEEK.baseISO, to: WEEK.holdISO }, DATA = new Set([WEEK.baseISO,WEEK.detectISO,WEEK.holdISO]), MAX = WEEK.holdISO;")
+    if live:
+        src = src.replace("ledger: '사람 피드백'", "ledger: '분석 목록'")
+        src = src.replace('심층 검증 결과와 판정 피드백 기록', '저장된 이슈 분석과 근거별 검토 경로')
+        src = src.replace("'아직 피드백이 없습니다'", "'아직 저장된 분석이 없습니다'")
+        old = "ledger: fbRows.map(r => ({ tag: r.fb, tagBg: r.fb === '맞음' ? OK : BAD, tagFg: '#ffffff', label: r.name, sub: '모델 ' + r.verdict, go: r.open }))"
+        new = """ledger: (s.monitorAnalyses || []).map(r => ({tag:({CONFIRM:'확정',HOLD:'보류',REJECT:'기각'})[r.verdict]||({running:'분석 중',prepared:'대기',failed:'실패',cancelled:'취소'})[r.status]||'기록',tagBg:'var(--color-surface-strong)',tagFg:INK,label:r.label,sub:(r.start||'')+' ~ '+(r.end||''),go:()=>{if(r.id==='history-error')return;this.openTab('ledger');window.dispatchEvent(new CustomEvent('monitor-open-run',{detail:r}));}}))"""
+        if old not in src: raise SystemExit('분석 목록 패치 기준점을 찾지 못했습니다')
+        src = src.replace(old,new)
+        # Keep the real rank ledger as a folded reference, remove feedback UI.
+        start=src.index(anchor)+len(anchor)
+        end=src.index('<sc-if value="{{ pn.isWeekly }}"',start)
+        block=src[start:end]
+        addon_end=block.index('</x-import>')+len('</x-import>')
+        rank_start=block.index('<div',block.index('<x-import component="Stepper"'))
+        rank_end=block.index('</div><div style="display:flex;flex-direction:column;border:1px solid var(--color-hairline-soft)',rank_start)+len('</div>')
+        src=src[:start]+block[:addon_end]+'<details style="margin-top:24px"><summary style="cursor:pointer;font-size:12px;color:var(--color-muted);padding:12px 0">상품 순위 검증 기록</summary>'+block[rank_start:rank_end]+'</details></sc-if>\n'+src[end:]
+        # Existing action table remains available below the selected analysis result.
+        start=src.index(action_anchor)+len(action_anchor)
+        end=src.index(anchor,start)
+        block=src[start:end]
+        addon_end=block.index('</x-import>')+len('</x-import>')
+        close=block.rfind('</sc-if>')
+        src=src[:start]+block[:addon_end]+'<details style="margin-top:24px"><summary style="cursor:pointer;font-size:12px;color:var(--color-muted);padding:12px 0">기존 상품별 할 일</summary>'+block[addon_end:close]+'</details>'+block[close:]+src[end:]
+    src = add_onboarding(src,auto_open=not live)
     return src, n + 4

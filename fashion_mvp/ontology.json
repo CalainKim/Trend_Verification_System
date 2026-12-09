@@ -1,0 +1,1511 @@
+{
+  "version": "0.6.0",
+  "status": "active",
+  "language": "ko",
+  "module_paths": [
+    "modules/tops.json",
+    "modules/outerwear.json",
+    "modules/trousers.json"
+  ],
+  "legacy_catalog": {
+    "project": "mens-tops-ontology",
+    "path": "ontology/catalog.yaml",
+    "version": "0.1.0",
+    "mapping": "legacy_id는 기존 품목 또는 속성 ID를 참조한다. 기존 상의 정의의 적용 범위와 검수 상태를 보존하며 아우터·바지로의 적용은 이 MVP의 초안이다.",
+    "sha256": "d94e96cf71dc10c304f167f5b302ac30fafad631308ae00083dfadf2de3739b6",
+    "schema_version": "1.0"
+  },
+  "source_types": [
+    "youtube",
+    "sns",
+    "community",
+    "news"
+  ],
+  "entities": {
+    "document": "자막·게시물·기사 각각의 원본 문서",
+    "channel": "수집한 채널, 게시판 또는 매체",
+    "origin": "같은 원문·사진·영상에서 파생된 문서 묶음",
+    "garment": "문장 속 특정 옷 또는 찾고 있는 옷 한 벌",
+    "outfit": "여러 옷을 함께 지칭한 착장",
+    "claim": "특정 대상에 대한 근거 있는 주장",
+    "trend_event": "대상·관측 기간·출처 범위가 있는 변화 기록",
+    "trend_claim": "출처가 어떤 옷·속성·스타일을 유행 또는 바이럴이라고 표현한 주장",
+    "part": "옷의 구조적 위치를 표시하는 통제어",
+    "layer": "겉감·안감·충전재를 나타내는 구성층",
+    "brand": "의류를 식별하는 브랜드 개체. 브랜드의 이름과 이명, 출처별 식별 근거를 연결한다."
+  },
+  "relations": {
+    "mentions": {
+      "subject": "document",
+      "object": [
+        "garment",
+        "outfit"
+      ],
+      "definition": "문서의 근거 구절이 대상 하나를 가리킨다."
+    },
+    "contains_garment": {
+      "subject": "outfit",
+      "object": [
+        "garment"
+      ],
+      "definition": "한 착장을 구성하는 옷을 연결한다."
+    },
+    "has_material": {
+      "subject": "garment",
+      "object": [
+        "material"
+      ],
+      "definition": "원문에 명시된 섬유 소재. 혼용률은 별도 근거가 있을 때만 기록."
+    },
+    "has_textile": {
+      "subject": "garment",
+      "object": [
+        "textile"
+      ],
+      "definition": "원단·편직 명칭. 섬유 성분과 별도 축."
+    },
+    "has_style": {
+      "subject": [
+        "garment",
+        "outfit"
+      ],
+      "object": [
+        "style"
+      ],
+      "definition": "출처가 해당 옷 또는 착장에 붙인 스타일 명칭."
+    },
+    "has_fit": {
+      "subject": "garment",
+      "object": [
+        "fit"
+      ],
+      "definition": "옷의 품목군 모듈에서 정의한 여유 또는 너비."
+    },
+    "has_length": {
+      "subject": "garment",
+      "object": [
+        "length"
+      ],
+      "definition": "해당 품목군의 몸판 또는 바지 길이."
+    },
+    "has_leg_shape": {
+      "subject": "garment",
+      "object": [
+        "leg_shape"
+      ],
+      "definition": "바지통이 아래로 이어지는 형태."
+    },
+    "has_rise": {
+      "subject": "garment",
+      "object": [
+        "rise"
+      ],
+      "definition": "바지의 밑위 위치에 대한 명시적 설명."
+    },
+    "derived_from": {
+      "subject": "document",
+      "object": [
+        "origin"
+      ],
+      "definition": "인용·재전송·같은 사진·영상 등 확인된 발원을 연결한다."
+    },
+    "supported_by": {
+      "subject": [
+        "claim",
+        "trend_event"
+      ],
+      "object": [
+        "document"
+      ],
+      "definition": "주장에는 구절, 이벤트에는 시각과 원본 묶음이 있는 문서를 연결한다."
+    },
+    "concerns": {
+      "subject": "trend_event",
+      "object": [
+        "garment",
+        "outfit",
+        "style",
+        "material",
+        "textile",
+        "fit",
+        "length",
+        "leg_shape",
+        "rise",
+        "neck",
+        "shoulder",
+        "sleeve",
+        "collar",
+        "closure",
+        "form",
+        "function",
+        "market_name",
+        "tuck",
+        "pattern",
+        "fill_type",
+        "intended_layer",
+        "waistband",
+        "brand",
+        "detail",
+        "finish",
+        "care"
+      ],
+      "definition": "변화를 관측한 대상이나 속성 조합을 연결한다."
+    },
+    "describes_as_trending": {
+      "subject": "document",
+      "object": [
+        "trend_claim"
+      ],
+      "definition": "기사·자막·게시글의 '유행', '바이럴', '대세' 서술을 해당 주장의 대상·문구와 문서 ID로 연결한다."
+    },
+    "has_neckline": {
+      "subject": "garment",
+      "object": [
+        "neck"
+      ],
+      "definition": "상의 목둘레·칼라의 명시된 형태."
+    },
+    "has_shoulder": {
+      "subject": "garment",
+      "object": [
+        "shoulder"
+      ],
+      "definition": "어깨선의 명시된 구조."
+    },
+    "has_sleeve_length": {
+      "subject": "garment",
+      "object": [
+        "sleeve"
+      ],
+      "definition": "소매의 명시된 길이 또는 소매 없음."
+    },
+    "has_collar": {
+      "subject": "garment",
+      "object": [
+        "collar"
+      ],
+      "definition": "아우터의 칼라 또는 라펠 구성."
+    },
+    "has_closure": {
+      "subject": "garment",
+      "object": [
+        "closure"
+      ],
+      "definition": "해당 옷의 앞여밈 구조. 더블라이더의 더블은 라이더 유형의 여밈 표현이다."
+    },
+    "has_named_form": {
+      "subject": "garment",
+      "object": [
+        "form"
+      ],
+      "definition": "출처가 명명한 유형·형태. 상품명에서 실제 구성이나 여밈 부속을 자동 보충하지 않는다."
+    },
+    "has_function_claim": {
+      "subject": "garment",
+      "object": [
+        "function"
+      ],
+      "definition": "상품 전체의 경량·미드웨이트 등 원문에 명시된 기능·중량 특성 표현. 중량·보온력 수치는 개별 측정 근거로 확인한다."
+    },
+    "has_market_name": {
+      "subject": "garment",
+      "object": [
+        "market_name"
+      ],
+      "definition": "상품·사용자가 직접 사용한 옷의 명칭. 별도 소재·성능·핏을 내포한다고 추정하지 않는다."
+    },
+    "applies_to_part": {
+      "subject": "claim",
+      "object": [
+        "part"
+      ],
+      "definition": "옷의 부위가 원문 또는 속성 축으로 특정될 때 연결한다."
+    },
+    "applies_to_layer": {
+      "subject": "claim",
+      "object": [
+        "layer"
+      ],
+      "definition": "섬유·원단 근거가 표기한 소재의 구성층을 연결한다."
+    },
+    "has_tuck_count": {
+      "subject": "garment",
+      "object": [
+        "tuck"
+      ],
+      "definition": "바지 피처로 명기된 앞주름 수."
+    },
+    "has_finish": {
+      "subject": "garment",
+      "object": [
+        "finish"
+      ],
+      "definition": "원문이 직접 언급한 원단 가공. 가공 부위·안감·보온 수치는 별도 근거로 확인한다."
+    },
+    "has_construction_detail": {
+      "subject": "garment",
+      "object": [
+        "detail"
+      ],
+      "definition": "상품에 직접 명시된 구성 디테일. 수량·부위·부속은 표현이 지시한 범위만 기록한다."
+    },
+    "has_pattern": {
+      "subject": "garment",
+      "object": [
+        "pattern"
+      ],
+      "definition": "옷에 직접 명명된 무늬. 아이템 유형이나 착장 스타일로 전파하지 않는다."
+    },
+    "has_fill_type": {
+      "subject": "garment",
+      "object": [
+        "fill_type"
+      ],
+      "definition": "원문이 명시한 충전재의 종류. 구스다운·덕다운은 각각 거위·오리 다운이라는 표기까지 인정하고 함량·필파워는 별도 근거를 확인한다."
+    },
+    "has_intended_layer": {
+      "subject": "garment",
+      "object": [
+        "intended_layer"
+      ],
+      "definition": "브랜드 또는 작성자가 명명한 용도상 레이어. 실제 특정 착장에서 입은 순서와 구별한다."
+    },
+    "has_waistband": {
+      "subject": "garment",
+      "object": [
+        "waistband"
+      ],
+      "definition": "바지 허리단에 명시된 구조. 신축 정도나 착용 실측은 별도 근거로 확인한다."
+    },
+    "has_brand": {
+      "subject": "garment",
+      "object": [
+        "brand"
+      ],
+      "definition": "상품에 명시된 브랜드를 연결한다. 쇼핑몰·판매자·착용자 및 디자인의 브랜드 연상 표현과 분리한다."
+    },
+    "has_care_claim": {
+      "subject": "garment",
+      "object": [
+        "care"
+      ],
+      "definition": "출처가 명시한 세탁 가능 여부. 워셔블에서 세탁기의 사용 가능 여부·온도를 추정하지 않는다."
+    },
+    "mentions_brand_for_garment": {
+      "subject": "garment",
+      "object": [
+        "brand"
+      ],
+      "definition": "원문이 이 옷에 연결해 언급한 브랜드. 문서와 근거 문구를 보관하며, 착용·제조·협찬 사실의 검증 수준은 별도 기록한다."
+    }
+  },
+  "axis_rules": {
+    "material": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_material",
+      "evidence": "explicit_targeted",
+      "definition": "섬유 성분 언급. 원문에 없는 성분과 혼용률은 미상.",
+      "allows_layer": true
+    },
+    "textile": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_textile",
+      "evidence": "explicit_targeted",
+      "definition": "원단·조직 명칭. 데님 하나로 면 100%를 주장할 수 없다.",
+      "allows_layer": true
+    },
+    "style": {
+      "targets": [
+        "garment",
+        "outfit"
+      ],
+      "relation": "has_style",
+      "evidence": "explicit_targeted",
+      "definition": "해당 대상의 스타일을 원문이 직접 칭한 경우. 착장에 붙은 스타일은 각 옷으로 상속하지 않는다.",
+      "allows_layer": false
+    },
+    "fit": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_fit",
+      "evidence": "explicit_targeted",
+      "definition": "품목군별 맞음새의 해당 부위를 확인한다.",
+      "allows_layer": false
+    },
+    "length": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_length",
+      "evidence": "explicit_targeted",
+      "definition": "상의와 아우터의 몸판, 바지 길이를 구분한다.",
+      "allows_layer": false
+    },
+    "leg_shape": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_leg_shape",
+      "evidence": "explicit_targeted",
+      "definition": "바지 다리의 윤곽.",
+      "allows_layer": false
+    },
+    "rise": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_rise",
+      "evidence": "explicit_targeted",
+      "definition": "바지 밑위.",
+      "allows_layer": false
+    },
+    "neck": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_neckline",
+      "evidence": "explicit_targeted",
+      "definition": "상의 목둘레·칼라의 명시된 형태.",
+      "allows_layer": false
+    },
+    "shoulder": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_shoulder",
+      "evidence": "explicit_targeted",
+      "definition": "어깨선의 명시된 구조.",
+      "allows_layer": false
+    },
+    "sleeve": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_sleeve_length",
+      "evidence": "explicit_targeted",
+      "definition": "소매의 명시된 길이 또는 소매 없음.",
+      "allows_layer": false
+    },
+    "collar": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_collar",
+      "evidence": "explicit_targeted",
+      "definition": "아우터의 칼라 또는 라펠 구성.",
+      "allows_layer": false
+    },
+    "closure": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_closure",
+      "evidence": "explicit_targeted",
+      "definition": "해당 옷의 앞여밈 구조. 더블라이더의 더블은 라이더 유형의 여밈 표현이다.",
+      "allows_layer": false
+    },
+    "form": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_named_form",
+      "evidence": "explicit_targeted",
+      "definition": "출처가 이름으로 지시한 옷의 형태. 패딩 품목과 재킷 형태, 바지 품목과 카고 형태를 각각 기록할 수 있다.",
+      "allows_layer": false
+    },
+    "function": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_function_claim",
+      "evidence": "explicit_targeted",
+      "definition": "상품 전체의 경량·미드웨이트 등 원문에 명시된 기능·중량 특성 표현. 중량·보온력 수치는 개별 측정 근거로 확인한다.",
+      "allows_layer": false
+    },
+    "market_name": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_market_name",
+      "evidence": "explicit_targeted",
+      "definition": "상품·사용자가 직접 사용한 옷의 명칭. 별도 소재·성능·핏을 내포한다고 추정하지 않는다.",
+      "allows_layer": false
+    },
+    "tuck": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_tuck_count",
+      "evidence": "explicit_targeted",
+      "definition": "바지 앞주름의 수가 명명된 경우. 와이드핏에서 턱 수를 추론하지 않는다.",
+      "allows_layer": false
+    },
+    "finish": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_finish",
+      "evidence": "explicit_targeted",
+      "definition": "원문이 직접 언급한 원단 가공. 가공 부위·안감·보온 수치는 별도 근거로 확인한다.",
+      "allows_layer": true
+    },
+    "detail": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_construction_detail",
+      "evidence": "explicit_targeted",
+      "definition": "상품에 직접 명시된 구성 디테일. 수량·부위·부속은 표현이 지시한 범위만 기록한다.",
+      "allows_layer": false
+    },
+    "pattern": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_pattern",
+      "evidence": "explicit_targeted",
+      "definition": "옷에 직접 명명된 무늬. 아이템 유형이나 착장 스타일로 전파하지 않는다.",
+      "allows_layer": false
+    },
+    "fill_type": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_fill_type",
+      "evidence": "explicit_targeted",
+      "definition": "원문이 명시한 충전재의 종류. 구스다운·덕다운은 각각 거위·오리 다운이라는 표기까지 인정하고 함량·필파워는 별도 근거를 확인한다.",
+      "allows_layer": true,
+      "default_layer": "fill"
+    },
+    "intended_layer": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_intended_layer",
+      "evidence": "explicit_targeted",
+      "definition": "브랜드 또는 작성자가 명명한 용도상 레이어. 실제 특정 착장에서 입은 순서와 구별한다.",
+      "allows_layer": false
+    },
+    "waistband": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_waistband",
+      "evidence": "explicit_targeted",
+      "definition": "바지 허리단에 명시된 구조. 신축 정도나 착용 실측은 별도 근거로 확인한다.",
+      "allows_layer": false
+    },
+    "care": {
+      "targets": [
+        "garment"
+      ],
+      "relation": "has_care_claim",
+      "evidence": "explicit_targeted",
+      "definition": "출처가 명시한 세탁 가능 여부. 워셔블에서 세탁기의 사용 가능 여부·온도를 추정하지 않는다.",
+      "allows_layer": false
+    }
+  },
+  "shared_axes": {
+    "material": [
+      {
+        "id": "material.cotton",
+        "label": "면",
+        "aliases": [
+          "코튼",
+          "cotton"
+        ],
+        "legacy_id": "attr.material.cotton"
+      },
+      {
+        "id": "material.wool",
+        "label": "울",
+        "aliases": [
+          "양모",
+          "wool",
+          "메리노울",
+          "메리노 울",
+          "램스울",
+          "메리노울 혼방",
+          "merino wool",
+          "lambswool",
+          "lambs wool"
+        ],
+        "legacy_id": "attr.material.wool"
+      },
+      {
+        "id": "material.nylon",
+        "label": "나일론",
+        "aliases": [
+          "nylon"
+        ],
+        "legacy_id": "attr.material.nylon"
+      },
+      {
+        "id": "material.polyester",
+        "label": "폴리에스터",
+        "aliases": [
+          "polyester"
+        ],
+        "legacy_id": "attr.material.polyester"
+      },
+      {
+        "id": "material.linen",
+        "label": "리넨",
+        "aliases": [
+          "린넨",
+          "linen"
+        ],
+        "legacy_id": "attr.material.linen"
+      },
+      {
+        "id": "material.cashmere",
+        "label": "캐시미어",
+        "aliases": [
+          "캐시미어 블렌드",
+          "캐시미어 혼방",
+          "cashmere blend",
+          "cashmere"
+        ],
+        "legacy_id": "attr.material.cashmere",
+        "scope_note": "블렌드는 성분 언급을 뒷받침한다. 혼방률은 별도 수치를 확인한다."
+      },
+      {
+        "id": "material.modal",
+        "label": "모달",
+        "aliases": [
+          "modal"
+        ]
+      },
+      {
+        "id": "material.lyocell",
+        "label": "리오셀",
+        "aliases": [
+          "라이오셀",
+          "lyocell"
+        ]
+      },
+      {
+        "id": "material.tencel",
+        "label": "텐셀",
+        "aliases": [
+          "tencel",
+          "텐셀 혼방"
+        ],
+        "scope_note": "텐셀 계열 섬유라는 상품명 표현. 리오셀·모달의 세부 종류는 별도 표기를 확인한다."
+      },
+      {
+        "id": "material.rayon",
+        "label": "레이온",
+        "aliases": [
+          "rayon"
+        ]
+      },
+      {
+        "id": "material.alpaca",
+        "label": "알파카",
+        "aliases": [
+          "alpaca"
+        ],
+        "scope_note": "동물성 섬유 명칭. 함량과 가공은 별도 근거를 확인한다."
+      },
+      {
+        "id": "material.silk",
+        "label": "실크",
+        "aliases": [
+          "silk"
+        ]
+      }
+    ],
+    "textile": [
+      {
+        "id": "textile.denim",
+        "label": "데님",
+        "aliases": [
+          "데님 원단",
+          "denim"
+        ],
+        "legacy_id": "attr.texture.denim"
+      },
+      {
+        "id": "textile.knitted",
+        "label": "편물",
+        "aliases": [
+          "니트 조직",
+          "편직물",
+          "knit fabric",
+          "니트 원단"
+        ],
+        "legacy_id": "attr.texture.knitted"
+      },
+      {
+        "id": "textile.corduroy",
+        "label": "코듀로이",
+        "aliases": [
+          "골덴",
+          "corduroy"
+        ],
+        "provenance": "MVP 신규 원단 후보. 기존 상의 사전 0.1.0에는 대응 개념이 없다."
+      },
+      {
+        "id": "textile.synthetic_leather",
+        "label": "합성가죽",
+        "aliases": [
+          "합성 가죽",
+          "인조가죽",
+          "신세틱 레더",
+          "신세틱레더",
+          "페이크 레더",
+          "인조 레더",
+          "faux leather",
+          "synthetic leather"
+        ],
+        "scope_note": "공급자가 원단을 인조 또는 합성으로 명시한 경우. 수지·기포 성분은 별도로 확인한다."
+      },
+      {
+        "id": "textile.waffle",
+        "label": "와플 조직",
+        "aliases": [
+          "와플",
+          "와플 원단",
+          "waffle",
+          "waffle knit"
+        ],
+        "legacy_id": "attr.texture.waffle"
+      },
+      {
+        "id": "textile.rib",
+        "label": "리브 조직",
+        "aliases": [
+          "골지",
+          "립 조직",
+          "리브드",
+          "ribbed",
+          "rib knit"
+        ],
+        "legacy_id": "attr.texture.rib"
+      },
+      {
+        "id": "textile.cable",
+        "label": "케이블 조직",
+        "aliases": [
+          "케이블 니트",
+          "케이블 가디건",
+          "cable knit"
+        ],
+        "legacy_id": "attr.texture.cable"
+      },
+      {
+        "id": "textile.oxford",
+        "label": "옥스퍼드 원단",
+        "aliases": [
+          "옥스포드 원단",
+          "옥스퍼드 셔츠",
+          "옥스포드 셔츠",
+          "oxford shirt"
+        ],
+        "legacy_id": "attr.texture.oxford"
+      },
+      {
+        "id": "textile.mesh",
+        "label": "메시 조직",
+        "aliases": [
+          "메쉬",
+          "메시 원단",
+          "mesh"
+        ],
+        "legacy_id": "attr.texture.mesh"
+      },
+      {
+        "id": "textile.fleece",
+        "label": "플리스 원단",
+        "aliases": [
+          "플리스",
+          "후리스",
+          "fleece",
+          "후리스 원단"
+        ],
+        "legacy_id": "attr.texture.fleece"
+      },
+      {
+        "id": "textile.pique",
+        "label": "피케 조직",
+        "aliases": [
+          "피케 원단",
+          "pique fabric",
+          "piqué fabric",
+          "피케 셔츠",
+          "피케 폴로",
+          "pique polo"
+        ],
+        "legacy_id": "attr.texture.pique"
+      },
+      {
+        "id": "textile.boucle",
+        "label": "부클 원단",
+        "aliases": [
+          "부클",
+          "부클레",
+          "bouclé",
+          "boucle"
+        ]
+      },
+      {
+        "id": "textile.flannel",
+        "label": "플란넬",
+        "aliases": [
+          "플라넬",
+          "플란넬 원단",
+          "flannel"
+        ],
+        "scope_note": "연한 기모감을 낸 원단 표기. 섬유 조성·핏·스타일·패턴은 각각의 근거가 있어야 연결한다."
+      },
+      {
+        "id": "textile.jersey",
+        "label": "저지 원단",
+        "aliases": [
+          "저지",
+          "져지",
+          "jersey fabric",
+          "jersey"
+        ]
+      },
+      {
+        "id": "textile.slub",
+        "label": "슬럽 원단",
+        "aliases": [
+          "슬럽",
+          "slub"
+        ]
+      },
+      {
+        "id": "textile.velvet",
+        "label": "벨벳",
+        "aliases": [
+          "velvet"
+        ]
+      },
+      {
+        "id": "textile.velour",
+        "label": "벨루어",
+        "aliases": [
+          "벨로아",
+          "velour"
+        ]
+      },
+      {
+        "id": "textile.twill",
+        "label": "트윌 조직",
+        "aliases": [
+          "트윌",
+          "능직",
+          "twill"
+        ]
+      },
+      {
+        "id": "textile.moleskin",
+        "label": "몰스킨",
+        "aliases": [
+          "몰스킨 원단",
+          "moleskin"
+        ]
+      },
+      {
+        "id": "textile.chambray",
+        "label": "샴브레이",
+        "aliases": [
+          "챔브레이",
+          "chambray"
+        ]
+      },
+      {
+        "id": "textile.selvedge",
+        "label": "셀비지",
+        "aliases": [
+          "셀비지 데님",
+          "selvedge",
+          "selvage"
+        ]
+      },
+      {
+        "id": "textile.herringbone",
+        "label": "헤링본 조직",
+        "aliases": [
+          "헤링본",
+          "herringbone"
+        ]
+      },
+      {
+        "id": "textile.satin",
+        "label": "새틴",
+        "aliases": [
+          "사틴",
+          "satin"
+        ]
+      },
+      {
+        "id": "textile.poplin",
+        "label": "포플린",
+        "aliases": [
+          "poplin"
+        ]
+      },
+      {
+        "id": "textile.sherpa",
+        "label": "셰르파 원단",
+        "aliases": [
+          "셰르파 플리스",
+          "쉐르파 플리스",
+          "셰르파",
+          "쉐르파",
+          "셰르파 후리스",
+          "sherpa fleece"
+        ]
+      },
+      {
+        "id": "textile.faux_fur",
+        "label": "인조 퍼",
+        "aliases": [
+          "페이크 퍼",
+          "페이크퍼",
+          "에코 퍼",
+          "에코퍼",
+          "포우퍼",
+          "faux fur",
+          "fake fur"
+        ],
+        "scope_note": "퍼 외관과 소재의 제품 표기를 기록하며 실제 섬유 조성은 따로 확인한다."
+      },
+      {
+        "id": "textile.faux_suede",
+        "label": "인조 스웨이드",
+        "aliases": [
+          "페이크 스웨이드",
+          "페이크스웨이드",
+          "faux suede",
+          "faux-suede"
+        ]
+      },
+      {
+        "id": "textile.suede",
+        "label": "스웨이드 표기",
+        "aliases": [
+          "스웨이드",
+          "스웨이드 원단",
+          "suede"
+        ],
+        "scope_note": "제품의 원단 표기로 기록한다. 천연 가죽 여부는 별도 근거로 확인한다."
+      },
+      {
+        "id": "textile.chenille",
+        "label": "셔닐",
+        "aliases": [
+          "셔닐 원단",
+          "chenille"
+        ]
+      }
+    ],
+    "style": [
+      {
+        "id": "style.workwear",
+        "label": "워크웨어",
+        "aliases": [
+          "워크웨어 룩",
+          "워크웨어룩",
+          "workwear",
+          "워크웨어 스타일",
+          "workwear style"
+        ]
+      },
+      {
+        "id": "style.preppy",
+        "label": "프레피",
+        "aliases": [
+          "프레피 룩",
+          "프레피룩",
+          "preppy"
+        ]
+      },
+      {
+        "id": "style.minimal",
+        "label": "미니멀",
+        "aliases": [
+          "미니멀 룩",
+          "미니멀룩",
+          "minimal style"
+        ]
+      },
+      {
+        "id": "style.gorpcore",
+        "label": "고프코어",
+        "aliases": [
+          "고프코어 룩",
+          "고프코어룩",
+          "gorpcore"
+        ]
+      },
+      {
+        "id": "style.casual",
+        "label": "캐주얼",
+        "aliases": [
+          "캐주얼룩",
+          "캐주얼 룩",
+          "캐주얼 스타일",
+          "casual style"
+        ]
+      },
+      {
+        "id": "style.street",
+        "label": "스트리트",
+        "aliases": [
+          "스트릿",
+          "스트릿룩",
+          "스트리트 룩",
+          "streetwear"
+        ]
+      },
+      {
+        "id": "style.military",
+        "label": "밀리터리 룩",
+        "aliases": [
+          "밀리터리 스타일",
+          "밀리터리룩",
+          "military style"
+        ]
+      },
+      {
+        "id": "style.retro",
+        "label": "레트로 룩",
+        "aliases": [
+          "레트로 스타일",
+          "레트로룩",
+          "retro style",
+          "retro look"
+        ]
+      },
+      {
+        "id": "style.vintage",
+        "label": "빈티지 룩",
+        "aliases": [
+          "빈티지 스타일",
+          "빈티지룩",
+          "vintage style",
+          "vintage look"
+        ]
+      },
+      {
+        "id": "style.guest_look",
+        "label": "하객룩",
+        "aliases": [
+          "하객 룩"
+        ]
+      }
+    ],
+    "finish": [
+      {
+        "id": "finish.brushed",
+        "label": "기모",
+        "aliases": [
+          "기모 가공",
+          "brushed finish",
+          "brushed",
+          "브러시드",
+          "브러쉬드"
+        ],
+        "legacy_id": "attr.finish.brushed"
+      },
+      {
+        "id": "finish.washed",
+        "label": "워싱",
+        "aliases": [
+          "워시드",
+          "워싱 가공",
+          "washed",
+          "washing"
+        ],
+        "legacy_id": "attr.finish.washed"
+      },
+      {
+        "id": "finish.pigment",
+        "label": "피그먼트 가공",
+        "aliases": [
+          "피그먼트",
+          "피그먼트 다이",
+          "pigment dyed",
+          "pigment washed",
+          "피그먼트 다잉",
+          "pigment-dyed"
+        ],
+        "legacy_id": "attr.finish.pigment"
+      },
+      {
+        "id": "finish.garment_dyed",
+        "label": "가먼트 다잉",
+        "aliases": [
+          "가먼트다잉",
+          "가먼트 다이",
+          "garment dyed",
+          "garment-dyed",
+          "garment dye"
+        ]
+      },
+      {
+        "id": "finish.dyed",
+        "label": "염색 가공",
+        "aliases": [
+          "다잉",
+          "dyed",
+          "dyeing"
+        ],
+        "scope_note": "염색을 명시한 표기. 기법·부위는 추가 명명이 있을 때만 확정한다."
+      },
+      {
+        "id": "finish.bonded",
+        "label": "본딩 가공",
+        "aliases": [
+          "본딩",
+          "본디드",
+          "bonded",
+          "bonding"
+        ]
+      },
+      {
+        "id": "finish.wholegarment",
+        "label": "홀가먼트 편직",
+        "aliases": [
+          "홀가먼트",
+          "무봉제 홀가먼트",
+          "wholegarment"
+        ]
+      }
+    ],
+    "pattern": [
+      {
+        "id": "pattern.stripe",
+        "label": "스트라이프",
+        "aliases": [
+          "스트라이프 패턴",
+          "줄무늬",
+          "스트라이프무늬",
+          "stripe",
+          "striped"
+        ],
+        "legacy_id": "attr.pattern.stripe"
+      },
+      {
+        "id": "pattern.check",
+        "label": "체크",
+        "aliases": [
+          "체크무늬",
+          "체크 패턴",
+          "checked",
+          "plaid",
+          "check pattern",
+          "check shirt",
+          "check shirts",
+          "체크 셔츠",
+          "check blouse",
+          "check pants",
+          "check jacket"
+        ],
+        "legacy_id": "attr.pattern.check"
+      },
+      {
+        "id": "pattern.plain",
+        "label": "무지",
+        "aliases": [
+          "무지 티셔츠",
+          "무지티",
+          "무지 셔츠",
+          "무지 패턴",
+          "solid color",
+          "솔리드 컬러"
+        ],
+        "legacy_id": "attr.pattern.plain"
+      },
+      {
+        "id": "pattern.floral",
+        "label": "플로럴",
+        "aliases": [
+          "플라워 패턴",
+          "꽃무늬",
+          "floral",
+          "floral print",
+          "flower print",
+          "플로랄"
+        ],
+        "legacy_id": "attr.pattern.floral"
+      },
+      {
+        "id": "pattern.dot",
+        "label": "도트",
+        "aliases": [
+          "도트무늬",
+          "도트 패턴",
+          "polka dot",
+          "dot print",
+          "dot pattern"
+        ]
+      },
+      {
+        "id": "pattern.leopard",
+        "label": "레오파드",
+        "aliases": [
+          "레오파드 패턴",
+          "leopard print",
+          "leopard"
+        ]
+      },
+      {
+        "id": "pattern.houndstooth",
+        "label": "하운드투스",
+        "aliases": [
+          "하운드 투스",
+          "houndstooth"
+        ]
+      },
+      {
+        "id": "pattern.glen_check",
+        "label": "글렌 체크",
+        "aliases": [
+          "글렌체크",
+          "glen check",
+          "glen plaid"
+        ]
+      },
+      {
+        "id": "pattern.nordic",
+        "label": "노르딕 패턴",
+        "aliases": [
+          "노르딕 무늬",
+          "nordic pattern",
+          "노르딕 니트"
+        ]
+      },
+      {
+        "id": "pattern.argyle",
+        "label": "아가일",
+        "aliases": [
+          "아가일 패턴",
+          "argyle"
+        ]
+      }
+    ],
+    "detail": [
+      {
+        "id": "detail.logo",
+        "label": "로고",
+        "aliases": [
+          "logo",
+          "로고 디테일"
+        ]
+      },
+      {
+        "id": "detail.graphic",
+        "label": "그래픽",
+        "aliases": [
+          "그라픽",
+          "graphic print",
+          "graphics",
+          "그래픽 프린트",
+          "graphic"
+        ]
+      },
+      {
+        "id": "detail.lettering",
+        "label": "레터링",
+        "aliases": [
+          "lettering",
+          "레터링 프린트"
+        ]
+      },
+      {
+        "id": "detail.lace",
+        "label": "레이스 디테일",
+        "aliases": [
+          "레이스 트림",
+          "레이스",
+          "lace trim",
+          "lace detail",
+          "lace"
+        ]
+      },
+      {
+        "id": "detail.pleats",
+        "label": "플리츠",
+        "aliases": [
+          "pleated",
+          "pleats",
+          "플리츠 디테일"
+        ]
+      },
+      {
+        "id": "detail.layered",
+        "label": "레이어드 디자인",
+        "aliases": [
+          "layered",
+          "레이어드"
+        ],
+        "scope_note": "상품명에 붙은 레이어드 디자인 표기. 실제 여러 벌을 겹쳐 입었다는 행동은 별도 근거가 필요하다."
+      },
+      {
+        "id": "detail.frill",
+        "label": "프릴",
+        "aliases": [
+          "frill",
+          "frilled",
+          "프릴 디테일"
+        ]
+      },
+      {
+        "id": "detail.ruffle",
+        "label": "러플",
+        "aliases": [
+          "ruffle",
+          "ruffled"
+        ]
+      },
+      {
+        "id": "detail.see_through",
+        "label": "시스루",
+        "aliases": [
+          "시스루 디테일",
+          "see-through",
+          "see through",
+          "시어 원단",
+          "sheer fabric"
+        ]
+      },
+      {
+        "id": "detail.patch",
+        "label": "패치 디테일",
+        "aliases": [
+          "와펜",
+          "로고 패치",
+          "엠블럼 패치",
+          "patch detail",
+          "logo patch"
+        ]
+      },
+      {
+        "id": "detail.asymmetry",
+        "label": "비대칭 디테일",
+        "aliases": [
+          "비대칭",
+          "asymmetric",
+          "asymmetrical"
+        ]
+      },
+      {
+        "id": "detail.draping",
+        "label": "드레이핑",
+        "aliases": [
+          "draped",
+          "드레이프",
+          "draping"
+        ]
+      },
+      {
+        "id": "detail.sheer",
+        "label": "시어 디자인",
+        "aliases": [
+          "sheer top",
+          "sheer shirt",
+          "sheer blouse",
+          "시어 셔츠",
+          "시어 블라우스"
+        ]
+      },
+      {
+        "id": "detail.stitch",
+        "label": "스티치 디테일",
+        "aliases": [
+          "스티치",
+          "stitch detail",
+          "stitching detail",
+          "contrast stitch",
+          "배색스티치"
+        ]
+      },
+      {
+        "id": "detail.print",
+        "label": "프린트 디테일",
+        "aliases": [
+          "프린팅",
+          "프린트",
+          "프린티드",
+          "printed",
+          "print detail"
+        ]
+      }
+    ],
+    "care": [
+      {
+        "id": "care.washable",
+        "label": "워셔블",
+        "aliases": [
+          "washable",
+          "손세탁 가능",
+          "물세탁 가능"
+        ]
+      }
+    ]
+  },
+  "evidence_policy": {
+    "unknown_terms": "미등록 표현은 구절·대상·출처를 보존하여 사전 후보로 제출한다.",
+    "claim_statuses": [
+      "affirmed",
+      "negated",
+      "uncertain",
+      "unknown"
+    ],
+    "qualifiers": [
+      "source_observation",
+      "quoted_claim",
+      "question",
+      "comparison",
+      "sponsored"
+    ],
+    "source_roles": {
+      "youtube": "자막 구간을 근거로 보존하고 영상당 한 문서로 집계.",
+      "sns": "자막·캡션·텍스트 게시물 단위. 재공유·원본 관계 보존.",
+      "community": "게시글 단위. 작성자 식별 가능성을 독립성의 전제로 두지 않는다.",
+      "news": "기사의 유행 주장은 인용 근거. 전재 기사·보도자료는 발원을 추적한다."
+    },
+    "candidate_vs_evidence": "유행·바이럴이라는 한 문장, 조회 수, 명시 스타일을 각각 관측치로 남긴다. 트렌드는 상품 속성이 아닌 기간별 근거를 가진 이벤트로 계산한다.",
+    "ambiguous_categories": "가디건처럼 상품 품목과 착용 역할이 다른 경우 제품 품목과 아우터로 입었다는 착장 맥락을 분리한다. 품목이 불명확하면 복수 모듈에 중복 집계하지 않는다.",
+    "trend_claim_policy": {
+      "reported_relation": "describes_as_trending",
+      "reported_type": "trend_claim",
+      "derived_type": "trend_event",
+      "rule": "출처의 대세·유행·바이럴 서술은 관측 문서의 인용 주장으로 저장한다. 이 문구는 독립 발원 수·급상승 점수·후속 정답을 직접 증가시키지 않는다. 시계열 이벤트는 같은 규칙으로 수집한 관측과 원본 관계에서 별도 산출한다."
+    },
+    "shell_interpretation": "쉘 패딩이라는 단독 명칭은 시장 표현으로 유지한다. 쉘 원단 등 겉감에 대한 별도 설명은 소재 귀속 근거가 될 수 있다. 쉘·경량에서 자동으로 방수, 천연 다운, 제품 전체 중량을 추론하지 않는다.",
+    "material_lookalikes": "린넨 라이크·울 느낌·레더 룩 등 원료를 닮았다는 표현은 원단/소재 실제 사용으로 집계하지 않는다.",
+    "market_weight_names": "경량 패딩·경량 재킷은 해당 이름이 원문에 이어져 나올 때 기록한다. 경량과 재킷이 멀리 떨어져 있으면 독립 속성의 조합 조회로만 찾는다. 경량·중량 표기는 수치 성능이나 반대 무게 등급의 생성 근거가 아니다.",
+    "explicit_style": "스타일 필터는 조회 맥락이다. 상품명·상품 설명·사람의 발화에서 해당 대상이 직접 스타일로 명명된 경우에만 style 값을 부여한다. 빈티지 블랙처럼 색을 수식하는 표현은 스타일로 확정하지 않는다."
+  },
+  "trend_rule": {
+    "recent_days": 7,
+    "baseline_days": 28,
+    "min_recent_interest_origins": 2,
+    "min_change_pp": 3,
+    "status": "pilot",
+    "min_recent_mention_documents": 2,
+    "min_mention_change_pp": 3
+  },
+  "structure": {
+    "category_policy": "품목 ID의 소속 모듈 한 곳을 기본군으로 사용한다. 하의는 바지만 포함한다. 가디건은 상의, 셔츠재킷은 아우터로 집계한다. 착용자의 레이어링은 품목군에 영향을 주지 않는다.",
+    "query_groups": {
+      "upper_body": [
+        "tops",
+        "outerwear"
+      ],
+      "lower_body": [
+        "trousers"
+      ]
+    },
+    "wearing_role_policy": "겉에 입었다는 착용 근거는 해당 착장 속 옷의 역할이다. 상품명만으로 역할을 추정하지 않는다. 미드레이어 등 상품의 명명된 용도는 intended_layer로 기록할 수 있다.",
+    "parts": {
+      "torso": {
+        "label": "몸판",
+        "aliases": [
+          "몸통"
+        ]
+      },
+      "neck": {
+        "label": "목",
+        "aliases": [
+          "넥",
+          "칼라",
+          "칼라 부분",
+          "카라"
+        ]
+      },
+      "lapel": {
+        "label": "라펠",
+        "aliases": [
+          "라펠 부분"
+        ]
+      },
+      "shoulder": {
+        "label": "어깨",
+        "aliases": [
+          "어깨선"
+        ]
+      },
+      "sleeve": {
+        "label": "소매",
+        "aliases": [
+          "소맷부리"
+        ]
+      },
+      "front": {
+        "label": "앞여밈",
+        "aliases": [
+          "앞 여밈",
+          "앞 중심"
+        ]
+      },
+      "waist": {
+        "label": "허리",
+        "aliases": [
+          "허리선"
+        ]
+      },
+      "leg": {
+        "label": "다리",
+        "aliases": [
+          "다리통",
+          "바지통"
+        ]
+      },
+      "hem": {
+        "label": "밑단",
+        "aliases": []
+      }
+    },
+    "layers": {
+      "outer_shell": {
+        "label": "겉감",
+        "aliases": [
+          "겉 원단",
+          "겉원단",
+          "외피",
+          "쉘 원단",
+          "셸 원단",
+          "shell fabric"
+        ]
+      },
+      "lining": {
+        "label": "안감",
+        "aliases": [
+          "라이닝",
+          "lining"
+        ]
+      },
+      "fill": {
+        "label": "충전재",
+        "aliases": [
+          "충전물",
+          "보온재",
+          "insulation filling"
+        ]
+      }
+    },
+    "assignment_policy": "옷 하나와 한 근거 구절에 축과 값을 연결한다. 부위(part)와 구성층(layer)은 각각 선택한다. 소매 안감은 part=sleeve, layer=lining으로 표기한다. 울 코트처럼 섬유가 어느 층에 쓰였는지 모를 때 layer를 비워 둔다. 충전재 종은 원문이 구스다운·덕다운을 명시할 때 fill 구성층으로 연결한다.",
+    "multi_value_policy": "혼방처럼 원문이 복수 값을 명시하면 같은 축에 여러 관측을 허용한다. 품명·명명 표현을 기능·성분의 보증으로 쓰지 않는다.",
+    "brand_policy": "상품 원본의 브랜드 식별자와 이름 또는 문장 속 직접 명명된 브랜드를 근거로 연결한다. 동일 브랜드에 속하는 여러 상품은 서로 다른 의류 개체다."
+  },
+  "validation_status": {
+    "stage": "pilot",
+    "scope": "로컬 29CM·코오롱몰·하이버 의류 관측과 무신사 검증 표본을 사용했다. 브랜드·품목·속성 근거와 누락 표현을 따로 확인하고 판매 선행성은 별도 평가한다."
+  },
+  "scope_notes": [
+    "액세서리·신발·가방·모자·스커트·원피스는 상품 카테고리 범위에서 제외한다. 기간별 판매·검색 순위는 분류 근거와 별도로 관리한다."
+  ]
+}

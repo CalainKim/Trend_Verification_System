@@ -33,6 +33,7 @@ venv/
 private/
 .env.*
 !.env.example
+!.env.monitor.example
 .vscode/
 
 # 보고서 빌드 중간 산출물

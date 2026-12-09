@@ -1,4 +1,5 @@
 observed_at,collected_at,channel,keyword_raw,entity,metric_type,metric_value,metadata,run_id
 2022-12-26,2026-12-06T08:30:21+00:00,youtube,맨투맨,q=코디;block=28d,upload_count,79.0,"{""block_days"": 28, ""capped"": false, ""pages"": 2, ""query"": ""맨투맨 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-e2db7f6d
+2022-12-26,2026-12-09T09:12:02+00:00,youtube,백리스,q=코디;block=28d,upload_count,193.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""백리스 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-6a464dcf
 2022-12-26,2026-12-07T08:30:52+00:00,youtube,슬림핏,q=코디;block=28d,upload_count,125.0,"{""block_days"": 28, ""capped"": false, ""pages"": 3, ""query"": ""슬림핏 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-43382993
 2022-12-26,2026-12-07T08:30:14+00:00,youtube,후드티,q=코디;block=28d,upload_count,176.0,"{""block_days"": 28, ""capped"": false, ""pages"": 4, ""query"": ""후드티 코디"", ""source"": ""YouTube Data API v3 search.list""}",youtube-history-43382993

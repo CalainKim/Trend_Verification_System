@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+require('../design/runtime/monitor-integration-model.js');
+const m=globalThis.MonitorIntegrationModel;
+const observed=[{other:'coat',now:42,issueCandidate:false},{other:'jacket',now:3,issueCandidate:false},{other:'old',now:0,issueCandidate:false}];
+assert.equal(m.relationView(observed).edges.length,0);
+assert.equal(m.relationView(observed).observed.length,2);
+assert.deepEqual(m.relationView(observed,'observed').edges.map(e=>e.other),['coat','jacket']);
+assert.equal(m.relationView(observed,'observed').historical.length,1);
+const scope='all/sheer/2026-11-18/2026-12-08';
+m.writeView(scope+'/reaction','negative');m.writeView(scope+'/page',2);m.writeView(scope+'/zoom',1.3);
+m.writeView('catalog/focus','tops.neck.henley');
+assert.equal(m.viewValue(scope+'/reaction','all'),'negative');
+assert.equal(m.viewValue(scope+'/page',0),2);
+assert.equal(m.viewValue(scope+'/zoom',1),1.3);
+assert.equal(m.viewValue('different-period/page',0),0);
+console.log('catalog navigation state and observed-relation checks passed');

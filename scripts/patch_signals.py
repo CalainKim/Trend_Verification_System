@@ -383,9 +383,10 @@ def add_signals_tab(src: str, live: bool = False) -> tuple[str, int]:
       monitorGoAnalysis: () => { this.setState({act:'ledger'}); this.openTab('ledger'); },
       monitorGoProducts: () => { this.setState({act:'actions'}); this.openTab('actions'); },
       monitorGoExplore: () => { this.setState({act:'signals'}); this.openTab('signals'); },
+      monitorGoCatalog: () => { this.setState({act:'trend'}); this.openTab('catalog'); },
       monitorGoHistory: () => { this.setState({act:'ledger'}); this.openTab('ledger'); },
       monitorShowList: !s.side,
-      monitorRankToolbar: panes.some(p => !p.isSignals && !p.isActions && !p.isLedger) ? 'block' : 'none', """ if live else ""
+      monitorRankToolbar: panes.some(p => !p.isSignals && !p.isActions && !p.isLedger && !p.isCatalog) ? 'block' : 'none', """ if live else ""
     src = src.replace(anchor, "      " + live_ret + _ret() + act_ret + ONB_RET + "ledgerTiles: [")
     anchor = '              <sc-if value="{{ pn.isLedger }}" hint-placeholder-val="{{ false }}">'
     if src.count(anchor) != 1:
@@ -397,7 +398,7 @@ def add_signals_tab(src: str, live: bool = False) -> tuple[str, int]:
         template = '''
               <sc-if value="{{ pn.isSignals }}" hint-placeholder-val="{{ true }}">
                 <x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="signals"
-                    on-list="{{ receiveIssues }}" on-analysis="{{ monitorGoAnalysis }}"
+                    on-list="{{ receiveIssues }}" on-analysis="{{ monitorGoAnalysis }}" on-catalog="{{ monitorGoCatalog }}"
                     show-list="{{ monitorShowList }}"
                     hint-size="100%,660px"></x-import>
               </sc-if>'''
@@ -412,6 +413,17 @@ def add_signals_tab(src: str, live: bool = False) -> tuple[str, int]:
         src = src.replace("signals: '이번 주 신호'", "signals: '선택 기간 이슈'")
     src = src.replace(anchor, template.rstrip("\n") + "\n" + ACT_TEMPLATE.rstrip("\n") + "\n\n" + anchor)
     if live:
+        src = src.replace("isSettings: k === 'settings',", "isCatalog: k === 'catalog', isSettings: k === 'settings',",1)
+        src = src.replace("{ signals: '초기 신호',", "{ catalog: '온톨로지 상품 지도', signals: '초기 신호',",1)
+        catalog_anchor = '<sc-if value="{{ pn.isOv }}" hint-placeholder-val="{{ true }}">'
+        if src.count(catalog_anchor)!=1: raise SystemExit('상품 지도 진입 기준점을 찾지 못했습니다')
+        src = src.replace(catalog_anchor, '''<sc-if value="{{ pn.isCatalog }}" hint-placeholder-val="{{ false }}">
+                <x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="catalog"
+                    on-explore="{{ monitorGoExplore }}" hint-size="100%,900px"></x-import>
+              </sc-if>
+              ''' + catalog_anchor + '''
+                <x-import component="MonitorAddon" from="./MonitorAddon.jsx" mode="catalog-entry"
+                    on-catalog="{{ monitorGoCatalog }}" hint-size="100%,60px"></x-import>''',1)
         # Keep the original action table and rank ledger; add separate issue panels.
         action_anchor = '<sc-if value="{{ pn.isActions }}" hint-placeholder-val="{{ false }}">'
         src = src.replace(action_anchor, action_anchor + '''

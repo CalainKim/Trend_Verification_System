@@ -62,6 +62,22 @@ def counts(edge):
     return {r['id']:r['count'] for r in edge['reactions']}
 
 
+def test_longer_query_keeps_relations_when_comparison_becomes_unavailable():
+    db=fixture([['mention']*3,['mention']*4,['mention']*10])
+    try:
+        short=issues(db,PARAMS)
+        assert short['relationComparison']['eligible']
+        assert relation(short,FEATURE)['issueCandidate']
+        long=issues(db,{**PARAMS,'start':DAYS[1]})
+        assert not long['relationComparison']['eligible']
+        edge=relation(long,FEATURE)
+        assert edge['now']==14 and not edge['issueCandidate']
+        assert edge['comparison']['mode']=='unavailable'
+        assert long['relationComparison']['reason']
+        assert len(long['relationComparison']['periods'])==3
+    finally:db.close()
+
+
 def test_negative_evaluations_can_be_the_issue_while_volume_and_neighbor_stay_flat():
     prior=['mention']*10
     db=fixture([prior,prior,['negative']*6+['mention']*4],replica=True)

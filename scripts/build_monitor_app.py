@@ -50,10 +50,12 @@ def build(output):
         nav.write_text(source, encoding='utf-8')
         css = scoped_css((assets/'monitor-workflow.css').read_text(encoding='utf-8'))
         css += '\n' + (assets/'monitor-addon.css').read_text(encoding='utf-8')
+        css += '\n' + (assets/'monitor-catalog.css').read_text(encoding='utf-8')
         module = "if(!document.getElementById('monitor-addon-style')){const style=document.createElement('style');style.id='monitor-addon-style';style.textContent=" + json.dumps(css) + ";document.head.appendChild(style);}\n"
         module += (assets/'monitor-integration-model.js').read_text(encoding='utf-8') + '\n'
         module += (assets/'MonitorQuestionBoard.jsx').read_text(encoding='utf-8') + '\n'
         module += (assets/'MonitorWorkflow.jsx').read_text(encoding='utf-8') + '\n'
+        module += (assets/'MonitorCatalog.jsx').read_text(encoding='utf-8') + '\n'
         module += (assets/'MonitorAddon.jsx').read_text(encoding='utf-8')
         (runtime/'MonitorAddon.jsx').write_text(module, encoding='utf-8')
         patched = work/'patched.html'

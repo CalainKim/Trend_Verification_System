@@ -1,4 +1,12 @@
 const {useState,useEffect,useRef}=React;
+function useViewState(key,fallback){
+  const model=window.MonitorIntegrationModel;
+  const [saved,setSaved]=useState(()=>({key,value:model.viewValue(key,fallback)}));
+  const value=saved.key===key?saved.value:model.viewValue(key,fallback);
+  function update(next){setSaved(previous=>{const before=previous.key===key?previous.value:model.viewValue(key,fallback),value=typeof next==='function'?next(before):next;model.writeView(key,value);return {key,value};});}
+  return [value,update];
+}
+function viewKey(data){return [data.dataset,data.center?.id,data.start,data.end].join('/');}
 const KINDS={person:'인물',brand:'브랜드',item:'품목',product:'상품',detail:'디테일',textile:'소재',material:'소재',fit:'핏',expression:'표현',pattern:'패턴',attribute:'속성'};
 Object.assign(KINDS,{care:'관리',closure:'여밈',collar:'칼라',color:'색상',fill_type:'충전재',finish:'가공',form:'형태',function:'기능',leg_shape:'바지 형태',length:'기장',market_name:'상품명',neck:'넥라인',rise:'밑위',shoulder:'어깨',sleeve:'소매',style:'스타일',tuck:'턱',waistband:'허리'});
 const VERDICTS={CONFIRM:'확정',HOLD:'보류',REJECT:'기각'};
@@ -26,26 +34,29 @@ function relationTone(edge){
   return edge.reactionTone||'neutral';
 }
 function relationName(edge,center,repeated){if(edge.kind==='item'&&center?.kind==='brand')return center.label+' '+edge.label;if(edge.kind==='brand'&&edge.itemLabel&&!edge.label.includes(edge.itemLabel))return edge.label+' '+edge.itemLabel;if(edge.kind==='person'&&edge.itemLabel)return edge.label+' 착용 '+edge.itemLabel;const label=edge.label==='시어쉘 겉감'?'시어쉘':edge.label;return repeated&&edge.itemLabel?label+' '+edge.itemLabel:label;}
-function RelationList({title,edges,center,onSelect}){
+function RelationList({title,edges,center,onSelect,expanded=false}){
   if(!edges.length)return null;
-  return <details className="relation-list"><summary>{title} ({numeric(edges.length)}개 관계)</summary>
+  return <details className="relation-list" open={expanded||undefined}><summary>{title} ({numeric(edges.length)}개 관계)</summary>
     {edges.map(e=><div className="relation-row" key={e.edgeId}><button onClick={()=>onSelect(e.other)}>
       {relationName(e,center,edges.filter(x=>x.label===e.label).length>1)} <small>({{positive:'긍정',negative:'부정',neutral:'중립'}[relationTone(e)]||'중립'})</small>
     </button></div>)}
   </details>;
 }
 function RelationGraph({data,onSelect}){
-  const [zoom,setZoom]=useState(1),[hover,setHover]=useState(''),[available,setAvailable]=useState(680);const panel=useRef(null);
-  const relations=data.relations||[],edges=relations.filter(e=>e.issueCandidate),observed=relations.filter(e=>!e.issueCandidate&&e.now>0),historical=relations.filter(e=>e.now===0);
+  const key=viewKey(data),[zoom,setZoom]=useViewState(key+'/zoom',1),[hover,setHover]=useViewState(key+'/hover',''),[available,setAvailable]=useState(680);const panel=useRef(null);
+  const [mode,setMode]=useViewState(key+'/relations','issues');
+  const {edges,observed,historical}=window.MonitorIntegrationModel.relationView(data.relations,mode);
+  const unavailable=data.relationComparison?.eligible===false;
   const references=data.center.pilotReferences||[], relatedIds=new Set(references.flatMap(ref=>ref.links));
   const linked=(data.candidates||[]).filter(node=>node.id!==data.center.id&&relatedIds.has(node.id));
   useEffect(()=>{const node=panel.current;if(!node)return;const observer=new ResizeObserver(entries=>setAvailable(entries[0].contentRect.width));observer.observe(node);return()=>observer.disconnect();},[data.center?.id,edges.length]);
-  useEffect(()=>{setZoom(1);setHover('');},[data.center?.id]);
   const rows=Math.ceil(edges.length/2),compact=available<520,width=Math.max(220,available),gap=86,height=Math.max(330,rows*gap+(compact?145:75)),cx=width/2,cy=compact?53:height/2;
   useEffect(()=>{if(panel.current){panel.current.scrollTop=compact?0:Math.max(0,cy*zoom-panel.current.clientHeight/2);panel.current.scrollLeft=Math.max(0,(width*zoom-panel.current.clientWidth)/2);}},[data.center?.id,compact,height,zoom]);
   return <>
+    {unavailable&&<p className="notice" role="status">비교 자료 부족 <span className="muted">관측된 연결은 계속 탐색할 수 있습니다.</span></p>}
+    {!!observed.length&&<div className="inline-tools" aria-label="연결 표시 범위"><button aria-pressed={mode==='issues'} onClick={()=>setMode('issues')}>증가 연결</button><button aria-pressed={mode==='observed'} onClick={()=>setMode('observed')}>관측 연결 보기</button></div>}
     <div className="graph-head"><div><div className="selected-kind">{KINDS[data.center.kind]||'표현'}</div><h2>{data.center.label}</h2></div>{!!edges.length&&<div className="graph-controls" aria-label="관계도 크기"><button aria-label="관계도 축소" onClick={()=>setZoom(z=>Math.max(.65,z-.15))}>−</button><button aria-label="관계도 원래 크기" onClick={()=>setZoom(1)}>1:1</button><button aria-label="관계도 확대" onClick={()=>setZoom(z=>Math.min(1.75,z+.15))}>+</button></div>}</div>
-    {edges.length?<div className="graph-window" ref={panel}><svg className="relation-graph" viewBox={`0 0 ${width} ${height}`} style={{width:width*zoom,height:height*zoom}} role="img" aria-label={`${data.center.label}의 이슈 연결 ${edges.length}개`}>
+    {edges.length?<div className="graph-window" ref={panel}><svg className="relation-graph" viewBox={`0 0 ${width} ${height}`} style={{width:width*zoom,height:height*zoom}} role="img" aria-label={`${data.center.label}의 ${mode==='observed'?'관측':'이슈'} 연결 ${edges.length}개`}>
       {edges.map((e,i)=>{const left=i%2===0,row=Math.floor(i/2),x=left?width*.22:width*.78,y=compact?145+row*gap:height/2+(row===0?0:Math.ceil(row/2)*(row%2?-gap:gap)),mid=(cx+x)/2,key=e.edgeId,tone=relationTone(e),name=relationName(e,data.center,edges.filter(x=>x.label===e.label).length>1),direction={positive:'긍정',negative:'부정',neutral:'중립'}[tone]||'중립';return <g key={key} data-tone={tone}>
         <path className={'link '+(hover===key?'edge-active':'')} d={compact?`M ${cx} ${cy+29} C ${cx} ${y-42} ${x} ${y-42} ${x} ${y}`:`M ${cx+(left?-53:53)} ${cy} C ${mid} ${cy} ${mid} ${y} ${x} ${y}`}/>
         {!compact&&<text className="edge-label" x={mid} y={y-12} textAnchor="middle">{e.itemLabel||e.relation||''}</text>}
@@ -57,18 +68,18 @@ function RelationGraph({data,onSelect}){
         </g>
       </g>;})}
       <rect x={cx-54} y={cy-29} width="108" height="58" rx="3" fill="#304c3c"/><text x={cx} y={cy-2} textAnchor="middle" fill="#fff" style={{fontSize:14,fontWeight:600}}>{data.center.label.length>10?data.center.label.slice(0,10)+'…':data.center.label}</text><text x={cx} y={cy+17} textAnchor="middle" fill="#c6d7bd" style={{fontSize:10}}>{numeric(data.center.now)}건</text>
-    </svg></div>:<Empty>현재 이슈로 떠오른 연결은 확인되지 않았습니다.<br/>관측된 연결과 이전 기간의 연결은 아래에서 볼 수 있습니다.</Empty>}
-    {!!edges.length&&<div className="graph-bottom"><span>{edges.length}개 이슈 연결</span></div>}
+    </svg></div>:<Empty>{unavailable?'현재 기간의 증가 여부를 판단할 비교 자료가 부족합니다.':'현재 이슈로 떠오른 연결은 확인되지 않았습니다.'}<br/>관측된 연결과 이전 기간의 연결은 아래에서 볼 수 있습니다.</Empty>}
+    {!!edges.length&&<div className="graph-bottom"><span>{edges.length}개 {mode==='observed'?'관측':'이슈'} 연결</span>{mode==='observed'&&<span className="muted">연결의 존재를 표시합니다.</span>}</div>}
     {!!references.length&&<details className="relation-list" open><summary>착장·커뮤니티 참고 연결</summary>
       {references.map(ref=><p key={ref.path}>{ref.path}</p>)}
       {linked.map(node=><div className="relation-row" key={node.id}><button onClick={()=>onSelect(node.id)}>{node.label}</button></div>)}
     </details>}
-    <RelationList title="그 밖의 관측된 연결" edges={observed} center={data.center} onSelect={onSelect}/>
+    {mode!=='observed'&&<RelationList key={key} title="그 밖의 관측된 연결" edges={observed} center={data.center} onSelect={onSelect} expanded={!edges.length}/>}
     <RelationList title="이전 기간의 연결" edges={historical} center={data.center} onSelect={onSelect}/>
   </>;
 }
 function Discovery({data,onSelect,onNext}){
-  const [search,setSearch]=useState('');
+  const [search,setSearch]=useViewState('signals/search','');
   const term=search.trim().toLowerCase();
   const candidates=(data.candidates||[]).filter(x=>x.label.toLowerCase().includes(term));
   return <><div className="section-head"><h2>기간별 이슈</h2><span className="count">수집 반응 <b className="mono">{numeric(data.total)}</b>건</span></div>
@@ -92,8 +103,7 @@ function EditorialReferences({references}){
   </section>;
 }
 function Reactions({data,params,onNext}){
-  const [filter,setFilter]=useState('all'),[page,setPage]=useState(0),[proof,setProof]=useState(null),[error,setError]=useState('');
-  useEffect(()=>{setPage(0);setFilter('all');},[params.center,params.start,params.end]);
+  const key=viewKey(data),[filter,setFilter]=useViewState(key+'/reaction','all'),[page,setPage]=useViewState(key+'/page',0),[proof,setProof]=useState(null),[error,setError]=useState('');
   useEffect(()=>{const controller=new AbortController();setProof(null);setError('');api('/api/monitor/issues?'+new URLSearchParams({...params,center:data.center.id,reaction:filter,offset:String(page*20),limit:'20'}),{signal:controller.signal}).then(setProof).catch(e=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();},[data.center.id,params.start,params.end,filter,page]);
   const references=[data.center.editorialReference,...(data.center.pilotReferences||[])].filter(Boolean);
   return <><EditorialReferences references={references}/><section className="section"><div className="section-head"><h2>어떤 반응인가</h2><small>관심 문서 {numeric(data.center.now)}건</small></div><ReactionStats data={data} selected={filter} onPick={id=>{if(id!==filter||page)setProof(null);setPage(0);setFilter(id);}}/><div className="section-head"><div className="inline-tools"><button aria-pressed={filter==='all'} onClick={()=>{if(filter!=='all'||page)setProof(null);setFilter('all');setPage(0);}}>전체 반응</button><span className="muted">{data.reactions.find(r=>r.id===filter)?.label||'전체'} {numeric(proof?.evidenceTotal??(filter==='all'?data.center.now:data.reactions.find(r=>r.id===filter)?.count))}건</span></div></div>{error?<p className="notice error" role="alert">{error}</p>:!proof?<div className="loading"><span className="spinner"/>근거를 불러오고 있습니다.</div>:proof.evidence?.length?<div className="proofs">{proof.evidence.map((q,i)=><Proof key={q.document+'/'+i} q={q}/>)}</div>:<Empty>해당 반응으로 판독된 문서가 없습니다.</Empty>}
@@ -125,6 +135,7 @@ function SearchInterest({interest}){
 }
 function Diffusion({data,onNext}){const c=data.center,source=c.sourceDistribution||data.sourceDistribution||[];return <>
   <SearchInterest interest={c.searchInterest}/>
+  {data.relationComparison?.eligible===false&&<section className="section"><h2>연결 증가 비교 기간</h2><p className="notice">비교 자료 부족 · {data.relationComparison.reason} 관측된 연결은 연결 탐색에서 계속 볼 수 있습니다.</p><div className="table-wrap"><table><thead><tr><th>기간</th><th>시작</th><th>끝</th></tr></thead><tbody>{data.relationComparison.periods.map((p,i)=><tr key={i}><td>{['선택 기간','직전 기간','그 이전 기간'][i]}</td><td>{p.start}</td><td>{p.end}</td></tr>)}</tbody></table></div></section>}
   <section className="section"><div className="section-head"><h2>관심의 변화</h2><span className="count">고유 문서 수</span></div><DailyChart series={c.series||data.series}/><p className="chart-note">{data.end}까지 확보한 문서로 계산</p></section>
   <ComparablePeriod data={data}/>
   <section className="section"><div className="section-head"><h2>전체 관측 문서</h2>{data.comparable&&c.percent!=null?<strong className="signal mono">{c.percent>0?'+':''}{numeric(c.percent)}%</strong>:<small>기간별 현황</small>}</div><div className="table-wrap"><table><thead><tr><th>비교 항목</th><th>{data.previousStart}<br/>{data.previousEnd}</th><th>{data.start}<br/>{data.end}</th></tr></thead><tbody>{[['관심 문서',c.previous,c.now,'건'],['식별 작성자',c.previousAuthors,c.authors,'명'],['원글',c.previousRoots,c.roots,'개'],['출처',c.previousSources,c.sources,'곳'],['수집 문서',data.previousTotal,data.total,'건']].map(([label,a,b,u])=><tr key={label}><td>{label}</td><td>{a==null?'미집계':numeric(a)+u}</td><td>{b==null?'미집계':numeric(b)+u}</td></tr>)}</tbody></table></div>{!data.comparable&&<details className="notice"><summary>비교 근거 확인</summary><p>{text(data.coverageReason)||'두 기간의 수집 범위가 같다고 확인되지 않아 증가율을 계산하지 않았습니다.'}</p></details>}</section>

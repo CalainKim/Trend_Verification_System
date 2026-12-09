@@ -1,0 +1,41 @@
+.monitor-addon .catalog-link,.monitor-addon .catalog-entry{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:12px 0 20px;font-size:13px}
+.monitor-addon[data-mode=catalog]{--ink:var(--color-ink,#222);--muted:var(--color-muted,#777);--line:var(--color-hairline,#ddd);--green:var(--color-ink,#222);padding-bottom:24px}
+.monitor-addon .catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:start;gap:20px;margin:20px 0}
+.monitor-addon .catalog-graph-wrap,.monitor-addon .catalog-details{border:1px solid var(--line);border-radius:12px;background:var(--color-surface-card,#fff);min-width:0;padding:16px}
+.monitor-addon .catalog-graph-scroll{overflow:auto;max-height:700px;min-height:380px}
+.monitor-addon .catalog-wire{fill:none;stroke:var(--color-hairline-strong,#ccc);stroke-width:1.2}
+.monitor-addon .catalog-wire.scope-wire{stroke-dasharray:4 3}
+.monitor-addon .catalog-node{cursor:pointer;outline:none}
+.monitor-addon .catalog-node rect{fill:var(--color-surface-card,#fff);stroke:var(--color-hairline-strong,#bbb)}
+.monitor-addon .catalog-node text{fill:var(--color-ink,#222);font-size:17px;pointer-events:none}
+.monitor-addon .catalog-node .catalog-node-count{font-size:13px;fill:var(--color-muted,#777)}
+.monitor-addon .catalog-node[data-kind=group] rect,.monitor-addon .catalog-node[data-selected=true] rect{fill:var(--color-ink,#222);stroke:var(--color-ink,#222)}
+.monitor-addon .catalog-node[data-kind=group] text,.monitor-addon .catalog-node[data-selected=true] text{fill:var(--color-canvas,#fff)}
+.monitor-addon .catalog-node:hover rect,.monitor-addon .catalog-node:focus rect{stroke:var(--color-ink,#222);stroke-width:3}
+.monitor-addon .catalog-details h3{font-size:18px;margin:0 0 12px}
+.monitor-addon .catalog-total{display:block;font-size:28px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.monitor-addon .catalog-details p{font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.monitor-addon .catalog-details small{color:var(--muted)}
+.monitor-addon .catalog-distribution{display:grid;margin:20px 0;max-height:270px;overflow:auto}
+.monitor-addon .catalog-distribution button{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.monitor-addon .catalog-distribution button[aria-pressed=true]{font-weight:bold;background:var(--color-surface-strong,#eee)}
+.monitor-addon .catalog-search{position:relative;margin-top:16px}
+.monitor-addon .catalog-search-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-height:220px;overflow:auto;border:1px solid var(--line);padding:8px;background:var(--color-surface-card,#fff)}
+.monitor-addon .catalog-search-results button{text-align:left;padding:10px;display:flex;justify-content:space-between;gap:10px}
+.monitor-addon .catalog-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.monitor-addon .catalog-register,.monitor-addon .catalog-history{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.monitor-addon .catalog-register summary,.monitor-addon .catalog-history summary{font-size:13px;cursor:pointer}
+.monitor-addon .catalog-register form{display:grid;gap:12px;margin-top:16px;font-size:12px}
+.monitor-addon .catalog-register label{display:grid;gap:5px}
+.monitor-addon .catalog-register input:not([type=checkbox]),.monitor-addon .catalog-register select,.monitor-addon .catalog-register textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:5px;padding:8px;background:var(--color-canvas,#fff);color:var(--ink);font:inherit}
+.monitor-addon .catalog-register textarea{min-height:80px;resize:vertical}
+.monitor-addon .catalog-register fieldset{border:1px solid var(--line);padding:10px;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.monitor-addon .catalog-register .catalog-check{display:flex;align-items:center;gap:4px}
+.monitor-addon .catalog-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.monitor-addon .catalog-products article{padding:16px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.monitor-addon .catalog-products h4{font-size:14px;margin:8px 0 14px;line-height:1.6;overflow-wrap:anywhere}
+.monitor-addon .catalog-products small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.monitor-addon .catalog-products details{font-size:12px;line-height:1.7}
+.monitor-addon .catalog-products summary{cursor:pointer}
+.monitor-addon .catalog-products p{border-top:1px solid var(--line);padding-top:10px}
+@container(max-width:760px){.monitor-addon .catalog-layout{grid-template-columns:1fr}.monitor-addon .catalog-graph-scroll{max-height:550px}.monitor-addon .catalog-details{display:block}}

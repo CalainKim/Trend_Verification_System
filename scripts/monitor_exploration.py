@@ -283,6 +283,9 @@ def explore(db,params):
     out['reactions']=[dict(id=k,label=v,count=counts.get(k,0),percent=round(100*counts.get(k,0)/chosen['now'],1) if chosen['now'] else 0) for k,v in REACTIONS.items()]
     out['relations']=relationships(db,center,cohorts,str(first),str(prior),str(last),comparable,key)
     full_comparison=bool(comparable and complete[2] and modes[1]==modes[2] and compare_totals[2])
+    out['relationComparison']=dict(eligible=bool(panel_scope or full_comparison),
+        periods=panel_scope['periods'] if panel_scope else [dict(start=str(a),end=str(b)) for a,b in windows],
+        reason='' if panel_scope or full_comparison else '동일한 수집 범위의 세 비교 기간이 부족합니다.')
     annotate(db,center,out['relations'],str(first),windows,panel_scope,full_comparison,candidate_den,quote)
     offset=max(0,int(params.get('offset',0)))
     limit=max(1,min(100,int(params.get('limit',8))))

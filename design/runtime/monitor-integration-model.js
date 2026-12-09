@@ -25,5 +25,12 @@
     rows.forEach(q=>{const level=levels.get(q.id);(groups[level]||(groups[level]=[])).push(q);});
     return groups.filter(Boolean).map(group=>group.sort((a,b)=>(a.position||0)-(b.position||0)));
   }
-  root.MonitorIntegrationModel={matchesRun,scopeKey,questionRows,questionLevels};
+  const views=new Map();
+  function viewValue(key,fallback){return views.has(key)?views.get(key):fallback;}
+  function writeView(key,value){views.set(key,value);return value;}
+  function relationView(relations=[],mode='issues'){
+    const issues=relations.filter(e=>e.issueCandidate),observed=relations.filter(e=>!e.issueCandidate&&e.now>0),historical=relations.filter(e=>e.now===0);
+    return {issues,observed,historical,edges:mode==='observed'?relations.filter(e=>e.now>0):issues};
+  }
+  root.MonitorIntegrationModel={matchesRun,scopeKey,questionRows,questionLevels,viewValue,writeView,relationView};
 })(typeof window==='undefined'?globalThis:window);

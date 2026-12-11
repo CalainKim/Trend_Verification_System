@@ -85,7 +85,7 @@ def _th(g, *cells):
 
 TEMPLATE = f"""
               <sc-if value="{{{{ pn.isSignals }}}}" hint-placeholder-val="{{{{ false }}}}">
-                <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>{Q.format(tip='쇼핑몰 판매가 오르기 전에 유튜브, 블로그에서 먼저 늘기 시작한 특징과 표현입니다. 위에서 보기를 골라 하나씩 봅니다.')}</span><span style="{SUB}">유튜브, 블로그, 10/27에서 11/24</span></div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:26px;font-weight:400;letter-spacing:-0.325px">초기 신호</span>{Q.format(tip='언급, 반응과 인용은 설명용 예시입니다. 검색 선행 평가는 실제 결과입니다.')}</span><span style="{SUB}">설명용 예시 (유튜브, 블로그 10/27~11/24) / 검색 선행 평가는 실측</span></div>
                 {JR.format(v='sigJr', label='초기 신호 보기')}
 
                 <sc-if value="{{{{ sigVSum }}}}" hint-placeholder-val="{{{{ true }}}}">
@@ -351,7 +351,7 @@ EDITS = [
 ]
 
 
-def add_signals_tab(src: str) -> tuple[str, int]:
+def add_signals_tab(src: str, live: bool = False) -> tuple[str, int]:
     """메뉴, 화면 판별, 데이터, 화면 구역을 끼워 넣는다. 바꾼 곳 수를 돌려준다."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
     acts = actions_data()
@@ -376,10 +376,36 @@ def add_signals_tab(src: str) -> tuple[str, int]:
                "return Object.entries(c).map(([label, n]) => ({ label, n })); })(),\n"
                "      actRows: ACT.map(x => { const exp = s.actOpen === x.type; return { ...x, exp, caret: exp ? '▴' : '▾', bg: exp ? 'var(--color-canvas-soft)' : 'transparent', toggle: () => this.setState({ actOpen: exp ? null : x.type }) }; }),\n      ")
     from patch_onboard import RET as ONB_RET, add_onboarding
-    src = src.replace(anchor, "      " + _ret() + act_ret + ONB_RET + "ledgerTiles: [")
+    live_ret = """receiveIssues: rows => {
+        if (JSON.stringify(this.state.monitorRows || []) !== JSON.stringify(rows)) this.setState({monitorRows:rows});
+      }, """ if live else ""
+    src = src.replace(anchor, "      " + live_ret + _ret() + act_ret + ONB_RET + "ledgerTiles: [")
     anchor = '              <sc-if value="{{ pn.isLedger }}" hint-placeholder-val="{{ false }}">'
     if src.count(anchor) != 1:
         raise SystemExit("흐름 메뉴 패치: 검증 기록 화면 기준점을 못 찾았다")
-    src = src.replace(anchor, TEMPLATE.rstrip("\n") + "\n" + ACT_TEMPLATE.rstrip("\n") + "\n\n" + anchor)
-    src = add_onboarding(src)
+    template = TEMPLATE
+    if live:
+        more = TEMPLATE[TEMPLATE.index('                <sc-if value="{{ sigVList }}"'):TEMPLATE.rindex('              </sc-if>')]
+        choices = JR.format(v='sigJr',label='기존 분석 보기')
+        template = '''
+              <sc-if value="{{ pn.isSignals }}" hint-placeholder-val="{{ true }}">
+                <x-import component="MonitorIssues" from="./MonitorIssues.jsx" on-list="{{ receiveIssues }}"
+                    hint-size="100%,660px"></x-import>
+                <details style="border-top:1px solid var(--color-hairline);padding-top:12px">
+                  <summary style="cursor:pointer;font-size:13px">기존 분석 보기 · 설명용 시안과 검색 선행 평가</summary>
+                  <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">''' + choices + more + '''</div>
+                </details>
+              </sc-if>'''
+        src = src.replace("[['sum', '요약'], ['list', '신호']", "[['list', '신호']",1)
+        src = src.replace("v = s.sigView || 'sum'", "v = s.sigView && s.sigView !== 'sum' ? s.sigView : 'list'",1)
+        start = src.index('      signals: SIG.signals.map(')
+        end = src.index('      actions: ACT.map(',start)
+        src = src[:start] + """      signals: (s.monitorRows || []).map(x => ({tag:x.kind==='person'?'인물':x.kind==='item'?'품목':'특징',
+        tagBg:'var(--color-surface-strong)',tagFg:'var(--color-body)',label:x.label,sub:x.now+'건',
+        go:()=>{ this.openTab('signals'); window.dispatchEvent(new CustomEvent('monitor-select',{detail:x.id})); } })),
+""" + src[end:]
+        src = src.replace('<div style="position:relative;flex:none">','<div data-period-toolbar="1" style="position:relative;flex:none">',1)
+        src = src.replace("signals: '이번 주 신호'", "signals: '선택 기간 이슈'")
+    src = src.replace(anchor, template.rstrip("\n") + "\n" + ACT_TEMPLATE.rstrip("\n") + "\n\n" + anchor)
+    src = add_onboarding(src,auto_open=not live)
     return src, n + 4

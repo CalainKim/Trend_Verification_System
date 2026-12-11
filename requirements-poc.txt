@@ -2,5 +2,7 @@
 requests>=2.32,<3
 anthropic==1.7.0
 httpx2>=2.0,<3
+# Explicit candidate-analysis Gemini transport (no SDK automatic retries).
+google-genai>=2.34.0,<3
 tzdata>=2025.1
 pytest>=8,<10

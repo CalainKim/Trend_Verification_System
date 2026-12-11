@@ -7,6 +7,7 @@ data/*.sqlite-journal
 data/*.sqlite-wal
 data/*.sqlite-shm
 data/*.db
+/fashion_mvp/collection_export/products.jsonl.gz
 data/raw/
 data/*.log
 *.csv.gz
@@ -33,6 +34,7 @@ venv/
 private/
 .env.*
 !.env.example
+!.env.monitor.example
 .vscode/
 
 # 보고서 빌드 중간 산출물

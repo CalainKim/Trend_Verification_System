@@ -1,0 +1,716 @@
+{
+  "id": "tops",
+  "label": "상의",
+  "version": "0.6.0",
+  "imports": "../ontology.json",
+  "items": [
+    {
+      "id": "tops.tshirt",
+      "label": "티셔츠",
+      "aliases": [
+        "티샤츠",
+        "t-shirt",
+        "긴팔티",
+        "반팔티",
+        "t shirt",
+        "tshirt",
+        "tee",
+        "t-shirts",
+        "티 셔츠",
+        "롱슬리브 티",
+        "롱슬리브 티셔츠",
+        "긴소매 티셔츠",
+        "반소매 티셔츠",
+        "폴로 티셔츠",
+        "럭비 티셔츠",
+        "슬림티셔츠",
+        "박스티",
+        "니트 카라 반팔 티셔츠",
+        "럭비티",
+        "rugby t-sh",
+        "rugby tee",
+        "polo top",
+        "polo tee",
+        "흰티"
+      ],
+      "legacy_id": "tshirt"
+    },
+    {
+      "id": "tops.shirt",
+      "label": "셔츠",
+      "aliases": [
+        "남방",
+        "shirt",
+        "shirts",
+        "button-up shirt",
+        "옥스퍼드 셔츠",
+        "옥스포드 셔츠",
+        "드레스셔츠",
+        "드레스 셔츠",
+        "dress shirt",
+        "컴뱃셔츠",
+        "컴뱃 셔츠",
+        "combat shirt",
+        "캐주얼셔츠",
+        "옥스포드셔츠",
+        "옥스퍼드셔츠",
+        "button-down shirt",
+        "버튼다운 셔츠",
+        "풀오버 셔츠",
+        "pullover shirt"
+      ],
+      "legacy_id": "shirt"
+    },
+    {
+      "id": "tops.sweatshirt",
+      "label": "맨투맨",
+      "aliases": [
+        "스웨트셔츠",
+        "스웻셔츠",
+        "sweatshirt",
+        "sweat shirt",
+        "스웻 셔츠",
+        "스웨트 셔츠",
+        "맨투맨 티셔츠",
+        "맨투맨티셔츠",
+        "스웨트셔츠 티셔츠",
+        "sweatshirts",
+        "half zip sweat",
+        "zip-up sweat",
+        "zip up sweat"
+      ],
+      "legacy_id": "sweatshirt"
+    },
+    {
+      "id": "tops.hoodie",
+      "label": "후드티",
+      "aliases": [
+        "후디",
+        "후드 집업",
+        "hoodie",
+        "hoody",
+        "후드 티셔츠",
+        "후드티셔츠",
+        "hooded sweatshirt",
+        "후드집업 티셔츠",
+        "후드 집업 티셔츠",
+        "hoodie t-shirt",
+        "후디 스웻셔츠",
+        "후디 스웨트셔츠",
+        "hooded sweat",
+        "hooded tee",
+        "pullover hoodies",
+        "pullover hoodie",
+        "pullover hoody",
+        "풀오버 후디",
+        "풀오버 후드티"
+      ],
+      "legacy_id": "hoodie"
+    },
+    {
+      "id": "tops.knit",
+      "label": "니트",
+      "aliases": [
+        "스웨터",
+        "sweater",
+        "풀오버 니트",
+        "니트 풀오버",
+        "니트웨어",
+        "knit pullover",
+        "knit sweater",
+        "knit top",
+        "sailor collar knit"
+      ],
+      "legacy_id": "knit"
+    },
+    {
+      "id": "tops.cardigan",
+      "label": "가디건",
+      "aliases": [
+        "카디건",
+        "cardigan",
+        "니트 가디건",
+        "니트 카디건",
+        "knit cardigan",
+        "knitted cardigan",
+        "가디건 니트",
+        "후드 집업 가디건"
+      ],
+      "legacy_id": "cardigan"
+    },
+    {
+      "id": "tops.blouse",
+      "label": "블라우스",
+      "aliases": [
+        "blouse",
+        "셔츠 블라우스",
+        "셔츠형 블라우스",
+        "shirt blouse",
+        "블라우스 셔츠",
+        "blouse shirt"
+      ]
+    },
+    {
+      "id": "tops.camisole",
+      "label": "캐미솔",
+      "aliases": [
+        "캐미솔 탑",
+        "camisole",
+        "cami",
+        "cami top",
+        "캐미 탑"
+      ]
+    },
+    {
+      "id": "tops.tank",
+      "label": "탱크톱",
+      "aliases": [
+        "탱크탑",
+        "tank top"
+      ]
+    },
+    {
+      "id": "tops.sleeveless_top",
+      "label": "슬리브리스 톱",
+      "aliases": [
+        "슬리브리스 탑",
+        "민소매 탑",
+        "나시탑",
+        "나시 탑",
+        "롱나시",
+        "sleeveless top",
+        "sleeveless tee",
+        "레이스 슬리브리스",
+        "마이크로아이스 슬리브리스"
+      ],
+      "scope_note": "민소매 상의라고 명명한 경우. 어깨끈·탱크형 여부는 따로 확인한다."
+    },
+    {
+      "id": "tops.bustier",
+      "label": "뷔스티에",
+      "aliases": [
+        "뷔스티에 탑",
+        "bustier top",
+        "bustier"
+      ]
+    },
+    {
+      "id": "tops.top",
+      "label": "탑",
+      "aliases": [
+        "톱",
+        "레이어드 탑",
+        "긴팔 탑",
+        "slit top",
+        "collar top",
+        "layered top",
+        "shirring top",
+        "inner top"
+      ],
+      "scope_note": "상품명이 일반적인 상의를 가리킬 때 쓰는 상위 품목이다."
+    },
+    {
+      "id": "tops.pullover",
+      "label": "풀오버",
+      "aliases": [
+        "pullover",
+        "풀오버 탑"
+      ],
+      "scope_note": "섬유·편직이 밝혀지지 않은 풀오버도 포함한다. 실제 편직 여부는 원단 근거로 확인한다."
+    }
+  ],
+  "axes": {
+    "fit": [
+      {
+        "id": "tops.fit.oversized",
+        "label": "오버핏",
+        "aliases": [
+          "오버사이즈",
+          "oversized",
+          "overfit",
+          "over fit",
+          "over-fit",
+          "oversize"
+        ],
+        "legacy_id": "attr.fit.oversized"
+      },
+      {
+        "id": "tops.fit.loose",
+        "label": "루즈핏",
+        "aliases": [
+          "루즈 핏",
+          "loose fit"
+        ],
+        "legacy_id": "attr.fit.loose"
+      },
+      {
+        "id": "tops.fit.regular",
+        "label": "레귤러핏",
+        "aliases": [
+          "레귤러 핏",
+          "regular fit"
+        ],
+        "legacy_id": "attr.fit.regular"
+      },
+      {
+        "id": "tops.fit.slim",
+        "label": "슬림핏",
+        "aliases": [
+          "슬림 핏",
+          "slim fit",
+          "slim-fit"
+        ],
+        "legacy_id": "attr.fit.slim"
+      },
+      {
+        "id": "tops.fit.relaxed",
+        "label": "릴랙스핏",
+        "aliases": [
+          "릴랙스 핏",
+          "릴랙스드 핏",
+          "relaxed fit",
+          "릴렉스핏",
+          "릴렉스 핏",
+          "relaxed-fit"
+        ],
+        "legacy_id": "attr.fit.relaxed"
+      },
+      {
+        "id": "tops.fit.muscle",
+        "label": "머슬핏",
+        "aliases": [
+          "머슬 핏",
+          "muscle fit",
+          "muscle-fit"
+        ]
+      }
+    ],
+    "length": [
+      {
+        "id": "tops.length.crop",
+        "label": "크롭 기장",
+        "aliases": [
+          "크롭",
+          "크롭트",
+          "cropped",
+          "crop top",
+          "crop tee",
+          "crop shirt",
+          "crop cardigan",
+          "크롭핏"
+        ],
+        "legacy_id": "attr.length.crop"
+      },
+      {
+        "id": "tops.length.semi_crop",
+        "label": "세미크롭 기장",
+        "aliases": [
+          "세미크롭",
+          "세미 크롭"
+        ],
+        "legacy_id": "attr.length.semi_crop"
+      },
+      {
+        "id": "tops.length.long",
+        "label": "롱 기장",
+        "aliases": [
+          "긴 기장",
+          "long length"
+        ],
+        "legacy_id": "attr.length.long"
+      }
+    ],
+    "neck": [
+      {
+        "id": "tops.neck.round",
+        "label": "라운드넥",
+        "aliases": [
+          "라운드 넥",
+          "round neck",
+          "라운드 니트",
+          "라운드 티셔츠",
+          "크루 라운드넥"
+        ],
+        "legacy_id": "attr.neck_collar.round"
+      },
+      {
+        "id": "tops.neck.crew",
+        "label": "크루넥",
+        "aliases": [
+          "크루 넥",
+          "crewneck",
+          "crew neck"
+        ],
+        "legacy_id": "attr.neck_collar.crew"
+      },
+      {
+        "id": "tops.neck.v",
+        "label": "브이넥",
+        "aliases": [
+          "브이 넥",
+          "V넥",
+          "V-neck",
+          "V neck",
+          "vneck"
+        ],
+        "legacy_id": "attr.neck_collar.v"
+      },
+      {
+        "id": "tops.neck.turtle",
+        "label": "터틀넥",
+        "aliases": [
+          "터틀 넥",
+          "폴라넥",
+          "turtleneck"
+        ],
+        "legacy_id": "attr.neck_collar.turtle"
+      },
+      {
+        "id": "tops.neck.henley",
+        "label": "헨리넥",
+        "aliases": [
+          "헨리 넥",
+          "henley neck",
+          "henley",
+          "henlyneck",
+          "henley-neck"
+        ],
+        "scope_note": "니트 등 상의의 목선 명칭. 단추 수·소재는 별도 근거로 확인한다."
+      },
+      {
+        "id": "tops.neck.boat",
+        "label": "보트넥",
+        "aliases": [
+          "보트 넥",
+          "boat neck",
+          "boatneck",
+          "boat-neck"
+        ]
+      },
+      {
+        "id": "tops.neck.mock",
+        "label": "모크넥",
+        "aliases": [
+          "모크 넥",
+          "mock neck",
+          "mockneck",
+          "반목",
+          "반폴라넥"
+        ],
+        "legacy_id": "attr.neck_collar.mock"
+      },
+      {
+        "id": "tops.neck.open_collar",
+        "label": "오픈칼라",
+        "aliases": [
+          "오픈 카라",
+          "오픈 칼라",
+          "오픈카라",
+          "open collar"
+        ],
+        "legacy_id": "attr.neck_collar.open_collar"
+      },
+      {
+        "id": "tops.neck.shirt_collar",
+        "label": "셔츠 칼라",
+        "aliases": [
+          "셔츠 카라",
+          "shirt collar"
+        ],
+        "legacy_id": "attr.neck_collar.shirt_collar"
+      },
+      {
+        "id": "tops.neck.u",
+        "label": "유넥",
+        "aliases": [
+          "U넥",
+          "U neck",
+          "U-neck",
+          "유넥 티셔츠"
+        ]
+      },
+      {
+        "id": "tops.neck.halter",
+        "label": "홀터넥",
+        "aliases": [
+          "홀터 넥",
+          "halter neck",
+          "halter-neck"
+        ]
+      },
+      {
+        "id": "tops.neck.square",
+        "label": "스퀘어넥",
+        "aliases": [
+          "스퀘어 넥",
+          "square neck",
+          "square-neck"
+        ]
+      },
+      {
+        "id": "tops.neck.high",
+        "label": "하이넥",
+        "aliases": [
+          "하이 넥",
+          "high neck",
+          "high-neck",
+          "highneck"
+        ]
+      },
+      {
+        "id": "tops.neck.polo",
+        "label": "폴로넥",
+        "aliases": [
+          "폴로 넥",
+          "폴로 카라",
+          "폴로 칼라",
+          "polo collar",
+          "polo neck"
+        ]
+      },
+      {
+        "id": "tops.neck.button_down",
+        "label": "버튼다운 칼라",
+        "aliases": [
+          "버튼다운 카라",
+          "버튼다운 셔츠",
+          "button-down collar",
+          "button down collar"
+        ],
+        "scope_note": "단추로 칼라 끝을 고정하는 디자인 표기. 단추 앞여밈과 별도이다."
+      }
+    ],
+    "shoulder": [
+      {
+        "id": "tops.shoulder.dropped",
+        "label": "드롭숄더",
+        "aliases": [
+          "드롭 숄더",
+          "드롭 숄더형",
+          "드롭숄더형",
+          "drop shoulder"
+        ],
+        "legacy_id": "attr.sleeve.dropped"
+      },
+      {
+        "id": "tops.shoulder.raglan",
+        "label": "래글런",
+        "aliases": [
+          "래글런 소매",
+          "라글란",
+          "레글런",
+          "래글런 슬리브",
+          "raglan",
+          "레글란",
+          "래글란",
+          "라그랑"
+        ],
+        "legacy_id": "attr.sleeve.raglan"
+      },
+      {
+        "id": "tops.shoulder.off_shoulder",
+        "label": "오프숄더",
+        "aliases": [
+          "오프 숄더",
+          "off shoulder",
+          "off-shoulder",
+          "offshoulder"
+        ]
+      }
+    ],
+    "sleeve": [
+      {
+        "id": "tops.sleeve.short",
+        "label": "반팔",
+        "aliases": [
+          "반소매",
+          "숏슬리브",
+          "short sleeve",
+          "half sleeve",
+          "half-sleeve",
+          "short-sleeve"
+        ],
+        "legacy_id": "attr.sleeve.short"
+      },
+      {
+        "id": "tops.sleeve.long",
+        "label": "긴팔",
+        "aliases": [
+          "긴소매",
+          "롱슬리브",
+          "롱 슬리브",
+          "long sleeve",
+          "long-sleeve",
+          "롱 슬리브 티셔츠"
+        ],
+        "legacy_id": "attr.sleeve.long"
+      },
+      {
+        "id": "tops.sleeve.sleeveless",
+        "label": "민소매",
+        "aliases": [
+          "슬리브리스",
+          "sleeveless",
+          "나시탑",
+          "나시 탑",
+          "슬리브리스 탑",
+          "sleeveless top"
+        ],
+        "legacy_id": "attr.sleeve.sleeveless"
+      },
+      {
+        "id": "tops.sleeve.three_quarter",
+        "label": "칠부 소매",
+        "aliases": [
+          "7부 소매",
+          "칠부소매",
+          "칠부",
+          "7부 티셔츠",
+          "3/4 sleeve",
+          "three-quarter sleeve"
+        ]
+      }
+    ],
+    "closure": [
+      {
+        "id": "tops.closure.half_zip",
+        "label": "반집업",
+        "aliases": [
+          "하프집업",
+          "하프 집업",
+          "하프집",
+          "반 집업",
+          "half zip",
+          "half-zip"
+        ],
+        "legacy_id": "attr.closure.half_zip"
+      },
+      {
+        "id": "tops.closure.quarter_zip",
+        "label": "쿼터집",
+        "aliases": [
+          "쿼터 집",
+          "쿼터 집업",
+          "quarter zip",
+          "quarter-zip"
+        ],
+        "legacy_id": "attr.closure.quarter_zip"
+      },
+      {
+        "id": "tops.closure.full_zip",
+        "label": "풀집업",
+        "aliases": [
+          "풀 집업",
+          "full zip",
+          "full-zip"
+        ],
+        "legacy_id": "attr.closure.full_zip"
+      }
+    ],
+    "detail": [
+      {
+        "id": "tops.detail.embroidery",
+        "label": "자수",
+        "aliases": [
+          "embroidery",
+          "embroidered"
+        ],
+        "legacy_id": "attr.detail.embroidery"
+      },
+      {
+        "id": "tops.detail.pocket",
+        "label": "포켓",
+        "aliases": [
+          "주머니",
+          "pocket"
+        ],
+        "legacy_id": "attr.detail.pocket"
+      },
+      {
+        "id": "tops.detail.shirring",
+        "label": "셔링",
+        "aliases": [
+          "shirring",
+          "shirred"
+        ]
+      },
+      {
+        "id": "tops.detail.slit",
+        "label": "슬릿",
+        "aliases": [
+          "트임",
+          "slit"
+        ],
+        "legacy_id": "attr.detail.slit"
+      },
+      {
+        "id": "tops.detail.thumbhole",
+        "label": "핑거홀",
+        "aliases": [
+          "핑거 홀",
+          "thumbhole",
+          "thumb hole"
+        ]
+      },
+      {
+        "id": "tops.detail.cap_insert",
+        "label": "캡 내장",
+        "aliases": [
+          "캡내장",
+          "브라캡 내장",
+          "캡 내장형"
+        ]
+      },
+      {
+        "id": "tops.detail.backless",
+        "label": "백리스",
+        "aliases": [
+          "backless",
+          "백리스 디자인"
+        ]
+      },
+      {
+        "id": "tops.detail.puff_sleeve",
+        "label": "퍼프소매",
+        "aliases": [
+          "퍼프 소매",
+          "puff sleeve",
+          "puff-sleeve",
+          "puffed sleeve"
+        ]
+      },
+      {
+        "id": "tops.detail.roll_up_sleeve",
+        "label": "롤업 소매",
+        "aliases": [
+          "roll-up sleeve",
+          "roll up sleeve"
+        ]
+      }
+    ]
+  },
+  "scope_notes": [
+    "핏은 상의 몸판의 여유, 기장은 몸판 길이를 대상으로 한다. 소매 길이·착용자 체형은 별도 맥락이다.",
+    "니트는 명명된 니트 상의 품목일 때 사용하고 원단 설명의 니트 조직과 구분한다."
+  ],
+  "axis_parts": {
+    "neck": [
+      "neck"
+    ],
+    "shoulder": [
+      "shoulder"
+    ],
+    "sleeve": [
+      "sleeve"
+    ],
+    "fit": [
+      "torso"
+    ],
+    "length": [
+      "torso"
+    ],
+    "closure": [
+      "front"
+    ]
+  }
+}

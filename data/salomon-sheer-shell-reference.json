@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-09",
+  "nodes": ["expression:주우재", "brand:살로몬", "outerwear.puffer", "detail.sheer_shell"],
+  "product": "살로몬 UNI 크로스 인슐레이션 자켓",
+  "path": "주우재 → 살로몬 UNI 크로스 인슐레이션 자켓 → 은은하게 비치는 겉감",
+  "qualification": "착장 기사와 제품 설명을 모델명으로 연결했습니다. 착장 기사는 2025년 제품을 다뤘고, 무신사 설명은 2026년 재입고 제품을 다뤘습니다.",
+  "sources": [
+    {
+      "source": "코스모폴리탄 패션",
+      "section": "https://www.cosmopolitan.co.kr/fashion",
+      "url": "https://www.cosmopolitan.co.kr/article/1893393",
+      "document": "cosmopolitan:1893393",
+      "date": "2025-12-12",
+      "role": "착장과 모델명",
+      "claim": "주우재가 삿포로에서 이 모델을 입은 착장 보도",
+      "quote": "화이트 컬러의 살로몬 경량 패딩 ‘UNI 크로스 인슐레이션 자켓’을 믹스 매치해",
+      "comments": "확인한 기사 본문에 공개 댓글 목록이 표시되지 않음"
+    },
+    {
+      "source": "무신사 스페셜",
+      "section": "https://www.musinsa.com/content?contentCategoryCode=016",
+      "url": "https://www.musinsa.com/content/1547438804019999889?contentCategoryCode=016",
+      "document": "musinsa-special:1547438804019999889",
+      "date": "2026-09-11",
+      "role": "겉감 설명",
+      "claim": "무신사가 살로몬 제공 자료를 바탕으로 같은 이름의 재입고 모델 겉감을 설명",
+      "quote": "은은하게 비치는 경량 원단과 넉넉한 루즈 핏이 만나",
+      "comments": "열람 당시 댓글 표시 0건"
+    }
+  ],
+  "selection": "주우재 착장과 겉감 서술을 검증하기 위한 패션 기사·제품 기획 콘텐츠의 목적 표본"
+}

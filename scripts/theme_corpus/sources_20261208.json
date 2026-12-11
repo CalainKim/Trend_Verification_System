@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-08T13:05:00+09:00",
+  "range": ["2026-12-02", "2026-12-08"],
+  "selection": "등록한 패션 섹션에서 겨울 의류 소재, 핏, 레이어링과 12월 8일 착장 보도를 확인한 탐색 표본. 기사당 짧은 근거 구절 한 개를 보존한다.",
+  "commentScope": "확인한 기사 화면에 공개 댓글과 대댓글 목록이 노출되지 않았다. 연결 SNS의 댓글은 수집하지 않았으며 댓글 0건으로 추정하지 않는다.",
+  "sources": [
+    {"id":"allure_style","sectionUrl":"https://www.allurekorea.com/style/","approved":true,"evidence":"본문 상단 STYLE의 STYLING 또는 TREND 분류와 의류 중심 본문을 확인했다. 뷰티와 생활 섹션은 제외한다."},
+    {"id":"fashionn_style","sectionUrl":"https://m.fashionn.com/board/list.php?table=style","approved":true,"evidence":"Style 분류의 의류 착장 기사 본문을 확인했다. 연예인 팬 게시판이 아닌 패션 매체의 착장 보도다."}
+  ],
+  "documents": [
+    {"source":"allure_style","record_id":"allure:20261203:corduroy","day":"2026-12-03","author_key":"editor:임진희","topic":"코듀로이 팬츠와 부츠컷","url":"https://www.allurekorea.com/2026/12/03/옷-잘-입는-언니들의-겨울-코듀로이-팬츠-공식-이것만/","text":"다리가 예뻐 보이는 코듀로이 팬츠의 핵심은 무릎 아래로 자연스럽게 퍼지는 부츠컷 실루엣에 있어요."},
+    {"source":"allure_style","record_id":"allure:20261202:velvet","day":"2026-12-02","author_key":"editor:김지은","topic":"겨울 벨벳 소재의 재해석","url":"https://www.allurekorea.com/2026/12/02/올겨울-벨벳-아이템이-뜨고-있는-이유/","text":"화려하지만 어딘가 고루하게 느껴지던 벨벳이 달라졌다."},
+    {"source":"allure_style","record_id":"allure:20261203:layering","day":"2026-12-03","author_key":"editor:원예하","topic":"봄버 재킷과 후드 집업 조합","url":"https://www.allurekorea.com/2026/12/03/올겨울-패피들이-아우터-안에-무조건-레이어링하는/","text":"에디터가 요즘 가장 눈여겨보는 조합은 봄버 재킷과 후드 집업의 만남입니다."},
+    {"source":"fashionn_style","record_id":"fashionn:63414","day":"2026-12-07","event_day":"2026-12-05","author_key":"editor:김금희","topic":"기은세의 하이넥 롱 코트 착장","url":"https://m.fashionn.com/board/read.php?number=63414&sel_cat=&table=1024","text":"공개한 사진에서 기은세는 다크 브라운 컬러의 하이넥 롱 코트를 활용해 따뜻하면서도 고급스러운 겨울 외출룩을 연출했다."},
+    {"source":"fashionn_style","record_id":"fashionn:63418","day":"2026-12-08","event_day":"2026-12-08","author_key":null,"topic":"최지우의 블랙 앤 화이트 슈트 착장","url":"https://www.fashionn.com/m/board/read.php?number=63418&sel_cat=&table=stylephoto","text":"배우 최지우가 블랙&화이트의 슈트룩으로 명품 비율을 뽐냈다.","retrieval_note":"최초 본문 열람에서 게시일과 구절을 확인했다. 이후 재열람은 도구 접근 오류였다."},
+    {"source":"fashionn_style","record_id":"fashionn:63421","day":"2026-12-08","event_day":"2026-11-26","author_key":null,"topic":"롱샴 컬렉션 행사 후속 보도","url":"https://fashionn.com/m/board/read.php?number=63421&sel_cat=&table=1024","text":"한편, 이번 행사에서 공개된 롱샴의 2027 봄 컬렉션 ‘파리지앵 뉴 웨이브’는 자유롭고 대담한 프랑스 누벨바그 영화의 정신을 현대적으로 재해석한 컬렉션이다.","retrieval_note":"최초 본문 열람에서 게시일, 행사일과 구절을 확인했다. 이후 재열람은 도구 접근 오류였다. 12월 8일 새 행사로 해석하지 않는다."}
+  ]
+}

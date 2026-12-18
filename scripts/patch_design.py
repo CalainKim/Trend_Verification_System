@@ -425,7 +425,7 @@ def fix_model(src: str) -> tuple[str, int]:
     return src, n
 
 
-def fix_base_rate(src: str) -> tuple[str, str]:
+def fix_base_rate(src: str, *, allow_unscored: bool = False) -> tuple[str, str]:
     """화면과 프롬프트에 글자로 박힌 기준 비율을 지금 값으로 바꾼다.
 
     시안에는 "유지한 비율 54.1% (최근 확인분 25건 중 10건, 40.0%)" 가 네 군데
@@ -441,50 +441,56 @@ def fix_base_rate(src: str) -> tuple[str, str]:
     """
     js = DATA.read_text(encoding="utf-8")
 
-    def pick(name, open_c, close_c):
+    def pick(name):
         """생성된 자료 파일에서 상수 하나를 찾아 값을 꺼낸다."""
-        m = re.search(r"const %s = (\%s.*?\%s);" % (name, open_c, close_c),
-                      js, re.S)
+        m = re.search(rf"^const {name} = (.+);$", js, re.M)
         if not m:
             raise SystemExit(f"{DATA} 에서 {name} 을 못 찾았다")
         return json.loads(m.group(1))
 
-    score, ledger = pick("SCORE", "{", "}"), pick("LEDGER", "[", "]")
-    if not score:
+    score, ledger = pick("SCORE"), pick("LEDGER")
+    if score is None and not allow_unscored:
         raise SystemExit("SCORE 가 비었다. export_frontend.py 를 --verdicts "
                          "와 함께 돌려야 기준 비율을 고칠 수 있다")
 
     # SCORE.base_rate 는 많은 쪽을 전부 찍었을 때의 비율이다. 화면이 말하는
     # "유지 비율" 은 지속 쪽이므로, 많은 쪽이 소멸이면 뒤집어야 한다.
-    keep = 1 - score["base_rate"] if score["base_side"] == "fade" \
-        else score["base_rate"]
     n_led = len(ledger)
     kept = sum(1 for r in ledger if r[4])
-    recent = kept / n_led if n_led else 0.0
-    K, R = f"{keep * 100:.1f}", f"{recent * 100:.1f}"
-    cmp_word = ("높습니다" if recent > keep + 0.0005
-                else "낮습니다" if recent < keep - 0.0005 else "같습니다")
+    recent = f"{kept / n_led:.1%}" if n_led else "미집계"
+    sample = f"최근 확인분 {n_led}건 중 {kept}건, {recent}" if n_led else "최근 확인분 0건"
+    baseline = "기준 비율 미집계"
+    instruction = "모델 기준 비율은 미집계다."
+    summary = f"{sample}. {baseline}."
+    if score:
+        keep = 1 - score["base_rate"] if score["base_side"] == "fade" else score["base_rate"]
+        baseline = f"29CM에서 10계단 이상 오른 상품이 7일 뒤 상승분 절반 이상 유지한 비율 {keep:.1%}"
+        instruction = f"기준 비율(전부 유지한다고 했을 때 {keep:.1%}, 최근 {recent})과 비교해 판단한다."
+        if n_led:
+            diff = kept / n_led - keep
+            cmp_word = "높습니다" if diff > 0.0005 else "낮습니다" if diff < -0.0005 else "같습니다"
+            summary = f"최근 확인분 유지 비율은 {recent}로 기준 비율 {keep:.1%}보다 {cmp_word}."
+        else:
+            summary = f"{sample}. {baseline}."
 
     swaps = [
         ("기준 비율(전부 유지한다고 했을 때 54.1%, 최근 40.0%)과 비교해 판단한다.",
-         f"기준 비율(전부 유지한다고 했을 때 {K}%, 최근 {R}%)과 비교해 판단한다."),
+         instruction),
         ("기준비율: '29CM에서 10계단 이상 오른 상품이 7일 뒤 상승분 절반 이상 "
          "유지한 비율 54.1% (최근 확인분 25건 중 10건, 40.0%)'",
-         f"기준비율: '29CM에서 10계단 이상 오른 상품이 7일 뒤 상승분 절반 이상 "
-         f"유지한 비율 {K}% (최근 확인분 {n_led}건 중 {kept}건, {R}%)'"),
+         f"기준비율: '{baseline} ({sample})'"),
         ("기준비율: '29CM에서 10계단 이상 오른 상품이 7일 뒤 상승분 절반 이상 "
          "유지한 비율 54.1%'",
-         f"기준비율: '29CM에서 10계단 이상 오른 상품이 7일 뒤 상승분 절반 이상 "
-         f"유지한 비율 {K}%'"),
+         f"기준비율: '{baseline}'"),
         ("'최근 확인분 유지 비율은 40.0%로 기준 비율 54.1%보다 낮습니다.'",
-         f"'최근 확인분 유지 비율은 {R}%로 기준 비율 {K}%보다 {cmp_word}.'"),
+         f"'{summary}'"),
     ]
     # 장부 머리말의 건수도 글자로 박혀 있다. 바로 아래 표는 LEDGER 를 그대로
     # 그리므로, 머리말만 옛 수로 남으면 한 화면 안에서 25건과 34건이 같이
     # 보인다. 보는 사람은 어느 쪽을 믿어야 할지 알 수 없다.
     swaps.append((
         ">25건 중 10건 남음 (40.0%)<",
-        f">{n_led}건 중 {kept}건 남음 ({R}%)<"))
+        f">{n_led}건 중 {kept}건 남음 ({recent})<" if n_led else ">최근 확인분 0건<"))
     # 이쪽은 LEDGER 가 눈앞에 있으니 계산식으로 바꾼다. 다음에 건수가 늘어도
     # 저절로 맞는다.
     swaps.append((
@@ -500,7 +506,7 @@ def fix_base_rate(src: str) -> tuple[str, str]:
     for stale in ("54.1%", "25건 중 10건"):
         if stale in src:
             raise SystemExit(f"{stale} 가 아직 남아 있다. 바꾸지 못한 자리가 있다")
-    return src, f"유지 비율 {K}%, 최근 {n_led}건 중 {kept}건 {R}%"
+    return src, f"{baseline}, {sample}"
 
 
 def unmix_examples(src: str) -> tuple[str, int]:
@@ -598,6 +604,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("source", type=Path, help="Claude Design 에서 받은 .dc.html")
     ap.add_argument("-o", "--out", type=Path, required=True)
+    ap.add_argument("--allow-unscored", action="store_true", help="로컬에서 채점 자료가 없으면 기준 비율을 미집계로 표시")
+    ap.add_argument("--local-signals", action="store_true", help="기간별 초기 신호를 로컬 SQLite API에 연결")
     args = ap.parse_args(argv)
 
     src = args.source.read_text(encoding="utf-8")
@@ -616,7 +624,7 @@ def main(argv=None) -> int:
     print("상품 사진 연결")
     src = wire_score(src)
     print("검증 기록 타일에 채점 결과 연결")
-    src, note = fix_base_rate(src)
+    src, note = fix_base_rate(src, allow_unscored=args.allow_unscored)
     print(f"글자로 박힌 기준 비율 네 곳을 지금 값으로 교체 ({note})")
     src, n = unmix_examples(src)
     print(f"예시로 채운 카테고리를 결론에서 분리 ({n}곳). "
@@ -632,7 +640,7 @@ def main(argv=None) -> int:
           f"effort {EFFORT} 로 교체하고 실패를 콘솔에 남김")
 
     from patch_signals import add_signals_tab
-    src, n = add_signals_tab(src)
+    src, n = add_signals_tab(src, live=args.local_signals)
     print(f"왼쪽 메뉴에 초기 신호 화면을 붙였다 ({n}곳)")
 
     args.out.write_text(src, encoding="utf-8")

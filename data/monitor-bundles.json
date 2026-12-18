@@ -1,0 +1,14 @@
+{
+  "runtime": {
+    "name": "monitor-runtime-20261209.zip",
+    "size": 169889107,
+    "sha256": "ee703ac38aae40742e162a99fd8ff56a2305921ef26706655be99b9252bda8fc",
+    "url": "https://github.com/CalainKim/Trend_Verification_System/releases/download/monitor-review-20261209/monitor-runtime-20261209.zip"
+  },
+  "archive": {
+    "name": "monitor-archive-20261209.zip",
+    "size": 137241759,
+    "sha256": "03e6ac5e06d901541c70806c8465cd12bf32780fe651a0c6067f6b27a0c8cd77",
+    "url": "https://github.com/CalainKim/Trend_Verification_System/releases/download/monitor-review-20261209/monitor-archive-20261209.zip"
+  }
+}

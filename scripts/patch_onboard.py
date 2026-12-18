@@ -82,11 +82,11 @@ RET = (
 )
 
 
-def add_onboarding(src: str) -> str:
+def add_onboarding(src: str, auto_open: bool = True) -> str:
     for old, new in EDITS:
         if src.count(old) != 1:
             raise SystemExit(f"시작 안내 패치 기준점을 못 찾았다: {old[:60]}")
-        src = src.replace(old, new)
+        src = src.replace(old, 'guide: false,' if not auto_open and old=='guide: !saved.guideSeen,' else new)
     i = src.find(OLD_START)
     j = src.find(OLD_END, i)
     if i < 0 or j < 0 or src.count(OLD_START) != 1:

@@ -1,0 +1,945 @@
+{
+  "id": "outerwear",
+  "label": "아우터",
+  "version": "0.6.0",
+  "imports": "../ontology.json",
+  "items": [
+    {
+      "id": "outerwear.jacket",
+      "label": "재킷",
+      "aliases": [
+        "자켓",
+        "재킷류",
+        "jacket",
+        "셔츠재킷",
+        "셔츠 재킷",
+        "셔츠자켓",
+        "셔츠 자켓",
+        "더블라이더",
+        "싱글라이더",
+        "라이더 재킷",
+        "라이더 자켓",
+        "쟈켓",
+        "jackets",
+        "플리스 재킷",
+        "fleece jacket",
+        "블루종",
+        "블루종 점퍼",
+        "블루종 자켓",
+        "blouson jacket",
+        "blouson",
+        "블레이저",
+        "blazer",
+        "봄버 재킷",
+        "봄버 자켓",
+        "봄버 점퍼",
+        "bomber jacket",
+        "무스탕 자켓",
+        "데님 재킷",
+        "denim jacket",
+        "트랙 재킷",
+        "바시티 재킷",
+        "야상 재킷",
+        "코치 재킷",
+        "점퍼",
+        "잠바",
+        "jumper",
+        "무스탕",
+        "mustang",
+        "항공점퍼",
+        "후드자켓",
+        "후드재킷",
+        "후드 점퍼",
+        "방수재킷",
+        "트러커 자켓",
+        "트러커 재킷",
+        "트러커자켓",
+        "트러커재킷",
+        "셔츠형 재킷",
+        "스웨이드 재킷",
+        "faux fur jacket",
+        "코치자켓",
+        "코치재킷",
+        "쇼트 재킷",
+        "leather bomber"
+      ]
+    },
+    {
+      "id": "outerwear.coat",
+      "label": "코트",
+      "aliases": [
+        "coat",
+        "코트류",
+        "발마칸 코트",
+        "발마칸코트",
+        "balmacaan coat",
+        "트렌치코트",
+        "더플코트",
+        "롱코트",
+        "숏코트",
+        "하프코트",
+        "벨티드코트",
+        "맥코트",
+        "피코트",
+        "카코트",
+        "카 코트",
+        "car coat",
+        "pea coat",
+        "pea-coat",
+        "핸드메이드 코트",
+        "체스터필드 코트",
+        "싱글코트",
+        "더블코트"
+      ]
+    },
+    {
+      "id": "outerwear.puffer",
+      "label": "패딩",
+      "aliases": [
+        "패딩 점퍼",
+        "패딩 재킷",
+        "puffer jacket",
+        "경량패딩",
+        "숏패딩",
+        "롱패딩",
+        "다운 재킷",
+        "다운 자켓",
+        "다운 점퍼",
+        "구스다운 재킷",
+        "푸퍼",
+        "경량 패딩",
+        "다운재킷",
+        "다운자켓",
+        "구스 다운 재킷",
+        "구스 다운 자켓",
+        "덕 다운 자켓",
+        "덕 다운 재킷",
+        "오리털 패딩",
+        "거위털 패딩",
+        "다운 베스트",
+        "패딩 베스트",
+        "패딩베스트",
+        "패딩 조끼",
+        "패딩 자켓",
+        "padded vest",
+        "puffer vest",
+        "down vest",
+        "down jacket",
+        "goose down jacket",
+        "duck down jacket",
+        "padded jacket",
+        "padding jacket",
+        "puffer",
+        "padded jumper",
+        "padding jumper",
+        "다운패딩",
+        "구스다운 점퍼",
+        "덕다운 점퍼",
+        "구스다운 후드자켓",
+        "구스다운 후드재킷",
+        "다운 후드자켓",
+        "다운 후드재킷",
+        "다운 푸퍼 자켓",
+        "푸퍼 자켓",
+        "푸퍼 재킷",
+        "구스 다운 후드 자켓",
+        "다운 조끼",
+        "인슐레이션 재킷",
+        "인슐레이션 자켓",
+        "insulated jacket",
+        "인슐레이션 점퍼",
+        "padded coat",
+        "insulation jacket",
+        "down parka",
+        "다운 파카",
+        "덕다운 베스트",
+        "경량 다운",
+        "초경량 다운",
+        "경량다운"
+      ]
+    },
+    {
+      "id": "outerwear.parka",
+      "label": "파카",
+      "aliases": [
+        "파카 점퍼",
+        "파카 재킷",
+        "후드 파카",
+        "후드파카",
+        "hooded parka",
+        "parka",
+        "야상 점퍼",
+        "피시테일 파카",
+        "fishtail parka",
+        "parka jacket",
+        "파카 자켓"
+      ]
+    },
+    {
+      "id": "outerwear.vest",
+      "label": "베스트",
+      "aliases": [
+        "조끼",
+        "vest",
+        "gilet"
+      ]
+    },
+    {
+      "id": "outerwear.anorak",
+      "label": "아노락",
+      "aliases": [
+        "아노락 재킷",
+        "아노락 자켓",
+        "아노락 점퍼",
+        "anorak",
+        "anorak jacket"
+      ]
+    },
+    {
+      "id": "outerwear.windbreaker",
+      "label": "바람막이",
+      "aliases": [
+        "바람막이 자켓",
+        "바람막이 재킷",
+        "윈드브레이커",
+        "windbreaker",
+        "windbreaker jacket",
+        "윈드브레이크 자켓",
+        "윈드 브레이커",
+        "윈드 브레이커 재킷",
+        "wind breaker"
+      ]
+    },
+    {
+      "id": "outerwear.fleece",
+      "label": "플리스 상의",
+      "aliases": [
+        "플리스 풀오버",
+        "플리스 집업",
+        "플리스 반집업",
+        "플리스 풀 집업",
+        "후리스 집업",
+        "fleece zip-up",
+        "fleece zip up",
+        "fleece pullover",
+        "fleece half-zip",
+        "pullover fleece"
+      ],
+      "scope_note": "아우터 범위 내의 플리스 상의. 소재 설명만 있는 플리스 안감 등은 품목 근거에서 제외한다."
+    }
+  ],
+  "axes": {
+    "fit": [
+      {
+        "id": "outerwear.fit.oversized",
+        "label": "오버핏",
+        "aliases": [
+          "오버사이즈",
+          "oversized"
+        ]
+      },
+      {
+        "id": "outerwear.fit.regular",
+        "label": "레귤러핏",
+        "aliases": [
+          "레귤러 핏",
+          "regular fit"
+        ]
+      }
+    ],
+    "length": [
+      {
+        "id": "outerwear.length.crop",
+        "label": "크롭 기장",
+        "aliases": [
+          "크롭",
+          "크롭트",
+          "cropped"
+        ]
+      },
+      {
+        "id": "outerwear.length.short",
+        "label": "숏 기장",
+        "aliases": [
+          "짧은 기장",
+          "숏 재킷",
+          "숏패딩",
+          "숏코트",
+          "숏기장",
+          "숏기장 점퍼",
+          "short jacket",
+          "short coat",
+          "숏 코트"
+        ]
+      },
+      {
+        "id": "outerwear.length.long",
+        "label": "롱 기장",
+        "aliases": [
+          "긴 기장",
+          "롱코트",
+          "롱패딩",
+          "long coat",
+          "long down coat",
+          "롱패딩 점퍼"
+        ]
+      },
+      {
+        "id": "outerwear.length.half",
+        "label": "하프 기장",
+        "aliases": [
+          "하프 코트",
+          "하프코트",
+          "half coat",
+          "half-length coat"
+        ]
+      },
+      {
+        "id": "outerwear.length.mid",
+        "label": "미디 기장",
+        "aliases": [
+          "중기장",
+          "미들 기장",
+          "미드 기장",
+          "mid-length",
+          "midi length"
+        ]
+      }
+    ],
+    "collar": [
+      {
+        "id": "outerwear.collar.stand",
+        "label": "스탠드 칼라",
+        "aliases": [
+          "스탠드 카라",
+          "스탠드칼라",
+          "stand collar",
+          "스탠드넥",
+          "스탠드 넥",
+          "stand neck",
+          "stand-neck"
+        ],
+        "part": "neck"
+      },
+      {
+        "id": "outerwear.collar.notched",
+        "label": "노치드 라펠",
+        "aliases": [
+          "노치드라펠",
+          "노치 라펠",
+          "notched lapel"
+        ],
+        "part": "lapel"
+      },
+      {
+        "id": "outerwear.collar.high",
+        "label": "하이넥",
+        "aliases": [
+          "하이 넥",
+          "high neck",
+          "high-neck"
+        ]
+      },
+      {
+        "id": "outerwear.collar.collarless",
+        "label": "넥리스",
+        "aliases": [
+          "노카라",
+          "노칼라",
+          "collarless",
+          "카라리스"
+        ]
+      }
+    ],
+    "closure": [
+      {
+        "id": "outerwear.closure.single",
+        "label": "싱글 여밈",
+        "aliases": [
+          "싱글 브레스티드",
+          "싱글브레스티드",
+          "싱글라이더",
+          "싱글 라이더",
+          "single breasted",
+          "싱글 코트",
+          "single-breasted",
+          "싱글코트"
+        ]
+      },
+      {
+        "id": "outerwear.closure.double",
+        "label": "더블 여밈",
+        "aliases": [
+          "더블 브레스티드",
+          "더블브레스티드",
+          "더블라이더",
+          "더블 라이더",
+          "double breasted",
+          "double-breasted",
+          "더블 코트"
+        ]
+      },
+      {
+        "id": "outerwear.closure.zip",
+        "label": "지퍼 여밈",
+        "aliases": [
+          "집업",
+          "프론트 지퍼",
+          "앞 지퍼",
+          "zip-up",
+          "zip up",
+          "zip front",
+          "프론트 집업"
+        ]
+      },
+      {
+        "id": "outerwear.closure.toggle",
+        "label": "토글 여밈",
+        "aliases": [
+          "토글 단추",
+          "토글 버튼",
+          "toggle fastening"
+        ]
+      },
+      {
+        "id": "outerwear.closure.two_way_zip",
+        "label": "양방향 지퍼",
+        "aliases": [
+          "투웨이 지퍼",
+          "2way 지퍼",
+          "2-way zip",
+          "two-way zip",
+          "two way zipper",
+          "더블 지퍼"
+        ]
+      },
+      {
+        "id": "outerwear.closure.snap",
+        "label": "스냅 여밈",
+        "aliases": [
+          "스냅 버튼 여밈",
+          "snap front",
+          "snap closure"
+        ]
+      }
+    ],
+    "form": [
+      {
+        "id": "outerwear.form.rider",
+        "label": "라이더",
+        "aliases": [
+          "라이더 재킷",
+          "라이더 자켓",
+          "라이더재킷",
+          "더블라이더",
+          "싱글라이더",
+          "rider jacket"
+        ]
+      },
+      {
+        "id": "outerwear.form.trench",
+        "label": "트렌치",
+        "aliases": [
+          "트렌치코트",
+          "트렌치 코트",
+          "trench coat"
+        ]
+      },
+      {
+        "id": "outerwear.form.duffle",
+        "label": "더플",
+        "aliases": [
+          "더플코트",
+          "더플 코트",
+          "duffle coat",
+          "duffel coat"
+        ]
+      },
+      {
+        "id": "outerwear.form.puffer",
+        "label": "푸퍼",
+        "aliases": [
+          "푸퍼패딩",
+          "푸퍼 패딩",
+          "퍼퍼",
+          "puffer"
+        ]
+      },
+      {
+        "id": "outerwear.form.jacket",
+        "label": "재킷형",
+        "aliases": [
+          "재킷",
+          "자켓",
+          "쟈켓",
+          "jacket",
+          "후드자켓",
+          "후드재킷"
+        ],
+        "requires_items": [
+          "outerwear.puffer"
+        ],
+        "scope_note": "패딩으로 분류한 상품에 명시된 재킷 형태를 함께 보관한다."
+      },
+      {
+        "id": "outerwear.form.vest",
+        "label": "베스트형",
+        "aliases": [
+          "베스트",
+          "조끼",
+          "vest"
+        ],
+        "requires_items": [
+          "outerwear.puffer"
+        ],
+        "scope_note": "패딩 베스트의 형태. 민소매 상의로 재분류하지 않는다."
+      },
+      {
+        "id": "outerwear.form.blouson",
+        "label": "블루종",
+        "aliases": [
+          "blouson",
+          "블루종 점퍼"
+        ]
+      },
+      {
+        "id": "outerwear.form.bomber",
+        "label": "봄버",
+        "aliases": [
+          "봄버 재킷",
+          "봄버 자켓",
+          "봄버 점퍼",
+          "bomber jacket",
+          "bomber",
+          "봄버재킷"
+        ]
+      },
+      {
+        "id": "outerwear.form.balmacaan",
+        "label": "발마칸",
+        "aliases": [
+          "발마칸 코트",
+          "balmacaan coat",
+          "balmacaan"
+        ]
+      },
+      {
+        "id": "outerwear.form.mustang",
+        "label": "무스탕",
+        "aliases": [
+          "무스탕 재킷",
+          "무스탕 자켓",
+          "mustang",
+          "시어링 무스탕"
+        ]
+      },
+      {
+        "id": "outerwear.form.blazer",
+        "label": "블레이저",
+        "aliases": [
+          "blazer",
+          "blazers"
+        ]
+      },
+      {
+        "id": "outerwear.form.varsity",
+        "label": "바시티",
+        "aliases": [
+          "varsity jacket",
+          "바시티 재킷",
+          "바시티 자켓"
+        ]
+      },
+      {
+        "id": "outerwear.form.pea",
+        "label": "피코트형",
+        "aliases": [
+          "피코트",
+          "피 코트",
+          "pea coat",
+          "peacoat"
+        ]
+      },
+      {
+        "id": "outerwear.form.car_coat",
+        "label": "카코트형",
+        "aliases": [
+          "카코트",
+          "카 코트",
+          "car coat"
+        ]
+      },
+      {
+        "id": "outerwear.form.trucker",
+        "label": "트러커",
+        "aliases": [
+          "트러커 재킷",
+          "트러커 자켓",
+          "trucker jacket"
+        ]
+      },
+      {
+        "id": "outerwear.form.field",
+        "label": "필드 재킷형",
+        "aliases": [
+          "필드재킷",
+          "필드 자켓",
+          "필드 재킷",
+          "field jacket"
+        ]
+      },
+      {
+        "id": "outerwear.form.coach",
+        "label": "코치 재킷형",
+        "aliases": [
+          "코치 재킷",
+          "코치 자켓",
+          "coach jacket"
+        ]
+      },
+      {
+        "id": "outerwear.form.flight",
+        "label": "항공 재킷형",
+        "aliases": [
+          "항공점퍼",
+          "항공 점퍼",
+          "항공 재킷",
+          "항공 자켓",
+          "flight jacket"
+        ]
+      },
+      {
+        "id": "outerwear.form.fishtail",
+        "label": "피시테일",
+        "aliases": [
+          "피쉬테일",
+          "피시테일 파카",
+          "fishtail parka"
+        ]
+      }
+    ],
+    "function": [
+      {
+        "id": "outerwear.function.lightweight",
+        "label": "경량",
+        "aliases": [
+          "초경량",
+          "경량패딩",
+          "라이트웨이트",
+          "lightweight"
+        ]
+      },
+      {
+        "id": "outerwear.function.midweight",
+        "label": "미드웨이트",
+        "aliases": [
+          "미드 웨이트",
+          "midweight",
+          "mid-weight"
+        ],
+        "scope_note": "상품이 표방한 중량대. g 수치나 충전량은 별도 실측·제원 근거로 확인한다."
+      },
+      {
+        "id": "outerwear.function.waterproof",
+        "label": "방수 표기",
+        "aliases": [
+          "방수",
+          "waterproof",
+          "방수재킷"
+        ],
+        "scope_note": "상품이 직접 표방한 방수. 내수압 등급은 별도 근거를 확인한다."
+      },
+      {
+        "id": "outerwear.function.water_repellent",
+        "label": "발수 표기",
+        "aliases": [
+          "발수",
+          "water-repellent",
+          "water repellent"
+        ]
+      },
+      {
+        "id": "outerwear.function.windproof",
+        "label": "방풍 표기",
+        "aliases": [
+          "방풍",
+          "windproof"
+        ],
+        "scope_note": "원문 표현에 근거한 기능. 실제 측정 수치는 포함하지 않는다."
+      }
+    ],
+    "market_name": [
+      {
+        "id": "outerwear.market_name.shell_padding",
+        "label": "쉘 패딩",
+        "aliases": [
+          "쉘패딩",
+          "셸 패딩",
+          "셸패딩",
+          "shell padding"
+        ],
+        "scope_note": "상품 또는 작성자가 패딩에 붙인 이름만 집계한다. 나일론 쉘이나 쉘 재킷만으로 이 명칭을 만들지 않는다.",
+        "requires_items": [
+          "outerwear.puffer"
+        ]
+      },
+      {
+        "id": "outerwear.market_name.sheer_shell",
+        "label": "시어쉘",
+        "aliases": [
+          "시어 쉘",
+          "시어셸",
+          "sheer shell"
+        ],
+        "requires_items": [
+          "outerwear.puffer"
+        ],
+        "scope_note": "패딩 상품명에 사용된 시어쉘 계열의 명시 이름만 기록한다. 시어한 투명도나 원단 사양의 근거로 쓰지 않는다."
+      },
+      {
+        "id": "outerwear.market_name.light_shell",
+        "label": "라이트 쉘",
+        "aliases": [
+          "라이트쉘",
+          "라이트 셸",
+          "light shell"
+        ],
+        "requires_items": [
+          "outerwear.puffer"
+        ],
+        "scope_note": "패딩 상품명의 라이트 쉘 네이밍. 경량 기능은 경량·초경량·라이트웨이트 등 별도 구절이 있을 때만 추가한다."
+      },
+      {
+        "id": "outerwear.market_name.lightweight_padding",
+        "label": "경량 패딩",
+        "aliases": [
+          "경량패딩",
+          "경량 다운",
+          "경량다운",
+          "lightweight down jacket",
+          "lightweight puffer",
+          "초경량 다운"
+        ],
+        "requires_items": [
+          "outerwear.puffer"
+        ],
+        "scope_note": "패딩의 시장 명칭. 다른 단어로 떨어진 경량과 패딩을 하나의 인용 구절로 만들지 않는다."
+      },
+      {
+        "id": "outerwear.market_name.lightweight_jacket",
+        "label": "경량 재킷",
+        "aliases": [
+          "경량 자켓",
+          "경량재킷",
+          "경량자켓",
+          "lightweight jacket"
+        ],
+        "requires_items": [
+          "outerwear.jacket",
+          "outerwear.puffer"
+        ],
+        "scope_note": "경량 재킷이라는 명시적 시장 명칭. 영문 light 단독으로 판단하지 않는다."
+      },
+      {
+        "id": "outerwear.market_name.fur_jacket",
+        "label": "퍼 재킷",
+        "aliases": [
+          "퍼자켓",
+          "퍼 자켓",
+          "퍼재킷",
+          "fur jacket",
+          "fur-jacket",
+          "fur half jacket"
+        ],
+        "scope_note": "유통 명칭으로 붙인다. 천연 모피 여부·동물 종·실제 원사를 인정하지 않는다.",
+        "requires_items": [
+          "outerwear.jacket"
+        ]
+      },
+      {
+        "id": "outerwear.market_name.fur_coat",
+        "label": "퍼 코트",
+        "aliases": [
+          "퍼코트",
+          "fur coat",
+          "fur-coat",
+          "half fur coat",
+          "half fur-coat",
+          "fur half coat"
+        ],
+        "scope_note": "상품에서 명명한 코트 계열. 털의 소재 조성은 별도 근거로 확인한다.",
+        "requires_items": [
+          "outerwear.coat"
+        ]
+      }
+    ],
+    "detail": [
+      {
+        "id": "outerwear.detail.detachable_hood",
+        "label": "탈부착 후드",
+        "aliases": [
+          "어테쳐블 후드",
+          "탈착식 후드",
+          "detachable hood"
+        ],
+        "scope_note": "후드의 탈착 명칭. 체결 방식은 별도 근거로 확인한다."
+      },
+      {
+        "id": "outerwear.detail.belted",
+        "label": "벨티드",
+        "aliases": [
+          "벨트 디테일",
+          "허리 벨트",
+          "belted"
+        ]
+      },
+      {
+        "id": "outerwear.detail.quilted",
+        "label": "퀼팅",
+        "aliases": [
+          "퀄팅",
+          "누빔",
+          "quilted",
+          "quilting"
+        ]
+      },
+      {
+        "id": "outerwear.detail.hood",
+        "label": "후드형",
+        "aliases": [
+          "후디드",
+          "후드 파카",
+          "후드파카",
+          "hooded",
+          "후드 재킷",
+          "후드 자켓",
+          "후드",
+          "후드자켓",
+          "후드재킷",
+          "후드 점퍼",
+          "후드 코트"
+        ]
+      },
+      {
+        "id": "outerwear.detail.reversible",
+        "label": "리버시블",
+        "aliases": [
+          "양면 착용",
+          "양면 디자인",
+          "reversible",
+          "리버서블",
+          "리버스블"
+        ]
+      },
+      {
+        "id": "outerwear.detail.handmade",
+        "label": "핸드메이드 표기",
+        "aliases": [
+          "핸드메이드",
+          "handmade",
+          "hand-made"
+        ],
+        "scope_note": "상품에 직접 표시된 제작 명칭. 구체적인 봉제 공정은 별도 근거로 확인한다."
+      },
+      {
+        "id": "outerwear.detail.packable",
+        "label": "패커블",
+        "aliases": [
+          "팩커블",
+          "packable",
+          "패커블 디자인"
+        ]
+      },
+      {
+        "id": "outerwear.detail.sherpa_lined",
+        "label": "셰르파 안감",
+        "aliases": [
+          "쉐르파 안감",
+          "sherpa lined",
+          "sherpa-lined"
+        ]
+      }
+    ],
+    "fill_type": [
+      {
+        "id": "outerwear.fill_type.goose_down",
+        "label": "구스다운",
+        "aliases": [
+          "구스 다운",
+          "거위 솜털",
+          "goose down",
+          "goose-down"
+        ],
+        "layer": "fill",
+        "scope_note": "명시적으로 거위 솜털 또는 구스다운이라고 한 경우. 거위털은 솜털·깃털 여부가 불분명하다. 충전량과 비율은 별도 근거가 필요하다."
+      },
+      {
+        "id": "outerwear.fill_type.duck_down",
+        "label": "덕다운",
+        "aliases": [
+          "덕 다운",
+          "오리 솜털",
+          "duck down",
+          "duck-down"
+        ],
+        "layer": "fill",
+        "scope_note": "명시적으로 오리 솜털 또는 덕다운이라고 한 경우. 오리털만으로 솜털과 깃털을 구분할 수 없다."
+      },
+      {
+        "id": "outerwear.fill_type.primaloft",
+        "label": "프리마로프트",
+        "aliases": [
+          "프리마로프트 충전재",
+          "primaloft",
+          "prima loft"
+        ],
+        "scope_note": "상품에 적힌 충전재의 제품군명. 혼용률과 보온 수치를 추론하지 않는다.",
+        "layer": "fill"
+      },
+      {
+        "id": "outerwear.fill_type.thinsulate",
+        "label": "신슐레이트",
+        "aliases": [
+          "신슐레이트 충전재",
+          "thinsulate"
+        ],
+        "layer": "fill"
+      }
+    ],
+    "intended_layer": [
+      {
+        "id": "outerwear.intended_layer.midlayer",
+        "label": "미드레이어",
+        "aliases": [
+          "미드 레이어",
+          "midlayer",
+          "mid layer",
+          "mid-layer"
+        ],
+        "scope_note": "상품 이름이나 설명에 명시된 레이어링 용도다."
+      }
+    ]
+  },
+  "scope_notes": [
+    "겉옷 몸판의 폭과 기장을 구분한다. 짧다는 비교 표현 자체로 허리 위의 크롭 기장을 확정하지 않는다.",
+    "재킷을 오버핏으로 디자인했다고 한 문장과 큰 사이즈를 골랐다는 착용자 서술을 구분한다.",
+    "다운로드·다운타운·버튼다운·드롭다운은 다운 충전재나 패딩의 근거가 아니다. 패딩 품목명은 충전재 종류와 푸퍼 실루엣을 보증하지 않는다.",
+    "시장 명칭과 형태는 상품명에 명시된 범위만 연결한다. 경량은 원단에만 붙은 경우 옷 전체 중량 특성으로 승격하지 않는다.",
+    "경량패딩·경량재킷은 상품의 명시적 명칭에만 붙인다. 떨어져 나온 경량·재킷·구스다운의 조합은 각 주장으로 검색한다."
+  ],
+  "axis_parts": {
+    "fit": [
+      "torso"
+    ],
+    "length": [
+      "torso"
+    ],
+    "closure": [
+      "front"
+    ],
+    "collar": [
+      "neck",
+      "lapel"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# Python 3.12/3.13; saved results need no API key. Local E5 uses CPU ONNX.
+requests==2.34.2
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+tzdata==2026.6
+beautifulsoup4==4.15.0
+pytest==9.2.0

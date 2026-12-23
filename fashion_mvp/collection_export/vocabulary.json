@@ -1,0 +1,5143 @@
+[
+  {
+    "id": "tops.tshirt",
+    "label": "티셔츠",
+    "aliases": [
+      "티샤츠",
+      "t-shirt",
+      "긴팔티",
+      "반팔티",
+      "t shirt",
+      "tshirt",
+      "tee",
+      "t-shirts",
+      "티 셔츠",
+      "롱슬리브 티",
+      "롱슬리브 티셔츠",
+      "긴소매 티셔츠",
+      "반소매 티셔츠",
+      "폴로 티셔츠",
+      "럭비 티셔츠",
+      "슬림티셔츠",
+      "박스티",
+      "니트 카라 반팔 티셔츠",
+      "럭비티",
+      "rugby t-sh",
+      "rugby tee",
+      "polo top",
+      "polo tee",
+      "흰티"
+    ],
+    "legacy_id": "tshirt",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 32550
+  },
+  {
+    "id": "tops.shirt",
+    "label": "셔츠",
+    "aliases": [
+      "남방",
+      "shirt",
+      "shirts",
+      "button-up shirt",
+      "옥스퍼드 셔츠",
+      "옥스포드 셔츠",
+      "드레스셔츠",
+      "드레스 셔츠",
+      "dress shirt",
+      "컴뱃셔츠",
+      "컴뱃 셔츠",
+      "combat shirt",
+      "캐주얼셔츠",
+      "옥스포드셔츠",
+      "옥스퍼드셔츠",
+      "button-down shirt",
+      "버튼다운 셔츠",
+      "풀오버 셔츠",
+      "pullover shirt"
+    ],
+    "legacy_id": "shirt",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 6964
+  },
+  {
+    "id": "tops.sweatshirt",
+    "label": "맨투맨",
+    "aliases": [
+      "스웨트셔츠",
+      "스웻셔츠",
+      "sweatshirt",
+      "sweat shirt",
+      "스웻 셔츠",
+      "스웨트 셔츠",
+      "맨투맨 티셔츠",
+      "맨투맨티셔츠",
+      "스웨트셔츠 티셔츠",
+      "sweatshirts",
+      "half zip sweat",
+      "zip-up sweat",
+      "zip up sweat"
+    ],
+    "legacy_id": "sweatshirt",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 1731
+  },
+  {
+    "id": "tops.hoodie",
+    "label": "후드티",
+    "aliases": [
+      "후디",
+      "후드 집업",
+      "hoodie",
+      "hoody",
+      "후드 티셔츠",
+      "후드티셔츠",
+      "hooded sweatshirt",
+      "후드집업 티셔츠",
+      "후드 집업 티셔츠",
+      "hoodie t-shirt",
+      "후디 스웻셔츠",
+      "후디 스웨트셔츠",
+      "hooded sweat",
+      "hooded tee",
+      "pullover hoodies",
+      "pullover hoodie",
+      "pullover hoody",
+      "풀오버 후디",
+      "풀오버 후드티"
+    ],
+    "legacy_id": "hoodie",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 2190
+  },
+  {
+    "id": "tops.knit",
+    "label": "니트",
+    "aliases": [
+      "스웨터",
+      "sweater",
+      "풀오버 니트",
+      "니트 풀오버",
+      "니트웨어",
+      "knit pullover",
+      "knit sweater",
+      "knit top",
+      "sailor collar knit"
+    ],
+    "legacy_id": "knit",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 4143
+  },
+  {
+    "id": "tops.cardigan",
+    "label": "가디건",
+    "aliases": [
+      "카디건",
+      "cardigan",
+      "니트 가디건",
+      "니트 카디건",
+      "knit cardigan",
+      "knitted cardigan",
+      "가디건 니트",
+      "후드 집업 가디건"
+    ],
+    "legacy_id": "cardigan",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 2165
+  },
+  {
+    "id": "tops.blouse",
+    "label": "블라우스",
+    "aliases": [
+      "blouse",
+      "셔츠 블라우스",
+      "셔츠형 블라우스",
+      "shirt blouse",
+      "블라우스 셔츠",
+      "blouse shirt"
+    ],
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 2457
+  },
+  {
+    "id": "tops.camisole",
+    "label": "캐미솔",
+    "aliases": [
+      "캐미솔 탑",
+      "camisole",
+      "cami",
+      "cami top",
+      "캐미 탑"
+    ],
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 95
+  },
+  {
+    "id": "tops.tank",
+    "label": "탱크톱",
+    "aliases": [
+      "탱크탑",
+      "tank top",
+      "rib tank"
+    ],
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 276
+  },
+  {
+    "id": "tops.sleeveless_top",
+    "label": "슬리브리스 톱",
+    "aliases": [
+      "슬리브리스 탑",
+      "민소매 탑",
+      "나시탑",
+      "나시 탑",
+      "롱나시",
+      "sleeveless top",
+      "sleeveless tee",
+      "레이스 슬리브리스",
+      "마이크로아이스 슬리브리스",
+      "슬리브리스"
+    ],
+    "scope_note": "민소매 상의라고 명명한 경우. 어깨끈·탱크형 여부는 따로 확인한다.",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 3879
+  },
+  {
+    "id": "tops.bustier",
+    "label": "뷔스티에",
+    "aliases": [
+      "뷔스티에 탑",
+      "bustier top",
+      "bustier"
+    ],
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 143
+  },
+  {
+    "id": "tops.top",
+    "label": "탑",
+    "aliases": [
+      "톱",
+      "레이어드 탑",
+      "긴팔 탑",
+      "slit top",
+      "collar top",
+      "layered top",
+      "shirring top",
+      "inner top"
+    ],
+    "scope_note": "상품명이 일반적인 상의를 가리킬 때 쓰는 상위 품목이다.",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 696
+  },
+  {
+    "id": "tops.pullover",
+    "label": "풀오버",
+    "aliases": [
+      "pullover",
+      "풀오버 탑"
+    ],
+    "scope_note": "섬유·편직이 밝혀지지 않은 풀오버도 포함한다. 실제 편직 여부는 원단 근거로 확인한다.",
+    "axis": "item",
+    "groups": [
+      "tops"
+    ],
+    "products": 398
+  },
+  {
+    "id": "material.cotton",
+    "label": "면",
+    "aliases": [
+      "코튼",
+      "cotton"
+    ],
+    "legacy_id": "attr.material.cotton",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 5442
+  },
+  {
+    "id": "material.wool",
+    "label": "울",
+    "aliases": [
+      "양모",
+      "wool",
+      "메리노울",
+      "메리노 울",
+      "램스울",
+      "메리노울 혼방",
+      "merino wool",
+      "lambswool",
+      "lambs wool"
+    ],
+    "legacy_id": "attr.material.wool",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 959
+  },
+  {
+    "id": "material.nylon",
+    "label": "나일론",
+    "aliases": [
+      "nylon"
+    ],
+    "legacy_id": "attr.material.nylon",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 974
+  },
+  {
+    "id": "material.polyester",
+    "label": "폴리에스터",
+    "aliases": [
+      "polyester"
+    ],
+    "legacy_id": "attr.material.polyester",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 5
+  },
+  {
+    "id": "material.linen",
+    "label": "리넨",
+    "aliases": [
+      "린넨",
+      "linen"
+    ],
+    "legacy_id": "attr.material.linen",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 1445
+  },
+  {
+    "id": "material.cashmere",
+    "label": "캐시미어",
+    "aliases": [
+      "캐시미어 블렌드",
+      "캐시미어 혼방",
+      "cashmere blend",
+      "cashmere"
+    ],
+    "legacy_id": "attr.material.cashmere",
+    "scope_note": "블렌드는 성분 언급을 뒷받침한다. 혼방률은 별도 수치를 확인한다.",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 186
+  },
+  {
+    "id": "material.modal",
+    "label": "모달",
+    "aliases": [
+      "modal"
+    ],
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 67
+  },
+  {
+    "id": "material.lyocell",
+    "label": "리오셀",
+    "aliases": [
+      "라이오셀",
+      "lyocell"
+    ],
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 27
+  },
+  {
+    "id": "material.tencel",
+    "label": "텐셀",
+    "aliases": [
+      "tencel",
+      "텐셀 혼방"
+    ],
+    "scope_note": "텐셀 계열 섬유라는 상품명 표현. 리오셀·모달의 세부 종류는 별도 표기를 확인한다.",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 287
+  },
+  {
+    "id": "material.rayon",
+    "label": "레이온",
+    "aliases": [
+      "rayon"
+    ],
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 92
+  },
+  {
+    "id": "material.alpaca",
+    "label": "알파카",
+    "aliases": [
+      "alpaca"
+    ],
+    "scope_note": "동물성 섬유 명칭. 함량과 가공은 별도 근거를 확인한다.",
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 45
+  },
+  {
+    "id": "material.silk",
+    "label": "실크",
+    "aliases": [
+      "silk"
+    ],
+    "axis": "material",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 85
+  },
+  {
+    "id": "textile.denim",
+    "label": "데님",
+    "aliases": [
+      "데님 원단",
+      "denim"
+    ],
+    "legacy_id": "attr.texture.denim",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 4935
+  },
+  {
+    "id": "textile.knitted",
+    "label": "편물",
+    "aliases": [
+      "니트 조직",
+      "편직물",
+      "knit fabric",
+      "니트 원단",
+      "니트 베스트",
+      "니트 맨투맨",
+      "니트 슬리브리스"
+    ],
+    "legacy_id": "attr.texture.knitted",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 167
+  },
+  {
+    "id": "textile.corduroy",
+    "label": "코듀로이",
+    "aliases": [
+      "골덴",
+      "corduroy"
+    ],
+    "provenance": "MVP 신규 원단 후보. 기존 상의 사전 0.1.0에는 대응 개념이 없다.",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 316
+  },
+  {
+    "id": "textile.synthetic_leather",
+    "label": "합성가죽",
+    "aliases": [
+      "합성 가죽",
+      "인조가죽",
+      "신세틱 레더",
+      "신세틱레더",
+      "페이크 레더",
+      "인조 레더",
+      "faux leather",
+      "synthetic leather"
+    ],
+    "scope_note": "공급자가 원단을 인조 또는 합성으로 명시한 경우. 수지·기포 성분은 별도로 확인한다.",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 46
+  },
+  {
+    "id": "textile.waffle",
+    "label": "와플 조직",
+    "aliases": [
+      "와플",
+      "와플 원단",
+      "waffle",
+      "waffle knit"
+    ],
+    "legacy_id": "attr.texture.waffle",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 610
+  },
+  {
+    "id": "textile.rib",
+    "label": "리브 조직",
+    "aliases": [
+      "골지",
+      "립 조직",
+      "리브드",
+      "ribbed",
+      "rib knit",
+      "rib tank",
+      "골지티셔츠",
+      "골지티"
+    ],
+    "legacy_id": "attr.texture.rib",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 939
+  },
+  {
+    "id": "textile.cable",
+    "label": "케이블 조직",
+    "aliases": [
+      "케이블 니트",
+      "케이블 가디건",
+      "cable knit"
+    ],
+    "legacy_id": "attr.texture.cable",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 89
+  },
+  {
+    "id": "textile.oxford",
+    "label": "옥스퍼드 원단",
+    "aliases": [
+      "옥스포드 원단",
+      "옥스퍼드 셔츠",
+      "옥스포드 셔츠",
+      "oxford shirt"
+    ],
+    "legacy_id": "attr.texture.oxford",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 58
+  },
+  {
+    "id": "textile.mesh",
+    "label": "메시 조직",
+    "aliases": [
+      "메쉬",
+      "메시 원단",
+      "mesh",
+      "메시"
+    ],
+    "legacy_id": "attr.texture.mesh",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 802
+  },
+  {
+    "id": "textile.fleece",
+    "label": "플리스 원단",
+    "aliases": [
+      "플리스",
+      "후리스",
+      "fleece",
+      "후리스 원단"
+    ],
+    "legacy_id": "attr.texture.fleece",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 521
+  },
+  {
+    "id": "textile.pique",
+    "label": "피케 조직",
+    "aliases": [
+      "피케 원단",
+      "pique fabric",
+      "piqué fabric",
+      "피케 셔츠",
+      "피케 폴로",
+      "pique polo"
+    ],
+    "legacy_id": "attr.texture.pique",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 112
+  },
+  {
+    "id": "textile.boucle",
+    "label": "부클 원단",
+    "aliases": [
+      "부클",
+      "부클레",
+      "bouclé",
+      "boucle"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 294
+  },
+  {
+    "id": "textile.flannel",
+    "label": "플란넬",
+    "aliases": [
+      "플라넬",
+      "플란넬 원단",
+      "flannel"
+    ],
+    "scope_note": "연한 기모감을 낸 원단 표기. 섬유 조성·핏·스타일·패턴은 각각의 근거가 있어야 연결한다.",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 57
+  },
+  {
+    "id": "textile.jersey",
+    "label": "저지 원단",
+    "aliases": [
+      "저지",
+      "져지",
+      "jersey fabric",
+      "jersey"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 871
+  },
+  {
+    "id": "textile.slub",
+    "label": "슬럽 원단",
+    "aliases": [
+      "슬럽",
+      "slub"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 215
+  },
+  {
+    "id": "textile.velvet",
+    "label": "벨벳",
+    "aliases": [
+      "velvet"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 100
+  },
+  {
+    "id": "textile.velour",
+    "label": "벨루어",
+    "aliases": [
+      "벨로아",
+      "velour"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 26
+  },
+  {
+    "id": "textile.twill",
+    "label": "트윌 조직",
+    "aliases": [
+      "트윌",
+      "능직",
+      "twill"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 183
+  },
+  {
+    "id": "textile.moleskin",
+    "label": "몰스킨",
+    "aliases": [
+      "몰스킨 원단",
+      "moleskin"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 35
+  },
+  {
+    "id": "textile.chambray",
+    "label": "샴브레이",
+    "aliases": [
+      "챔브레이",
+      "chambray"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 58
+  },
+  {
+    "id": "textile.selvedge",
+    "label": "셀비지",
+    "aliases": [
+      "셀비지 데님",
+      "selvedge",
+      "selvage"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 51
+  },
+  {
+    "id": "textile.herringbone",
+    "label": "헤링본 조직",
+    "aliases": [
+      "헤링본",
+      "herringbone"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 81
+  },
+  {
+    "id": "textile.satin",
+    "label": "새틴",
+    "aliases": [
+      "사틴",
+      "satin"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 127
+  },
+  {
+    "id": "textile.poplin",
+    "label": "포플린",
+    "aliases": [
+      "poplin"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 84
+  },
+  {
+    "id": "textile.sherpa",
+    "label": "셰르파 원단",
+    "aliases": [
+      "셰르파 플리스",
+      "쉐르파 플리스",
+      "셰르파",
+      "쉐르파",
+      "셰르파 후리스",
+      "sherpa fleece"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 19
+  },
+  {
+    "id": "textile.faux_fur",
+    "label": "인조 퍼",
+    "aliases": [
+      "페이크 퍼",
+      "페이크퍼",
+      "에코 퍼",
+      "에코퍼",
+      "포우퍼",
+      "faux fur",
+      "fake fur"
+    ],
+    "scope_note": "퍼 외관과 소재의 제품 표기를 기록하며 실제 섬유 조성은 따로 확인한다.",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 14
+  },
+  {
+    "id": "textile.faux_suede",
+    "label": "인조 스웨이드",
+    "aliases": [
+      "페이크 스웨이드",
+      "페이크스웨이드",
+      "faux suede",
+      "faux-suede"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 8
+  },
+  {
+    "id": "textile.suede",
+    "label": "스웨이드 표기",
+    "aliases": [
+      "스웨이드",
+      "스웨이드 원단",
+      "suede"
+    ],
+    "scope_note": "제품의 원단 표기로 기록한다. 천연 가죽 여부는 별도 근거로 확인한다.",
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 118
+  },
+  {
+    "id": "textile.chenille",
+    "label": "셔닐",
+    "aliases": [
+      "셔닐 원단",
+      "chenille"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 18
+  },
+  {
+    "id": "textile.ripstop",
+    "label": "립스톱",
+    "aliases": [
+      "립스탑",
+      "ripstop",
+      "rip-stop"
+    ],
+    "definition": "상품명에 립스톱으로 명시한 원단",
+    "evidence_products": [
+      "musinsa:5000004",
+      "musinsa:5001653",
+      "musinsa:5023697"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 149
+  },
+  {
+    "id": "textile.pointelle",
+    "label": "포인텔",
+    "aliases": [
+      "pointelle"
+    ],
+    "definition": "상품명에 포인텔로 명시한 편직 조직",
+    "evidence_products": [
+      "musinsa:5000002",
+      "musinsa:5000086"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 22
+  },
+  {
+    "id": "textile.tweed",
+    "label": "트위드",
+    "aliases": [
+      "tweed"
+    ],
+    "definition": "트위드라고 명명된 원단",
+    "evidence_products": [
+      "musinsa:6049879"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 242
+  },
+  {
+    "id": "textile.chiffon",
+    "label": "쉬폰",
+    "aliases": [
+      "시폰",
+      "chiffon"
+    ],
+    "definition": "쉬폰으로 명시한 원단",
+    "evidence_products": [
+      "musinsa:5121958"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 59
+  },
+  {
+    "id": "textile.seersucker",
+    "label": "시어서커",
+    "aliases": [
+      "seersucker",
+      "시어써커"
+    ],
+    "definition": "원문에서 시어서커로 지칭한 원단",
+    "evidence_products": [
+      "musinsa:5114853",
+      "musinsa:5000181"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 481
+  },
+  {
+    "id": "textile.woven",
+    "label": "우븐",
+    "aliases": [
+      "woven"
+    ],
+    "definition": "상품 원문에 우븐 또는 직물로 명시된 조직",
+    "evidence_products": [
+      "musinsa:5143293",
+      "musinsa:5038044",
+      "musinsa:5038409"
+    ],
+    "axis": "textile",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 689
+  },
+  {
+    "id": "style.workwear",
+    "label": "워크웨어",
+    "aliases": [
+      "워크웨어 룩",
+      "워크웨어룩",
+      "workwear",
+      "워크웨어 스타일",
+      "workwear style"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 122
+  },
+  {
+    "id": "style.preppy",
+    "label": "프레피",
+    "aliases": [
+      "프레피 룩",
+      "프레피룩",
+      "preppy"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 25
+  },
+  {
+    "id": "style.minimal",
+    "label": "미니멀",
+    "aliases": [
+      "미니멀 룩",
+      "미니멀룩",
+      "minimal style"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 159
+  },
+  {
+    "id": "style.gorpcore",
+    "label": "고프코어",
+    "aliases": [
+      "고프코어 룩",
+      "고프코어룩",
+      "gorpcore"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 78
+  },
+  {
+    "id": "style.casual",
+    "label": "캐주얼",
+    "aliases": [
+      "캐주얼룩",
+      "캐주얼 룩",
+      "캐주얼 스타일",
+      "casual style"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 287
+  },
+  {
+    "id": "style.street",
+    "label": "스트리트",
+    "aliases": [
+      "스트릿",
+      "스트릿룩",
+      "스트리트 룩",
+      "streetwear"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 110
+  },
+  {
+    "id": "style.military",
+    "label": "밀리터리 룩",
+    "aliases": [
+      "밀리터리 스타일",
+      "밀리터리룩",
+      "military style"
+    ],
+    "hashtag_aliases": [
+      "밀리터리"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 97
+  },
+  {
+    "id": "style.retro",
+    "label": "레트로 룩",
+    "aliases": [
+      "레트로 스타일",
+      "레트로룩",
+      "retro style",
+      "retro look",
+      "레트로 홀터넥",
+      "레트로 브이넥",
+      "레트로 헨리넥",
+      "레트로 셔츠"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 15
+  },
+  {
+    "id": "style.vintage",
+    "label": "빈티지 룩",
+    "aliases": [
+      "빈티지 스타일",
+      "빈티지룩",
+      "vintage style",
+      "vintage look"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 0
+  },
+  {
+    "id": "style.guest_look",
+    "label": "하객룩",
+    "aliases": [
+      "하객 룩"
+    ],
+    "axis": "style",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 341
+  },
+  {
+    "id": "finish.brushed",
+    "label": "기모",
+    "aliases": [
+      "기모 가공",
+      "brushed finish",
+      "brushed",
+      "브러시드",
+      "브러쉬드"
+    ],
+    "legacy_id": "attr.finish.brushed",
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 364
+  },
+  {
+    "id": "finish.washed",
+    "label": "워싱",
+    "aliases": [
+      "워시드",
+      "워싱 가공",
+      "washed",
+      "washing"
+    ],
+    "legacy_id": "attr.finish.washed",
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 2189,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#워싱데님",
+        "group": "trousers",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "finish.pigment",
+    "label": "피그먼트 가공",
+    "aliases": [
+      "피그먼트",
+      "피그먼트 다이",
+      "pigment dyed",
+      "pigment washed",
+      "피그먼트 다잉",
+      "pigment-dyed"
+    ],
+    "legacy_id": "attr.finish.pigment",
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 1410
+  },
+  {
+    "id": "finish.garment_dyed",
+    "label": "가먼트 다잉",
+    "aliases": [
+      "가먼트다잉",
+      "가먼트 다이",
+      "garment dyed",
+      "garment-dyed",
+      "garment dye"
+    ],
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 203
+  },
+  {
+    "id": "finish.dyed",
+    "label": "염색 가공",
+    "aliases": [
+      "다잉",
+      "dyed",
+      "dyeing"
+    ],
+    "scope_note": "염색을 명시한 표기. 기법·부위는 추가 명명이 있을 때만 확정한다.",
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 343
+  },
+  {
+    "id": "finish.bonded",
+    "label": "본딩 가공",
+    "aliases": [
+      "본딩",
+      "본디드",
+      "bonded",
+      "bonding"
+    ],
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 27
+  },
+  {
+    "id": "finish.wholegarment",
+    "label": "홀가먼트 편직",
+    "aliases": [
+      "홀가먼트",
+      "무봉제 홀가먼트",
+      "wholegarment"
+    ],
+    "axis": "finish",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 46
+  },
+  {
+    "id": "pattern.stripe",
+    "label": "스트라이프",
+    "aliases": [
+      "스트라이프 패턴",
+      "줄무늬",
+      "스트라이프무늬",
+      "stripe",
+      "striped"
+    ],
+    "legacy_id": "attr.pattern.stripe",
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 4446
+  },
+  {
+    "id": "pattern.check",
+    "label": "체크",
+    "aliases": [
+      "체크무늬",
+      "체크 패턴",
+      "checked",
+      "plaid",
+      "check pattern",
+      "check shirt",
+      "check shirts",
+      "체크 셔츠",
+      "check blouse",
+      "check pants",
+      "check jacket",
+      "check layered"
+    ],
+    "legacy_id": "attr.pattern.check",
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 1233
+  },
+  {
+    "id": "pattern.plain",
+    "label": "무지",
+    "aliases": [
+      "무지 티셔츠",
+      "무지티",
+      "무지 셔츠",
+      "무지 패턴",
+      "solid color",
+      "솔리드 컬러",
+      "무지반팔티셔츠",
+      "솔리드 재킷",
+      "솔리드 메시",
+      "솔리드 팬츠",
+      "솔리드 기모 팬츠",
+      "솔리드 드레스셔츠",
+      "솔리드 티셔츠"
+    ],
+    "legacy_id": "attr.pattern.plain",
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 351
+  },
+  {
+    "id": "pattern.floral",
+    "label": "플로럴",
+    "aliases": [
+      "플라워 패턴",
+      "꽃무늬",
+      "floral",
+      "floral print",
+      "flower print",
+      "플로랄"
+    ],
+    "legacy_id": "attr.pattern.floral",
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 184
+  },
+  {
+    "id": "pattern.dot",
+    "label": "도트",
+    "aliases": [
+      "도트무늬",
+      "도트 패턴",
+      "polka dot",
+      "dot print",
+      "dot pattern"
+    ],
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 297
+  },
+  {
+    "id": "pattern.leopard",
+    "label": "레오파드",
+    "aliases": [
+      "레오파드 패턴",
+      "leopard print",
+      "leopard",
+      "블랙레오파드"
+    ],
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 145
+  },
+  {
+    "id": "pattern.houndstooth",
+    "label": "하운드투스",
+    "aliases": [
+      "하운드 투스",
+      "houndstooth"
+    ],
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 19
+  },
+  {
+    "id": "pattern.glen_check",
+    "label": "글렌 체크",
+    "aliases": [
+      "글렌체크",
+      "glen check",
+      "glen plaid"
+    ],
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 5
+  },
+  {
+    "id": "pattern.nordic",
+    "label": "노르딕 패턴",
+    "aliases": [
+      "노르딕 무늬",
+      "nordic pattern",
+      "노르딕 니트"
+    ],
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 2
+  },
+  {
+    "id": "pattern.argyle",
+    "label": "아가일",
+    "aliases": [
+      "아가일 패턴",
+      "argyle"
+    ],
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 29
+  },
+  {
+    "id": "pattern.camouflage",
+    "label": "카무플라주",
+    "aliases": [
+      "카모플라주",
+      "카모플라쥬",
+      "카모",
+      "camouflage",
+      "camo"
+    ],
+    "definition": "상품 원문에서 위장무늬로 명명한 패턴",
+    "axis": "pattern",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 476
+  },
+  {
+    "id": "detail.logo",
+    "label": "로고",
+    "aliases": [
+      "logo",
+      "로고 디테일"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 5341,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#로고티셔츠",
+        "group": "tops",
+        "items": [
+          "tops.tshirt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "detail.graphic",
+    "label": "그래픽",
+    "aliases": [
+      "그라픽",
+      "graphic print",
+      "graphics",
+      "그래픽 프린트",
+      "graphic"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 4755,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#그래픽티셔츠",
+        "group": "tops",
+        "items": [
+          "tops.tshirt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "detail.lettering",
+    "label": "레터링",
+    "aliases": [
+      "lettering",
+      "레터링 프린트",
+      "타이포"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 859
+  },
+  {
+    "id": "detail.lace",
+    "label": "레이스 디테일",
+    "aliases": [
+      "레이스 트림",
+      "레이스",
+      "lace trim",
+      "lace detail",
+      "lace"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 1317
+  },
+  {
+    "id": "detail.pleats",
+    "label": "플리츠",
+    "aliases": [
+      "pleated",
+      "pleats",
+      "플리츠 디테일"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 481
+  },
+  {
+    "id": "detail.layered",
+    "label": "레이어드 디자인",
+    "aliases": [
+      "layered",
+      "레이어드"
+    ],
+    "scope_note": "상품명에 붙은 레이어드 디자인 표기. 실제 여러 벌을 겹쳐 입었다는 행동은 별도 근거가 필요하다.",
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 2042
+  },
+  {
+    "id": "detail.frill",
+    "label": "프릴",
+    "aliases": [
+      "frill",
+      "frilled",
+      "프릴 디테일"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 582
+  },
+  {
+    "id": "detail.ruffle",
+    "label": "러플",
+    "aliases": [
+      "ruffle",
+      "ruffled"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 253
+  },
+  {
+    "id": "detail.see_through",
+    "label": "시스루",
+    "aliases": [
+      "시스루 디테일",
+      "see-through",
+      "see through",
+      "시어 원단",
+      "sheer fabric"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 451
+  },
+  {
+    "id": "detail.patch",
+    "label": "패치 디테일",
+    "aliases": [
+      "와펜",
+      "로고 패치",
+      "엠블럼 패치",
+      "patch detail",
+      "logo patch"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 182
+  },
+  {
+    "id": "detail.asymmetry",
+    "label": "비대칭 디테일",
+    "aliases": [
+      "비대칭",
+      "asymmetric",
+      "asymmetrical"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 59
+  },
+  {
+    "id": "detail.draping",
+    "label": "드레이핑",
+    "aliases": [
+      "draped",
+      "드레이프",
+      "draping"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 132
+  },
+  {
+    "id": "detail.sheer",
+    "label": "시어 디자인",
+    "aliases": [
+      "sheer top",
+      "sheer shirt",
+      "sheer blouse",
+      "시어 셔츠",
+      "시어 블라우스"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 65
+  },
+  {
+    "id": "detail.stitch",
+    "label": "스티치 디테일",
+    "aliases": [
+      "스티치",
+      "stitch detail",
+      "stitching detail",
+      "contrast stitch",
+      "배색스티치",
+      "stitch"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 431
+  },
+  {
+    "id": "detail.print",
+    "label": "프린트 디테일",
+    "aliases": [
+      "프린팅",
+      "프린트",
+      "프린티드",
+      "printed",
+      "print detail"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 1107
+  },
+  {
+    "id": "detail.ribbon",
+    "label": "리본 디테일",
+    "aliases": [
+      "리본",
+      "ribbon"
+    ],
+    "definition": "해당 옷에 명명된 리본 장식 또는 디자인",
+    "evidence_products": [
+      "musinsa:5000002",
+      "musinsa:5000039"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 615
+  },
+  {
+    "id": "detail.perforation",
+    "label": "펀칭 디테일",
+    "aliases": [
+      "펀칭",
+      "perforated"
+    ],
+    "definition": "상품명에 펀칭으로 명시한 구멍 장식",
+    "evidence_products": [
+      "musinsa:5000014",
+      "musinsa:5000468"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 182
+  },
+  {
+    "id": "detail.fringe",
+    "label": "프린지",
+    "aliases": [
+      "fringe",
+      "프린지 장식"
+    ],
+    "definition": "술 장식의 명칭",
+    "evidence_products": [
+      "musinsa:6049879"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 40
+  },
+  {
+    "id": "detail.piping",
+    "label": "파이핑",
+    "aliases": [
+      "piping",
+      "파이핑 디테일"
+    ],
+    "definition": "옷의 솔기나 가장자리를 따라 덧댄 좁은 테두리 장식",
+    "evidence_products": [
+      "kolonmall:K1730098667308003BK01",
+      "kolonmall:K1793262511347022NO01"
+    ],
+    "axis": "detail",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 81
+  },
+  {
+    "id": "tops.detail.embroidery",
+    "label": "자수",
+    "aliases": [
+      "embroidery",
+      "embroidered"
+    ],
+    "legacy_id": "attr.detail.embroidery",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 578
+  },
+  {
+    "id": "tops.detail.pocket",
+    "label": "포켓",
+    "aliases": [
+      "주머니",
+      "pocket"
+    ],
+    "legacy_id": "attr.detail.pocket",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 998
+  },
+  {
+    "id": "tops.detail.shirring",
+    "label": "셔링",
+    "aliases": [
+      "shirring",
+      "shirred"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 814
+  },
+  {
+    "id": "tops.detail.slit",
+    "label": "슬릿",
+    "aliases": [
+      "트임",
+      "slit"
+    ],
+    "legacy_id": "attr.detail.slit",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 248
+  },
+  {
+    "id": "tops.detail.thumbhole",
+    "label": "핑거홀",
+    "aliases": [
+      "핑거 홀",
+      "thumbhole",
+      "thumb hole"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 28
+  },
+  {
+    "id": "tops.detail.cap_insert",
+    "label": "캡 내장",
+    "aliases": [
+      "캡내장",
+      "브라캡 내장",
+      "캡 내장형"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 11
+  },
+  {
+    "id": "tops.detail.backless",
+    "label": "백리스",
+    "aliases": [
+      "backless",
+      "백리스 디자인"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 23
+  },
+  {
+    "id": "tops.detail.puff_sleeve",
+    "label": "퍼프소매",
+    "aliases": [
+      "퍼프 소매",
+      "puff sleeve",
+      "puff-sleeve",
+      "puffed sleeve"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 75
+  },
+  {
+    "id": "tops.detail.roll_up_sleeve",
+    "label": "롤업 소매",
+    "aliases": [
+      "roll-up sleeve",
+      "roll up sleeve"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 3
+  },
+  {
+    "id": "tops.detail.ringer",
+    "label": "링거 디자인",
+    "item_compounds": [
+      "링거 티",
+      "링거 티셔츠",
+      "링거 반팔티"
+    ],
+    "aliases": [
+      "링거",
+      "ringer",
+      "링거티",
+      "링거 티",
+      "링거티셔츠",
+      "링거 티셔츠",
+      "링거반팔티",
+      "링거 반팔티"
+    ],
+    "requires_items": [
+      "tops.tshirt"
+    ],
+    "definition": "티셔츠 원문에서 링거로 명명한 디자인",
+    "evidence_products": [
+      "musinsa:5000613",
+      "musinsa:5060658"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "tops"
+    ],
+    "products": 896
+  },
+  {
+    "id": "care.washable",
+    "label": "워셔블",
+    "aliases": [
+      "washable",
+      "손세탁 가능",
+      "물세탁 가능"
+    ],
+    "axis": "care",
+    "groups": [
+      "outerwear",
+      "tops",
+      "trousers"
+    ],
+    "products": 209
+  },
+  {
+    "id": "tops.fit.oversized",
+    "label": "오버핏",
+    "aliases": [
+      "오버사이즈",
+      "oversized",
+      "overfit",
+      "over fit",
+      "over-fit",
+      "oversize",
+      "오버핏맨투맨"
+    ],
+    "legacy_id": "attr.fit.oversized",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "tops"
+    ],
+    "products": 6156
+  },
+  {
+    "id": "tops.fit.loose",
+    "label": "루즈핏",
+    "aliases": [
+      "루즈 핏",
+      "loose fit"
+    ],
+    "legacy_id": "attr.fit.loose",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "tops"
+    ],
+    "products": 789,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#루즈탑",
+        "group": "tops",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "tops.fit.regular",
+    "label": "레귤러핏",
+    "aliases": [
+      "레귤러 핏",
+      "regular fit"
+    ],
+    "legacy_id": "attr.fit.regular",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "tops"
+    ],
+    "products": 266
+  },
+  {
+    "id": "tops.fit.slim",
+    "label": "슬림핏",
+    "aliases": [
+      "슬림 핏",
+      "slim fit",
+      "slim-fit"
+    ],
+    "legacy_id": "attr.fit.slim",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "tops"
+    ],
+    "products": 890
+  },
+  {
+    "id": "tops.fit.relaxed",
+    "label": "릴랙스핏",
+    "aliases": [
+      "릴랙스 핏",
+      "릴랙스드 핏",
+      "relaxed fit",
+      "릴렉스핏",
+      "릴렉스 핏",
+      "relaxed-fit"
+    ],
+    "legacy_id": "attr.fit.relaxed",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "tops"
+    ],
+    "products": 135
+  },
+  {
+    "id": "tops.fit.muscle",
+    "label": "머슬핏",
+    "aliases": [
+      "머슬 핏",
+      "muscle fit",
+      "muscle-fit"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "tops"
+    ],
+    "products": 192
+  },
+  {
+    "id": "tops.length.crop",
+    "label": "크롭 기장",
+    "aliases": [
+      "크롭",
+      "크롭트",
+      "cropped",
+      "crop top",
+      "crop tee",
+      "crop shirt",
+      "crop cardigan",
+      "크롭핏"
+    ],
+    "legacy_id": "attr.length.crop",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "tops"
+    ],
+    "products": 2180,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#크롭나시",
+        "group": "tops",
+        "items": [
+          "tops.camisole",
+          "tops.sleeveless_top",
+          "tops.tank"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tops.length.semi_crop",
+    "label": "세미크롭 기장",
+    "aliases": [
+      "세미크롭",
+      "세미 크롭"
+    ],
+    "legacy_id": "attr.length.semi_crop",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "tops"
+    ],
+    "products": 180
+  },
+  {
+    "id": "tops.length.long",
+    "label": "롱 기장",
+    "aliases": [
+      "긴 기장",
+      "long length"
+    ],
+    "legacy_id": "attr.length.long",
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "tops"
+    ],
+    "products": 20
+  },
+  {
+    "id": "tops.neck.round",
+    "label": "라운드넥",
+    "aliases": [
+      "라운드 넥",
+      "round neck",
+      "라운드 니트",
+      "라운드 티셔츠",
+      "크루 라운드넥",
+      "라운드 반팔 티셔츠"
+    ],
+    "legacy_id": "attr.neck_collar.round",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 1249
+  },
+  {
+    "id": "tops.neck.crew",
+    "label": "크루넥",
+    "aliases": [
+      "크루 넥",
+      "crewneck",
+      "crew neck"
+    ],
+    "legacy_id": "attr.neck_collar.crew",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 671
+  },
+  {
+    "id": "tops.neck.v",
+    "label": "브이넥",
+    "aliases": [
+      "브이 넥",
+      "V넥",
+      "V-neck",
+      "V neck",
+      "vneck"
+    ],
+    "legacy_id": "attr.neck_collar.v",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 892
+  },
+  {
+    "id": "tops.neck.turtle",
+    "label": "터틀넥",
+    "aliases": [
+      "터틀 넥",
+      "폴라넥",
+      "turtleneck"
+    ],
+    "legacy_id": "attr.neck_collar.turtle",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 108
+  },
+  {
+    "id": "tops.neck.henley",
+    "label": "헨리넥",
+    "aliases": [
+      "헨리 넥",
+      "henley neck",
+      "henley",
+      "henlyneck",
+      "henley-neck"
+    ],
+    "scope_note": "니트 등 상의의 목선 명칭. 단추 수·소재는 별도 근거로 확인한다.",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 846
+  },
+  {
+    "id": "tops.neck.boat",
+    "label": "보트넥",
+    "aliases": [
+      "보트 넥",
+      "boat neck",
+      "boatneck",
+      "boat-neck"
+    ],
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 315
+  },
+  {
+    "id": "tops.neck.mock",
+    "label": "모크넥",
+    "aliases": [
+      "모크 넥",
+      "mock neck",
+      "mockneck",
+      "반목",
+      "반폴라넥"
+    ],
+    "legacy_id": "attr.neck_collar.mock",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 120
+  },
+  {
+    "id": "tops.neck.open_collar",
+    "label": "오픈칼라",
+    "aliases": [
+      "오픈 카라",
+      "오픈 칼라",
+      "오픈카라",
+      "open collar"
+    ],
+    "legacy_id": "attr.neck_collar.open_collar",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 429
+  },
+  {
+    "id": "tops.neck.shirt_collar",
+    "label": "셔츠 칼라",
+    "aliases": [
+      "셔츠 카라",
+      "shirt collar"
+    ],
+    "legacy_id": "attr.neck_collar.shirt_collar",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 7
+  },
+  {
+    "id": "tops.neck.u",
+    "label": "유넥",
+    "aliases": [
+      "U넥",
+      "U neck",
+      "U-neck",
+      "유넥 티셔츠"
+    ],
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 340
+  },
+  {
+    "id": "tops.neck.halter",
+    "label": "홀터넥",
+    "aliases": [
+      "홀터 넥",
+      "halter neck",
+      "halter-neck"
+    ],
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 228
+  },
+  {
+    "id": "tops.neck.square",
+    "label": "스퀘어넥",
+    "aliases": [
+      "스퀘어 넥",
+      "square neck",
+      "square-neck"
+    ],
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 250
+  },
+  {
+    "id": "tops.neck.high",
+    "label": "하이넥",
+    "aliases": [
+      "하이 넥",
+      "high neck",
+      "high-neck",
+      "highneck"
+    ],
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 119
+  },
+  {
+    "id": "tops.neck.polo",
+    "label": "폴로넥",
+    "aliases": [
+      "폴로 넥",
+      "폴로 카라",
+      "폴로 칼라",
+      "polo collar",
+      "polo neck",
+      "폴로셔츠"
+    ],
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 183
+  },
+  {
+    "id": "tops.neck.button_down",
+    "label": "버튼다운 칼라",
+    "aliases": [
+      "버튼다운 카라",
+      "버튼다운 셔츠",
+      "button-down collar",
+      "button down collar"
+    ],
+    "scope_note": "단추로 칼라 끝을 고정하는 디자인 표기. 단추 앞여밈과 별도이다.",
+    "allowed_parts": [
+      "neck"
+    ],
+    "axis": "neck",
+    "groups": [
+      "tops"
+    ],
+    "products": 19
+  },
+  {
+    "id": "tops.shoulder.dropped",
+    "label": "드롭숄더",
+    "aliases": [
+      "드롭 숄더",
+      "드롭 숄더형",
+      "드롭숄더형",
+      "drop shoulder"
+    ],
+    "legacy_id": "attr.sleeve.dropped",
+    "allowed_parts": [
+      "shoulder"
+    ],
+    "axis": "shoulder",
+    "groups": [
+      "tops"
+    ],
+    "products": 29
+  },
+  {
+    "id": "tops.shoulder.raglan",
+    "label": "래글런",
+    "aliases": [
+      "래글런 소매",
+      "라글란",
+      "레글런",
+      "래글런 슬리브",
+      "raglan",
+      "레글란",
+      "래글란",
+      "라그랑"
+    ],
+    "legacy_id": "attr.sleeve.raglan",
+    "allowed_parts": [
+      "shoulder"
+    ],
+    "axis": "shoulder",
+    "groups": [
+      "tops"
+    ],
+    "products": 809
+  },
+  {
+    "id": "tops.shoulder.off_shoulder",
+    "label": "오프숄더",
+    "aliases": [
+      "오프 숄더",
+      "off shoulder",
+      "off-shoulder",
+      "offshoulder"
+    ],
+    "allowed_parts": [
+      "shoulder"
+    ],
+    "axis": "shoulder",
+    "groups": [
+      "tops"
+    ],
+    "products": 415
+  },
+  {
+    "id": "tops.sleeve.short",
+    "label": "반팔",
+    "aliases": [
+      "반소매",
+      "숏슬리브",
+      "short sleeve",
+      "half sleeve",
+      "half-sleeve",
+      "short-sleeve"
+    ],
+    "legacy_id": "attr.sleeve.short",
+    "allowed_parts": [
+      "sleeve"
+    ],
+    "axis": "sleeve",
+    "groups": [
+      "tops"
+    ],
+    "products": 30429
+  },
+  {
+    "id": "tops.sleeve.long",
+    "label": "긴팔",
+    "aliases": [
+      "긴소매",
+      "롱슬리브",
+      "롱 슬리브",
+      "long sleeve",
+      "long-sleeve",
+      "롱 슬리브 티셔츠",
+      "긴팔티",
+      "긴팔티셔츠"
+    ],
+    "legacy_id": "attr.sleeve.long",
+    "allowed_parts": [
+      "sleeve"
+    ],
+    "axis": "sleeve",
+    "groups": [
+      "tops"
+    ],
+    "products": 5794
+  },
+  {
+    "id": "tops.sleeve.sleeveless",
+    "label": "민소매",
+    "aliases": [
+      "슬리브리스",
+      "sleeveless",
+      "나시탑",
+      "나시 탑",
+      "슬리브리스 탑",
+      "sleeveless top",
+      "rib tank"
+    ],
+    "legacy_id": "attr.sleeve.sleeveless",
+    "allowed_parts": [
+      "sleeve"
+    ],
+    "axis": "sleeve",
+    "groups": [
+      "tops"
+    ],
+    "products": 3815
+  },
+  {
+    "id": "tops.sleeve.three_quarter",
+    "label": "칠부 소매",
+    "aliases": [
+      "7부 소매",
+      "칠부소매",
+      "칠부",
+      "7부 티셔츠",
+      "3/4 sleeve",
+      "three-quarter sleeve"
+    ],
+    "allowed_parts": [
+      "sleeve"
+    ],
+    "axis": "sleeve",
+    "groups": [
+      "tops"
+    ],
+    "products": 74
+  },
+  {
+    "id": "tops.closure.half_zip",
+    "label": "반집업",
+    "aliases": [
+      "하프집업",
+      "하프 집업",
+      "하프집",
+      "반 집업",
+      "half zip",
+      "half-zip"
+    ],
+    "legacy_id": "attr.closure.half_zip",
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "tops"
+    ],
+    "products": 327
+  },
+  {
+    "id": "tops.closure.quarter_zip",
+    "label": "쿼터집",
+    "aliases": [
+      "쿼터 집",
+      "쿼터 집업",
+      "quarter zip",
+      "quarter-zip"
+    ],
+    "legacy_id": "attr.closure.quarter_zip",
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "tops"
+    ],
+    "products": 23
+  },
+  {
+    "id": "tops.closure.full_zip",
+    "label": "풀집업",
+    "aliases": [
+      "풀 집업",
+      "full zip",
+      "full-zip"
+    ],
+    "legacy_id": "attr.closure.full_zip",
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "tops"
+    ],
+    "products": 19
+  },
+  {
+    "id": "outerwear.jacket",
+    "label": "재킷",
+    "aliases": [
+      "자켓",
+      "재킷류",
+      "jacket",
+      "셔츠재킷",
+      "셔츠 재킷",
+      "셔츠자켓",
+      "셔츠 자켓",
+      "더블라이더",
+      "싱글라이더",
+      "라이더 재킷",
+      "라이더 자켓",
+      "쟈켓",
+      "jackets",
+      "플리스 재킷",
+      "fleece jacket",
+      "블루종",
+      "블루종 점퍼",
+      "블루종 자켓",
+      "blouson jacket",
+      "blouson",
+      "블레이저",
+      "blazer",
+      "봄버 재킷",
+      "봄버 자켓",
+      "봄버 점퍼",
+      "bomber jacket",
+      "무스탕 자켓",
+      "데님 재킷",
+      "denim jacket",
+      "트랙 재킷",
+      "바시티 재킷",
+      "야상 재킷",
+      "코치 재킷",
+      "점퍼",
+      "잠바",
+      "jumper",
+      "무스탕",
+      "mustang",
+      "항공점퍼",
+      "후드자켓",
+      "후드재킷",
+      "후드 점퍼",
+      "방수재킷",
+      "트러커 자켓",
+      "트러커 재킷",
+      "트러커자켓",
+      "트러커재킷",
+      "셔츠형 재킷",
+      "스웨이드 재킷",
+      "faux fur jacket",
+      "코치자켓",
+      "코치재킷",
+      "쇼트 재킷",
+      "leather bomber"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 5308
+  },
+  {
+    "id": "outerwear.coat",
+    "label": "코트",
+    "aliases": [
+      "coat",
+      "코트류",
+      "발마칸 코트",
+      "발마칸코트",
+      "balmacaan coat",
+      "트렌치코트",
+      "더플코트",
+      "롱코트",
+      "숏코트",
+      "하프코트",
+      "벨티드코트",
+      "맥코트",
+      "피코트",
+      "카코트",
+      "카 코트",
+      "car coat",
+      "pea coat",
+      "pea-coat",
+      "핸드메이드 코트",
+      "체스터필드 코트",
+      "싱글코트",
+      "더블코트"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 619
+  },
+  {
+    "id": "outerwear.puffer",
+    "label": "패딩",
+    "aliases": [
+      "패딩 점퍼",
+      "패딩 재킷",
+      "puffer jacket",
+      "경량패딩",
+      "숏패딩",
+      "롱패딩",
+      "다운 재킷",
+      "다운 자켓",
+      "다운 점퍼",
+      "구스다운 재킷",
+      "푸퍼",
+      "경량 패딩",
+      "다운재킷",
+      "다운자켓",
+      "구스 다운 재킷",
+      "구스 다운 자켓",
+      "덕 다운 자켓",
+      "덕 다운 재킷",
+      "오리털 패딩",
+      "거위털 패딩",
+      "다운 베스트",
+      "패딩 베스트",
+      "패딩베스트",
+      "패딩 조끼",
+      "패딩 자켓",
+      "padded vest",
+      "puffer vest",
+      "down vest",
+      "down jacket",
+      "goose down jacket",
+      "duck down jacket",
+      "padded jacket",
+      "padding jacket",
+      "puffer",
+      "padded jumper",
+      "padding jumper",
+      "다운패딩",
+      "구스다운 점퍼",
+      "덕다운 점퍼",
+      "구스다운 후드자켓",
+      "구스다운 후드재킷",
+      "다운 후드자켓",
+      "다운 후드재킷",
+      "다운 푸퍼 자켓",
+      "푸퍼 자켓",
+      "푸퍼 재킷",
+      "구스 다운 후드 자켓",
+      "다운 조끼",
+      "인슐레이션 재킷",
+      "인슐레이션 자켓",
+      "insulated jacket",
+      "인슐레이션 점퍼",
+      "padded coat",
+      "insulation jacket",
+      "down parka",
+      "다운 파카",
+      "덕다운 베스트",
+      "경량 다운",
+      "초경량 다운",
+      "경량다운"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 786
+  },
+  {
+    "id": "outerwear.parka",
+    "label": "파카",
+    "aliases": [
+      "파카 점퍼",
+      "파카 재킷",
+      "후드 파카",
+      "후드파카",
+      "hooded parka",
+      "parka",
+      "야상 점퍼",
+      "피시테일 파카",
+      "fishtail parka",
+      "parka jacket",
+      "파카 자켓"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 80
+  },
+  {
+    "id": "outerwear.vest",
+    "label": "베스트",
+    "aliases": [
+      "조끼",
+      "vest",
+      "gilet"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 772
+  },
+  {
+    "id": "outerwear.anorak",
+    "label": "아노락",
+    "aliases": [
+      "아노락 재킷",
+      "아노락 자켓",
+      "아노락 점퍼",
+      "anorak",
+      "anorak jacket"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 272
+  },
+  {
+    "id": "outerwear.windbreaker",
+    "label": "바람막이",
+    "aliases": [
+      "바람막이 자켓",
+      "바람막이 재킷",
+      "윈드브레이커",
+      "windbreaker",
+      "windbreaker jacket",
+      "윈드브레이크 자켓",
+      "윈드 브레이커",
+      "윈드 브레이커 재킷",
+      "wind breaker"
+    ],
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 668
+  },
+  {
+    "id": "outerwear.fleece",
+    "label": "플리스 상의",
+    "aliases": [
+      "플리스 풀오버",
+      "플리스 집업",
+      "플리스 반집업",
+      "플리스 풀 집업",
+      "후리스 집업",
+      "fleece zip-up",
+      "fleece zip up",
+      "fleece pullover",
+      "fleece half-zip",
+      "pullover fleece"
+    ],
+    "scope_note": "아우터 범위 내의 플리스 상의. 소재 설명만 있는 플리스 안감 등은 품목 근거에서 제외한다.",
+    "axis": "item",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 60
+  },
+  {
+    "id": "outerwear.detail.detachable_hood",
+    "label": "탈부착 후드",
+    "aliases": [
+      "어테쳐블 후드",
+      "탈착식 후드",
+      "detachable hood"
+    ],
+    "scope_note": "후드의 탈착 명칭. 체결 방식은 별도 근거로 확인한다.",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 3
+  },
+  {
+    "id": "outerwear.detail.belted",
+    "label": "벨티드",
+    "aliases": [
+      "벨트 디테일",
+      "허리 벨트",
+      "belted"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 75
+  },
+  {
+    "id": "outerwear.detail.quilted",
+    "label": "퀼팅",
+    "aliases": [
+      "퀄팅",
+      "누빔",
+      "quilted",
+      "quilting"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 103
+  },
+  {
+    "id": "outerwear.detail.hood",
+    "label": "후드형",
+    "aliases": [
+      "후디드",
+      "후드 파카",
+      "후드파카",
+      "hooded",
+      "후드 재킷",
+      "후드 자켓",
+      "후드",
+      "후드자켓",
+      "후드재킷",
+      "후드 점퍼",
+      "후드 코트"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 735
+  },
+  {
+    "id": "outerwear.detail.reversible",
+    "label": "리버시블",
+    "aliases": [
+      "양면 착용",
+      "양면 디자인",
+      "reversible",
+      "리버서블",
+      "리버스블"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 107
+  },
+  {
+    "id": "outerwear.detail.handmade",
+    "label": "핸드메이드 표기",
+    "aliases": [
+      "핸드메이드",
+      "handmade",
+      "hand-made"
+    ],
+    "scope_note": "상품에 직접 표시된 제작 명칭. 구체적인 봉제 공정은 별도 근거로 확인한다.",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 66
+  },
+  {
+    "id": "outerwear.detail.packable",
+    "label": "패커블",
+    "aliases": [
+      "팩커블",
+      "packable",
+      "패커블 디자인"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 59
+  },
+  {
+    "id": "outerwear.detail.sherpa_lined",
+    "label": "셰르파 안감",
+    "aliases": [
+      "쉐르파 안감",
+      "sherpa lined",
+      "sherpa-lined"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 0
+  },
+  {
+    "id": "outerwear.detail.pocket",
+    "label": "포켓",
+    "aliases": [
+      "주머니",
+      "pocket"
+    ],
+    "definition": "아우터에 명시된 포켓",
+    "evidence_products": [
+      "musinsa:6018055",
+      "musinsa:5059966"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 158
+  },
+  {
+    "id": "outerwear.detail.shirring",
+    "label": "셔링",
+    "aliases": [
+      "shirring",
+      "shirred"
+    ],
+    "definition": "아우터의 주름 잡힌 셔링 디테일",
+    "evidence_products": [
+      "musinsa:6055909"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 77
+  },
+  {
+    "id": "outerwear.fit.oversized",
+    "label": "오버핏",
+    "aliases": [
+      "오버사이즈",
+      "oversized",
+      "박시핏"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 272,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#오버핏자켓",
+        "group": "outerwear",
+        "items": [
+          "outerwear.anorak",
+          "outerwear.jacket",
+          "outerwear.windbreaker"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "outerwear.fit.regular",
+    "label": "레귤러핏",
+    "aliases": [
+      "레귤러 핏",
+      "regular fit"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 20
+  },
+  {
+    "id": "outerwear.fit.loose",
+    "label": "루즈핏",
+    "aliases": [
+      "루즈 핏",
+      "loose fit"
+    ],
+    "definition": "몸통의 여유를 루즈핏으로 명시",
+    "evidence_products": [
+      "musinsa:5059963"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "fit",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 62
+  },
+  {
+    "id": "outerwear.length.crop",
+    "label": "크롭 기장",
+    "aliases": [
+      "크롭",
+      "크롭트",
+      "cropped"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 303
+  },
+  {
+    "id": "outerwear.length.short",
+    "label": "숏 기장",
+    "aliases": [
+      "짧은 기장",
+      "숏 재킷",
+      "숏패딩",
+      "숏코트",
+      "숏기장",
+      "숏기장 점퍼",
+      "short jacket",
+      "short coat",
+      "숏 코트"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 422
+  },
+  {
+    "id": "outerwear.length.long",
+    "label": "롱 기장",
+    "aliases": [
+      "긴 기장",
+      "롱코트",
+      "롱패딩",
+      "long coat",
+      "long down coat",
+      "롱패딩 점퍼"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 169
+  },
+  {
+    "id": "outerwear.length.half",
+    "label": "하프 기장",
+    "aliases": [
+      "하프 코트",
+      "하프코트",
+      "half coat",
+      "half-length coat"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 139
+  },
+  {
+    "id": "outerwear.length.mid",
+    "label": "미디 기장",
+    "aliases": [
+      "중기장",
+      "미들 기장",
+      "미드 기장",
+      "mid-length",
+      "midi length"
+    ],
+    "allowed_parts": [
+      "torso"
+    ],
+    "axis": "length",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 49
+  },
+  {
+    "id": "outerwear.collar.stand",
+    "label": "스탠드 칼라",
+    "aliases": [
+      "스탠드 카라",
+      "스탠드칼라",
+      "stand collar",
+      "스탠드넥",
+      "스탠드 넥",
+      "stand neck",
+      "stand-neck",
+      "스탠넥"
+    ],
+    "part": "neck",
+    "allowed_parts": [
+      "neck",
+      "lapel"
+    ],
+    "axis": "collar",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 115
+  },
+  {
+    "id": "outerwear.collar.notched",
+    "label": "노치드 라펠",
+    "aliases": [
+      "노치드라펠",
+      "노치 라펠",
+      "notched lapel"
+    ],
+    "part": "lapel",
+    "allowed_parts": [
+      "neck",
+      "lapel"
+    ],
+    "axis": "collar",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 0
+  },
+  {
+    "id": "outerwear.collar.high",
+    "label": "하이넥",
+    "aliases": [
+      "하이 넥",
+      "high neck",
+      "high-neck"
+    ],
+    "allowed_parts": [
+      "neck",
+      "lapel"
+    ],
+    "axis": "collar",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 216
+  },
+  {
+    "id": "outerwear.collar.collarless",
+    "label": "넥리스",
+    "aliases": [
+      "노카라",
+      "노칼라",
+      "collarless",
+      "카라리스"
+    ],
+    "allowed_parts": [
+      "neck",
+      "lapel"
+    ],
+    "axis": "collar",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 36
+  },
+  {
+    "id": "outerwear.collar.round",
+    "label": "라운드넥",
+    "aliases": [
+      "라운드 넥",
+      "round neck"
+    ],
+    "definition": "아우터의 둥근 목선",
+    "evidence_products": [
+      "musinsa:5175747"
+    ],
+    "allowed_parts": [
+      "neck",
+      "lapel"
+    ],
+    "axis": "collar",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 62
+  },
+  {
+    "id": "outerwear.collar.v",
+    "label": "브이넥",
+    "aliases": [
+      "브이 넥",
+      "v-neck"
+    ],
+    "definition": "아우터의 V자 목선",
+    "evidence_products": [
+      "musinsa:5106084"
+    ],
+    "allowed_parts": [
+      "neck",
+      "lapel"
+    ],
+    "axis": "collar",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 54
+  },
+  {
+    "id": "outerwear.closure.single",
+    "label": "싱글 여밈",
+    "aliases": [
+      "싱글 브레스티드",
+      "싱글브레스티드",
+      "싱글라이더",
+      "싱글 라이더",
+      "single breasted",
+      "싱글 코트",
+      "single-breasted",
+      "싱글코트"
+    ],
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 54
+  },
+  {
+    "id": "outerwear.closure.double",
+    "label": "더블 여밈",
+    "aliases": [
+      "더블 브레스티드",
+      "더블브레스티드",
+      "더블라이더",
+      "더블 라이더",
+      "double breasted",
+      "double-breasted",
+      "더블 코트"
+    ],
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 44
+  },
+  {
+    "id": "outerwear.closure.zip",
+    "label": "지퍼 여밈",
+    "aliases": [
+      "집업",
+      "프론트 지퍼",
+      "앞 지퍼",
+      "zip-up",
+      "zip up",
+      "zip front",
+      "프론트 집업"
+    ],
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 375
+  },
+  {
+    "id": "outerwear.closure.toggle",
+    "label": "토글 여밈",
+    "aliases": [
+      "토글 단추",
+      "토글 버튼",
+      "toggle fastening"
+    ],
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 0
+  },
+  {
+    "id": "outerwear.closure.two_way_zip",
+    "label": "양방향 지퍼",
+    "aliases": [
+      "투웨이 지퍼",
+      "2way 지퍼",
+      "2-way zip",
+      "two-way zip",
+      "two way zipper",
+      "더블 지퍼"
+    ],
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 0
+  },
+  {
+    "id": "outerwear.closure.snap",
+    "label": "스냅 여밈",
+    "aliases": [
+      "스냅 버튼 여밈",
+      "snap front",
+      "snap closure"
+    ],
+    "allowed_parts": [
+      "front"
+    ],
+    "axis": "closure",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 1
+  },
+  {
+    "id": "outerwear.form.rider",
+    "label": "라이더",
+    "aliases": [
+      "라이더 재킷",
+      "라이더 자켓",
+      "라이더재킷",
+      "더블라이더",
+      "싱글라이더",
+      "rider jacket"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 13
+  },
+  {
+    "id": "outerwear.form.trench",
+    "label": "트렌치",
+    "aliases": [
+      "트렌치코트",
+      "트렌치 코트",
+      "trench coat"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 116
+  },
+  {
+    "id": "outerwear.form.duffle",
+    "label": "더플",
+    "aliases": [
+      "더플코트",
+      "더플 코트",
+      "duffle coat",
+      "duffel coat"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 21
+  },
+  {
+    "id": "outerwear.form.puffer",
+    "label": "푸퍼",
+    "aliases": [
+      "푸퍼패딩",
+      "푸퍼 패딩",
+      "퍼퍼",
+      "puffer"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 70
+  },
+  {
+    "id": "outerwear.form.jacket",
+    "label": "재킷형",
+    "aliases": [
+      "재킷",
+      "자켓",
+      "쟈켓",
+      "jacket",
+      "후드자켓",
+      "후드재킷"
+    ],
+    "requires_items": [
+      "outerwear.puffer"
+    ],
+    "scope_note": "패딩으로 분류한 상품에 명시된 재킷 형태를 함께 보관한다.",
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 406
+  },
+  {
+    "id": "outerwear.form.vest",
+    "label": "베스트형",
+    "aliases": [
+      "베스트",
+      "조끼",
+      "vest"
+    ],
+    "requires_items": [
+      "outerwear.puffer"
+    ],
+    "scope_note": "패딩 베스트의 형태. 민소매 상의로 재분류하지 않는다.",
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 63
+  },
+  {
+    "id": "outerwear.form.blouson",
+    "label": "블루종",
+    "aliases": [
+      "blouson",
+      "블루종 점퍼"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 411
+  },
+  {
+    "id": "outerwear.form.bomber",
+    "label": "봄버",
+    "aliases": [
+      "봄버 재킷",
+      "봄버 자켓",
+      "봄버 점퍼",
+      "bomber jacket",
+      "bomber",
+      "봄버재킷"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 97
+  },
+  {
+    "id": "outerwear.form.balmacaan",
+    "label": "발마칸",
+    "aliases": [
+      "발마칸 코트",
+      "balmacaan coat",
+      "balmacaan"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 73
+  },
+  {
+    "id": "outerwear.form.mustang",
+    "label": "무스탕",
+    "aliases": [
+      "무스탕 재킷",
+      "무스탕 자켓",
+      "mustang",
+      "시어링 무스탕"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 62
+  },
+  {
+    "id": "outerwear.form.blazer",
+    "label": "블레이저",
+    "aliases": [
+      "blazer",
+      "blazers",
+      "블레이져"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 226
+  },
+  {
+    "id": "outerwear.form.varsity",
+    "label": "바시티",
+    "aliases": [
+      "varsity jacket",
+      "바시티 재킷",
+      "바시티 자켓"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 34
+  },
+  {
+    "id": "outerwear.form.pea",
+    "label": "피코트형",
+    "aliases": [
+      "피코트",
+      "피 코트",
+      "pea coat",
+      "peacoat"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 11
+  },
+  {
+    "id": "outerwear.form.car_coat",
+    "label": "카코트형",
+    "aliases": [
+      "카코트",
+      "카 코트",
+      "car coat"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 22
+  },
+  {
+    "id": "outerwear.form.trucker",
+    "label": "트러커",
+    "aliases": [
+      "트러커 재킷",
+      "트러커 자켓",
+      "trucker jacket"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 305
+  },
+  {
+    "id": "outerwear.form.field",
+    "label": "필드 재킷형",
+    "aliases": [
+      "필드재킷",
+      "필드 자켓",
+      "필드 재킷",
+      "field jacket"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 53
+  },
+  {
+    "id": "outerwear.form.coach",
+    "label": "코치 재킷형",
+    "aliases": [
+      "코치 재킷",
+      "코치 자켓",
+      "coach jacket",
+      "코치 점퍼"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 33
+  },
+  {
+    "id": "outerwear.form.flight",
+    "label": "항공 재킷형",
+    "aliases": [
+      "항공점퍼",
+      "항공 점퍼",
+      "항공 재킷",
+      "항공 자켓",
+      "flight jacket"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 46
+  },
+  {
+    "id": "outerwear.form.fishtail",
+    "label": "피시테일",
+    "aliases": [
+      "피쉬테일",
+      "피시테일 파카",
+      "fishtail parka"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 21
+  },
+  {
+    "id": "outerwear.function.lightweight",
+    "label": "경량",
+    "aliases": [
+      "초경량",
+      "경량패딩",
+      "라이트웨이트",
+      "lightweight"
+    ],
+    "allowed_parts": [],
+    "axis": "function",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 524
+  },
+  {
+    "id": "outerwear.function.midweight",
+    "label": "미드웨이트",
+    "aliases": [
+      "미드 웨이트",
+      "midweight",
+      "mid-weight"
+    ],
+    "scope_note": "상품이 표방한 중량대. g 수치나 충전량은 별도 실측·제원 근거로 확인한다.",
+    "allowed_parts": [],
+    "axis": "function",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 1
+  },
+  {
+    "id": "outerwear.function.waterproof",
+    "label": "방수 표기",
+    "aliases": [
+      "방수",
+      "waterproof",
+      "방수재킷"
+    ],
+    "scope_note": "상품이 직접 표방한 방수. 내수압 등급은 별도 근거를 확인한다.",
+    "allowed_parts": [],
+    "axis": "function",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 59
+  },
+  {
+    "id": "outerwear.function.water_repellent",
+    "label": "발수 표기",
+    "aliases": [
+      "발수",
+      "water-repellent",
+      "water repellent"
+    ],
+    "allowed_parts": [],
+    "axis": "function",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 2
+  },
+  {
+    "id": "outerwear.function.windproof",
+    "label": "방풍 표기",
+    "aliases": [
+      "방풍",
+      "windproof"
+    ],
+    "scope_note": "원문 표현에 근거한 기능. 실제 측정 수치는 포함하지 않는다.",
+    "allowed_parts": [],
+    "axis": "function",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 39
+  },
+  {
+    "id": "outerwear.market_name.shell_padding",
+    "label": "쉘 패딩",
+    "aliases": [
+      "쉘패딩",
+      "셸 패딩",
+      "셸패딩",
+      "shell padding"
+    ],
+    "scope_note": "상품 또는 작성자가 패딩에 붙인 이름만 집계한다. 나일론 쉘이나 쉘 재킷만으로 이 명칭을 만들지 않는다.",
+    "requires_items": [
+      "outerwear.puffer"
+    ],
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 0
+  },
+  {
+    "id": "outerwear.market_name.sheer_shell",
+    "label": "시어쉘",
+    "aliases": [
+      "시어 쉘",
+      "시어셸",
+      "sheer shell"
+    ],
+    "requires_items": [
+      "outerwear.puffer"
+    ],
+    "scope_note": "패딩 상품명에 사용된 시어쉘 계열의 명시 이름만 기록한다. 시어한 투명도나 원단 사양의 근거로 쓰지 않는다.",
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 12
+  },
+  {
+    "id": "outerwear.market_name.light_shell",
+    "label": "라이트 쉘",
+    "aliases": [
+      "라이트쉘",
+      "라이트 셸",
+      "light shell"
+    ],
+    "requires_items": [
+      "outerwear.puffer"
+    ],
+    "scope_note": "패딩 상품명의 라이트 쉘 네이밍. 경량 기능은 경량·초경량·라이트웨이트 등 별도 구절이 있을 때만 추가한다.",
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 1
+  },
+  {
+    "id": "outerwear.market_name.lightweight_padding",
+    "label": "경량 패딩",
+    "aliases": [
+      "경량패딩",
+      "경량 다운",
+      "경량다운",
+      "lightweight down jacket",
+      "lightweight puffer",
+      "초경량 다운"
+    ],
+    "requires_items": [
+      "outerwear.puffer"
+    ],
+    "scope_note": "패딩의 시장 명칭. 다른 단어로 떨어진 경량과 패딩을 하나의 인용 구절로 만들지 않는다.",
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 131
+  },
+  {
+    "id": "outerwear.market_name.lightweight_jacket",
+    "label": "경량 재킷",
+    "aliases": [
+      "경량 자켓",
+      "경량재킷",
+      "경량자켓",
+      "lightweight jacket"
+    ],
+    "requires_items": [
+      "outerwear.jacket",
+      "outerwear.puffer"
+    ],
+    "scope_note": "경량 재킷이라는 명시적 시장 명칭. 영문 light 단독으로 판단하지 않는다.",
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 61
+  },
+  {
+    "id": "outerwear.market_name.fur_jacket",
+    "label": "퍼 재킷",
+    "aliases": [
+      "퍼자켓",
+      "퍼 자켓",
+      "퍼재킷",
+      "fur jacket",
+      "fur-jacket",
+      "fur half jacket"
+    ],
+    "scope_note": "유통 명칭으로 붙인다. 천연 모피 여부·동물 종·실제 원사를 인정하지 않는다.",
+    "requires_items": [
+      "outerwear.jacket"
+    ],
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 71
+  },
+  {
+    "id": "outerwear.market_name.fur_coat",
+    "label": "퍼 코트",
+    "aliases": [
+      "퍼코트",
+      "fur coat",
+      "fur-coat",
+      "half fur coat",
+      "half fur-coat",
+      "fur half coat"
+    ],
+    "scope_note": "상품에서 명명한 코트 계열. 털의 소재 조성은 별도 근거로 확인한다.",
+    "requires_items": [
+      "outerwear.coat"
+    ],
+    "allowed_parts": [],
+    "axis": "market_name",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 22
+  },
+  {
+    "id": "outerwear.fill_type.goose_down",
+    "label": "구스다운",
+    "aliases": [
+      "구스 다운",
+      "거위 솜털",
+      "goose down",
+      "goose-down"
+    ],
+    "layer": "fill",
+    "scope_note": "명시적으로 거위 솜털 또는 구스다운이라고 한 경우. 거위털은 솜털·깃털 여부가 불분명하다. 충전량과 비율은 별도 근거가 필요하다.",
+    "allowed_parts": [],
+    "axis": "fill_type",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 111
+  },
+  {
+    "id": "outerwear.fill_type.duck_down",
+    "label": "덕다운",
+    "aliases": [
+      "덕 다운",
+      "오리 솜털",
+      "duck down",
+      "duck-down"
+    ],
+    "layer": "fill",
+    "scope_note": "명시적으로 오리 솜털 또는 덕다운이라고 한 경우. 오리털만으로 솜털과 깃털을 구분할 수 없다.",
+    "allowed_parts": [],
+    "axis": "fill_type",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 63
+  },
+  {
+    "id": "outerwear.fill_type.primaloft",
+    "label": "프리마로프트",
+    "aliases": [
+      "프리마로프트 충전재",
+      "primaloft",
+      "prima loft"
+    ],
+    "scope_note": "상품에 적힌 충전재의 제품군명. 혼용률과 보온 수치를 추론하지 않는다.",
+    "layer": "fill",
+    "allowed_parts": [],
+    "axis": "fill_type",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 21
+  },
+  {
+    "id": "outerwear.fill_type.thinsulate",
+    "label": "신슐레이트",
+    "aliases": [
+      "신슐레이트 충전재",
+      "thinsulate"
+    ],
+    "layer": "fill",
+    "allowed_parts": [],
+    "axis": "fill_type",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 6
+  },
+  {
+    "id": "outerwear.intended_layer.midlayer",
+    "label": "미드레이어",
+    "aliases": [
+      "미드 레이어",
+      "midlayer",
+      "mid layer",
+      "mid-layer"
+    ],
+    "scope_note": "상품 이름이나 설명에 명시된 레이어링 용도다.",
+    "allowed_parts": [],
+    "axis": "intended_layer",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 4
+  },
+  {
+    "id": "outerwear.sleeve.short",
+    "label": "반팔",
+    "aliases": [
+      "반소매",
+      "short sleeve"
+    ],
+    "definition": "아우터에서 직접 명시된 짧은 소매",
+    "evidence_products": [
+      "musinsa:5079906"
+    ],
+    "allowed_parts": [],
+    "axis": "sleeve",
+    "groups": [
+      "outerwear"
+    ],
+    "products": 230
+  },
+  {
+    "id": "trousers.jeans",
+    "label": "청바지",
+    "aliases": [
+      "데님 팬츠",
+      "진 팬츠",
+      "jeans",
+      "데님 바지",
+      "데님바지",
+      "denim pants",
+      "denim trousers",
+      "데님팬츠",
+      "데님 진",
+      "denim jeans",
+      "청바지 팬츠",
+      "jean pants",
+      "denim pant",
+      "denim jean"
+    ],
+    "axis": "item",
+    "groups": [
+      "trousers"
+    ],
+    "products": 3056
+  },
+  {
+    "id": "trousers.slacks",
+    "label": "슬랙스",
+    "aliases": [
+      "slacks",
+      "슬랙스 팬츠",
+      "슬랙스 바지",
+      "slacks pants",
+      "slacks trousers"
+    ],
+    "axis": "item",
+    "groups": [
+      "trousers"
+    ],
+    "products": 895
+  },
+  {
+    "id": "trousers.trousers",
+    "label": "바지",
+    "aliases": [
+      "팬츠",
+      "트라우저",
+      "pants",
+      "트라우저스",
+      "trousers",
+      "치노 팬츠",
+      "카고 팬츠",
+      "카고 바지",
+      "코튼 팬츠",
+      "조거 팬츠",
+      "parachute pants",
+      "track pants",
+      "cargo pants",
+      "chino pants",
+      "조거팬츠",
+      "카고팬츠",
+      "치노팬츠",
+      "골프팬츠",
+      "골프 팬츠",
+      "긴바지",
+      "워크팬츠",
+      "워크 팬츠",
+      "트랙팬츠",
+      "트랙 팬츠",
+      "겹바지",
+      "카프리 팬츠",
+      "퍼티그 팬츠",
+      "카펜터 팬츠",
+      "플리스팬츠",
+      "트라우져",
+      "pant"
+    ],
+    "axis": "item",
+    "groups": [
+      "trousers"
+    ],
+    "products": 7281
+  },
+  {
+    "id": "trousers.sweatpants",
+    "label": "스웨트팬츠",
+    "aliases": [
+      "스웨트 팬츠",
+      "스웻팬츠",
+      "스웻 팬츠",
+      "sweatpants",
+      "sweat pants",
+      "스웻판츠",
+      "sweat pant",
+      "트레이닝바지",
+      "트레이닝 팬츠",
+      "스웨트 바지",
+      "트레이닝 팬츠 바지",
+      "스웻팬츠 바지",
+      "조거 스웨트팬츠",
+      "조거 스웻팬츠",
+      "training pants"
+    ],
+    "axis": "item",
+    "groups": [
+      "trousers"
+    ],
+    "products": 991
+  },
+  {
+    "id": "trousers.shorts",
+    "label": "반바지",
+    "aliases": [
+      "쇼츠",
+      "숏팬츠",
+      "숏 팬츠",
+      "숏츠",
+      "shorts",
+      "버뮤다 쇼츠",
+      "bermuda shorts",
+      "sweatshorts",
+      "데님 쇼츠",
+      "short pants",
+      "하프 팬츠",
+      "5부 팬츠"
+    ],
+    "axis": "item",
+    "groups": [
+      "trousers"
+    ],
+    "products": 7990
+  },
+  {
+    "id": "trousers.detail.side_pintuck",
+    "label": "사이드 핀턱",
+    "aliases": [
+      "옆선 핀턱",
+      "side pintuck"
+    ],
+    "scope_note": "옆쪽 핀턱을 가리키는 디테일. 명시적 수량이 있을 때만 별도로 턱 수를 기록한다.",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 33
+  },
+  {
+    "id": "trousers.detail.double_knee",
+    "label": "더블니",
+    "aliases": [
+      "더블 니",
+      "double knee",
+      "double-knee"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 120
+  },
+  {
+    "id": "trousers.detail.pintuck",
+    "label": "핀턱",
+    "aliases": [
+      "핀턱 디테일",
+      "pintuck",
+      "pin tuck"
+    ],
+    "scope_note": "주름 디테일만 지시하며 앞주름의 수로 세지 않는다.",
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 389
+  },
+  {
+    "id": "trousers.detail.belted",
+    "label": "벨티드",
+    "aliases": [
+      "벨트 부착 팬츠",
+      "벨티드 팬츠",
+      "belted trousers",
+      "belted pants"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 95
+  },
+  {
+    "id": "trousers.detail.cutoff",
+    "label": "컷오프",
+    "aliases": [
+      "컷 오프",
+      "cut-off hem",
+      "cutoff hem"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 25
+  },
+  {
+    "id": "trousers.detail.back_pocket",
+    "label": "뒤 포켓",
+    "aliases": [
+      "백포켓",
+      "뒷주머니",
+      "back pocket"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 24
+  },
+  {
+    "id": "trousers.detail.pocket",
+    "label": "포켓",
+    "aliases": [
+      "pocket",
+      "주머니"
+    ],
+    "definition": "위치가 특정되지 않은 바지 주머니",
+    "evidence_products": [
+      "musinsa:5093170",
+      "musinsa:5148495"
+    ],
+    "allowed_parts": [],
+    "axis": "detail",
+    "groups": [
+      "trousers"
+    ],
+    "products": 582
+  },
+  {
+    "id": "trousers.fit.wide",
+    "label": "와이드핏",
+    "aliases": [
+      "와이드 핏",
+      "와이드",
+      "통 넓은",
+      "wide leg",
+      "wide pants",
+      "wide trousers",
+      "wide jeans",
+      "wide fit",
+      "wide straight",
+      "extra wide",
+      "wide sweatpants",
+      "wide tuck pants",
+      "wide denim",
+      "wide training pants",
+      "wide-fit"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 4100,
+    "compound_hashtag_rules": [
+      {
+        "tag": "#와이드팬츠",
+        "group": "trousers",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "trousers.fit.slim",
+    "label": "슬림핏",
+    "aliases": [
+      "슬림 핏",
+      "slim fit",
+      "slim-fit",
+      "slim pants",
+      "슬림 테이퍼드핏"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 125
+  },
+  {
+    "id": "trousers.fit.semi_wide",
+    "label": "세미와이드",
+    "aliases": [
+      "세미 와이드",
+      "semi-wide",
+      "semi wide",
+      "세미와이드핏",
+      "세미 와이드 핏"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 341
+  },
+  {
+    "id": "trousers.fit.baggy",
+    "label": "배기",
+    "aliases": [
+      "배기핏",
+      "배기 핏",
+      "baggy fit",
+      "baggy pants",
+      "baggy jeans"
+    ],
+    "scope_note": "명시된 배기핏. 밑위 길이·허리둘레는 별도 근거로 확인한다.",
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 121
+  },
+  {
+    "id": "trousers.fit.loose",
+    "label": "루즈핏",
+    "aliases": [
+      "루즈 핏",
+      "loose fit",
+      "loose-fit"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 168
+  },
+  {
+    "id": "trousers.fit.relaxed",
+    "label": "릴랙스핏",
+    "aliases": [
+      "릴렉스핏",
+      "릴렉스 핏",
+      "릴랙스 핏",
+      "relaxed fit",
+      "relaxed-fit",
+      "relax pants"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 70
+  },
+  {
+    "id": "trousers.fit.regular",
+    "label": "레귤러핏",
+    "aliases": [
+      "레귤러 핏",
+      "regular fit",
+      "regular-fit",
+      "레귤러 팬츠"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "fit",
+    "groups": [
+      "trousers"
+    ],
+    "products": 78
+  },
+  {
+    "id": "trousers.leg_shape.tapered",
+    "label": "테이퍼드",
+    "aliases": [
+      "테이퍼드핏",
+      "밑단으로 갈수록 좁아지는",
+      "tapered"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "leg_shape",
+    "groups": [
+      "trousers"
+    ],
+    "products": 251
+  },
+  {
+    "id": "trousers.leg_shape.straight",
+    "label": "스트레이트",
+    "aliases": [
+      "스트레이트핏",
+      "일자핏",
+      "straight leg",
+      "straight fit",
+      "straight denim",
+      "straight pants",
+      "straight jeans",
+      "일자 팬츠",
+      "wide straight",
+      "straight-leg",
+      "straight-leg pants"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "leg_shape",
+    "groups": [
+      "trousers"
+    ],
+    "products": 659
+  },
+  {
+    "id": "trousers.leg_shape.curved",
+    "label": "커브드",
+    "aliases": [
+      "커브드핏",
+      "커브드 핏",
+      "curved leg",
+      "curved pants",
+      "curved denim",
+      "curved jeans",
+      "커브"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "leg_shape",
+    "groups": [
+      "trousers"
+    ],
+    "products": 332
+  },
+  {
+    "id": "trousers.leg_shape.balloon",
+    "label": "벌룬",
+    "aliases": [
+      "벌룬핏",
+      "벌룬 핏",
+      "balloon leg"
+    ],
+    "scope_note": "상품명이 명시한 다리 윤곽. 커브드와 함께 명명하면 각 형태 표현을 보존한다.",
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "leg_shape",
+    "groups": [
+      "trousers"
+    ],
+    "products": 339
+  },
+  {
+    "id": "trousers.leg_shape.bootcut",
+    "label": "부츠컷",
+    "aliases": [
+      "부츠 컷",
+      "bootcut",
+      "boot cut",
+      "boot-cut",
+      "boots cut",
+      "boots-cut",
+      "boots cut pants",
+      "boots cut jeans"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "leg_shape",
+    "groups": [
+      "trousers"
+    ],
+    "products": 530
+  },
+  {
+    "id": "trousers.leg_shape.flared",
+    "label": "플레어",
+    "aliases": [
+      "플레어 팬츠",
+      "플레어 핏",
+      "flared",
+      "flare leg",
+      "플레어드"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "leg_shape",
+    "groups": [
+      "trousers"
+    ],
+    "products": 219
+  },
+  {
+    "id": "trousers.rise.high",
+    "label": "하이라이즈",
+    "aliases": [
+      "하이 라이즈",
+      "하이웨이스트",
+      "high rise"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "rise",
+    "groups": [
+      "trousers"
+    ],
+    "products": 64
+  },
+  {
+    "id": "trousers.rise.low",
+    "label": "로우라이즈",
+    "aliases": [
+      "로우 라이즈",
+      "low rise"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "rise",
+    "groups": [
+      "trousers"
+    ],
+    "products": 44
+  },
+  {
+    "id": "trousers.length.ankle",
+    "label": "발목 기장",
+    "aliases": [
+      "앵클 기장",
+      "ankle length",
+      "ankle pants",
+      "ankle slacks"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "length",
+    "groups": [
+      "trousers"
+    ],
+    "products": 0
+  },
+  {
+    "id": "trousers.length.full",
+    "label": "풀렝스",
+    "aliases": [
+      "풀 렝스",
+      "풀기장",
+      "full length"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "length",
+    "groups": [
+      "trousers"
+    ],
+    "products": 1
+  },
+  {
+    "id": "trousers.length.bermuda",
+    "label": "버뮤다 기장",
+    "aliases": [
+      "버뮤다 쇼츠",
+      "bermuda shorts",
+      "bermuda pants",
+      "버뮤다"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "length",
+    "groups": [
+      "trousers"
+    ],
+    "products": 2137
+  },
+  {
+    "id": "trousers.length.capri",
+    "label": "카프리 기장",
+    "aliases": [
+      "카프리 팬츠",
+      "capri pants",
+      "capri trousers",
+      "카프리"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "length",
+    "groups": [
+      "trousers"
+    ],
+    "products": 82
+  },
+  {
+    "id": "trousers.length.cropped",
+    "label": "크롭 기장",
+    "aliases": [
+      "크롭 팬츠",
+      "cropped pants",
+      "cropped jeans",
+      "cropped trousers"
+    ],
+    "allowed_parts": [
+      "leg"
+    ],
+    "axis": "length",
+    "groups": [
+      "trousers"
+    ],
+    "products": 43
+  },
+  {
+    "id": "trousers.tuck.one",
+    "label": "원턱",
+    "aliases": [
+      "원 턱",
+      "원턱 팬츠",
+      "one tuck",
+      "one pleat"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "tuck",
+    "groups": [
+      "trousers"
+    ],
+    "products": 503
+  },
+  {
+    "id": "trousers.tuck.two",
+    "label": "투턱",
+    "aliases": [
+      "투 턱",
+      "투턱 팬츠",
+      "two tuck",
+      "two pleats"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "tuck",
+    "groups": [
+      "trousers"
+    ],
+    "products": 306
+  },
+  {
+    "id": "trousers.waistband.elastic",
+    "label": "허리 밴딩",
+    "aliases": [
+      "허리밴드",
+      "밴딩 허리",
+      "밴딩 팬츠",
+      "밴딩팬츠",
+      "elastic waist",
+      "elasticated waistband",
+      "허리밴딩",
+      "히든 밴딩",
+      "허리 밴드",
+      "허리 전체 밴딩",
+      "밴딩 카고",
+      "밴딩 스트링",
+      "밴딩 하프 팬츠",
+      "인밴딩",
+      "밴딩 와이드 트레이닝팬츠"
+    ],
+    "scope_note": "바지명에 직접 명명된 허리 밴딩. 다른 부위 밴딩은 해당하지 않는다.",
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "waistband",
+    "groups": [
+      "trousers"
+    ],
+    "products": 1717
+  },
+  {
+    "id": "trousers.waistband.back_elastic",
+    "label": "허리 뒷밴딩",
+    "aliases": [
+      "뒷밴딩",
+      "후면 밴딩",
+      "back elastic waistband"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "waistband",
+    "groups": [
+      "trousers"
+    ],
+    "products": 52
+  },
+  {
+    "id": "trousers.waistband.half_elastic",
+    "label": "허리 반밴딩",
+    "aliases": [
+      "반밴딩 팬츠",
+      "반밴딩 슬랙스"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "waistband",
+    "groups": [
+      "trousers"
+    ],
+    "products": 1
+  },
+  {
+    "id": "trousers.waistband.drawstring",
+    "label": "허리 스트링",
+    "aliases": [
+      "허리스트링",
+      "허리 조임끈",
+      "drawstring waist",
+      "drawcord waist",
+      "waist drawstring"
+    ],
+    "allowed_parts": [
+      "waist"
+    ],
+    "axis": "waistband",
+    "groups": [
+      "trousers"
+    ],
+    "products": 3
+  },
+  {
+    "id": "trousers.form.cargo",
+    "label": "카고형",
+    "aliases": [
+      "카고 팬츠",
+      "카고 바지",
+      "카고팬츠",
+      "cargo pants",
+      "cargo trousers",
+      "카고",
+      "cargo shorts",
+      "cargo bermuda",
+      "cargo shorts"
+    ],
+    "scope_note": "카고 형태로 명명된 바지. 포켓 수와 부위는 확인하지 않는다.",
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 1580
+  },
+  {
+    "id": "trousers.form.jogger",
+    "label": "조거형",
+    "aliases": [
+      "조거 팬츠",
+      "조거팬츠",
+      "조거 바지",
+      "jogger pants",
+      "joggers",
+      "jogger sweatpants"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 537
+  },
+  {
+    "id": "trousers.form.chino",
+    "label": "치노형",
+    "aliases": [
+      "치노 팬츠",
+      "치노팬츠",
+      "치노 바지",
+      "chino pants",
+      "chinos"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 417
+  },
+  {
+    "id": "trousers.form.fatigue",
+    "label": "퍼티그형",
+    "aliases": [
+      "퍼티그 팬츠",
+      "fatigue pants",
+      "fatigue trousers"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 38
+  },
+  {
+    "id": "trousers.form.carpenter",
+    "label": "카펜터형",
+    "aliases": [
+      "카펜터 팬츠",
+      "카펜터 진",
+      "carpenter pants",
+      "carpenter jeans"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 56
+  },
+  {
+    "id": "trousers.form.parachute",
+    "label": "파라슈트형",
+    "aliases": [
+      "파라슈트 팬츠",
+      "parachute pants"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 95
+  },
+  {
+    "id": "trousers.form.track",
+    "label": "트랙 팬츠형",
+    "aliases": [
+      "트랙 팬츠",
+      "트랙팬츠",
+      "track pants"
+    ],
+    "allowed_parts": [],
+    "axis": "form",
+    "groups": [
+      "trousers"
+    ],
+    "products": 318
+  }
+]

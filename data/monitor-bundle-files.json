@@ -1,0 +1,126 @@
+{
+  "runtime": [
+    {
+      "path": "data/signals.sqlite",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/analyses.sqlite3",
+      "legacyShared": false
+    },
+    {
+      "path": "build/local-demo/catalog.sqlite",
+      "legacyShared": true
+    },
+    {
+      "path": "fashion_mvp/collection_export/products.jsonl.gz",
+      "legacyShared": true
+    },
+    {
+      "path": "build/frontend_data.js",
+      "legacyShared": false
+    }
+  ],
+  "archive": [
+    {
+      "path": "private/monitor/allure-style-20261208T154218084354/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/allure-style-20261208T154319067045/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/allure-style-20261208T154449664741/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/dcinside-mf-20261207/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/dcinside-mf-20261208T153911843080/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/dcinside-mf-20261208T153922657533/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/dcinside-mf-issue-20261208T154600534234/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/dcinside-mf-issue-20261209T020854433512/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/eomisae-pot-20261208T154040764887/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/fashion-editorials-20261207/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/reviewed-reactions.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/theqoo-fashion-20261207/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/theqoo-fashion-20261208T153911835924/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/monitor/theqoo-fashion-20261208T153941912310/capture.json",
+      "legacyShared": false
+    },
+    {
+      "path": "private/discovery/published-panel.json",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/active_corpus.json",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/december_20261208_v2/manifest.json",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/december_20261208_v2/records.sqlite3",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/december_20261208_v2/source_registry.json",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/model_readings.sqlite3",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/theme_corpus_150k/manifest.json",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/theme_corpus_150k/records.sqlite3",
+      "legacyShared": true
+    },
+    {
+      "path": "private/term_discovery_review/registry.json",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/theme_corpus_150k/records.jsonl",
+      "legacyShared": true
+    },
+    {
+      "path": "private/local_demo/december_20261208_v2/records.jsonl",
+      "legacyShared": true
+    }
+  ]
+}

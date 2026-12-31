@@ -1,0 +1,571 @@
+{
+  "id": "trousers",
+  "label": "바지",
+  "version": "0.6.0",
+  "imports": "../ontology.json",
+  "items": [
+    {
+      "id": "trousers.jeans",
+      "label": "청바지",
+      "aliases": [
+        "데님 팬츠",
+        "진 팬츠",
+        "jeans",
+        "데님 바지",
+        "데님바지",
+        "denim pants",
+        "denim trousers",
+        "데님팬츠",
+        "데님 진",
+        "denim jeans",
+        "청바지 팬츠",
+        "jean pants",
+        "denim pant",
+        "denim jean"
+      ]
+    },
+    {
+      "id": "trousers.slacks",
+      "label": "슬랙스",
+      "aliases": [
+        "slacks",
+        "슬랙스 팬츠",
+        "슬랙스 바지",
+        "slacks pants",
+        "slacks trousers"
+      ]
+    },
+    {
+      "id": "trousers.trousers",
+      "label": "바지",
+      "aliases": [
+        "팬츠",
+        "트라우저",
+        "pants",
+        "트라우저스",
+        "trousers",
+        "치노 팬츠",
+        "카고 팬츠",
+        "카고 바지",
+        "코튼 팬츠",
+        "조거 팬츠",
+        "parachute pants",
+        "track pants",
+        "cargo pants",
+        "chino pants",
+        "조거팬츠",
+        "카고팬츠",
+        "치노팬츠",
+        "골프팬츠",
+        "골프 팬츠",
+        "긴바지",
+        "워크팬츠",
+        "워크 팬츠",
+        "트랙팬츠",
+        "트랙 팬츠",
+        "겹바지",
+        "카프리 팬츠",
+        "퍼티그 팬츠",
+        "카펜터 팬츠",
+        "플리스팬츠",
+        "트라우져",
+        "pant"
+      ]
+    },
+    {
+      "id": "trousers.sweatpants",
+      "label": "스웨트팬츠",
+      "aliases": [
+        "스웨트 팬츠",
+        "스웻팬츠",
+        "스웻 팬츠",
+        "sweatpants",
+        "sweat pants",
+        "스웻판츠",
+        "sweat pant",
+        "트레이닝바지",
+        "트레이닝 팬츠",
+        "스웨트 바지",
+        "트레이닝 팬츠 바지",
+        "스웻팬츠 바지",
+        "조거 스웨트팬츠",
+        "조거 스웻팬츠",
+        "training pants"
+      ]
+    },
+    {
+      "id": "trousers.shorts",
+      "label": "반바지",
+      "aliases": [
+        "쇼츠",
+        "숏팬츠",
+        "숏 팬츠",
+        "숏츠",
+        "shorts",
+        "버뮤다 쇼츠",
+        "bermuda shorts",
+        "sweatshorts",
+        "데님 쇼츠",
+        "short pants"
+      ]
+    }
+  ],
+  "axes": {
+    "fit": [
+      {
+        "id": "trousers.fit.wide",
+        "label": "와이드핏",
+        "aliases": [
+          "와이드 핏",
+          "와이드",
+          "통 넓은",
+          "wide leg",
+          "wide pants",
+          "wide trousers",
+          "wide jeans",
+          "wide fit",
+          "wide straight",
+          "extra wide",
+          "wide sweatpants",
+          "wide tuck pants",
+          "wide denim",
+          "wide training pants",
+          "wide-fit"
+        ]
+      },
+      {
+        "id": "trousers.fit.slim",
+        "label": "슬림핏",
+        "aliases": [
+          "슬림 핏",
+          "slim fit",
+          "slim-fit",
+          "slim pants"
+        ]
+      },
+      {
+        "id": "trousers.fit.semi_wide",
+        "label": "세미와이드",
+        "aliases": [
+          "세미 와이드",
+          "semi-wide",
+          "semi wide",
+          "세미와이드핏",
+          "세미 와이드 핏"
+        ]
+      },
+      {
+        "id": "trousers.fit.baggy",
+        "label": "배기",
+        "aliases": [
+          "배기핏",
+          "배기 핏",
+          "baggy fit",
+          "baggy pants",
+          "baggy jeans"
+        ],
+        "scope_note": "명시된 배기핏. 밑위 길이·허리둘레는 별도 근거로 확인한다."
+      },
+      {
+        "id": "trousers.fit.loose",
+        "label": "루즈핏",
+        "aliases": [
+          "루즈 핏",
+          "loose fit",
+          "loose-fit"
+        ]
+      },
+      {
+        "id": "trousers.fit.relaxed",
+        "label": "릴랙스핏",
+        "aliases": [
+          "릴렉스핏",
+          "릴렉스 핏",
+          "릴랙스 핏",
+          "relaxed fit",
+          "relaxed-fit",
+          "relax pants"
+        ]
+      },
+      {
+        "id": "trousers.fit.regular",
+        "label": "레귤러핏",
+        "aliases": [
+          "레귤러 핏",
+          "regular fit",
+          "regular-fit"
+        ]
+      }
+    ],
+    "leg_shape": [
+      {
+        "id": "trousers.leg_shape.tapered",
+        "label": "테이퍼드",
+        "aliases": [
+          "테이퍼드핏",
+          "밑단으로 갈수록 좁아지는",
+          "tapered"
+        ]
+      },
+      {
+        "id": "trousers.leg_shape.straight",
+        "label": "스트레이트",
+        "aliases": [
+          "스트레이트핏",
+          "일자핏",
+          "straight leg",
+          "straight fit",
+          "straight denim",
+          "straight pants",
+          "straight jeans",
+          "일자 팬츠",
+          "wide straight",
+          "straight-leg",
+          "straight-leg pants"
+        ]
+      },
+      {
+        "id": "trousers.leg_shape.curved",
+        "label": "커브드",
+        "aliases": [
+          "커브드핏",
+          "커브드 핏",
+          "curved leg",
+          "curved pants",
+          "curved denim",
+          "curved jeans"
+        ]
+      },
+      {
+        "id": "trousers.leg_shape.balloon",
+        "label": "벌룬",
+        "aliases": [
+          "벌룬핏",
+          "벌룬 핏",
+          "balloon leg"
+        ],
+        "scope_note": "상품명이 명시한 다리 윤곽. 커브드와 함께 명명하면 각 형태 표현을 보존한다."
+      },
+      {
+        "id": "trousers.leg_shape.bootcut",
+        "label": "부츠컷",
+        "aliases": [
+          "부츠 컷",
+          "bootcut",
+          "boot cut",
+          "boot-cut",
+          "boots cut",
+          "boots-cut",
+          "boots cut pants",
+          "boots cut jeans"
+        ]
+      },
+      {
+        "id": "trousers.leg_shape.flared",
+        "label": "플레어",
+        "aliases": [
+          "플레어 팬츠",
+          "플레어 핏",
+          "flared",
+          "flare leg"
+        ]
+      }
+    ],
+    "rise": [
+      {
+        "id": "trousers.rise.high",
+        "label": "하이라이즈",
+        "aliases": [
+          "하이 라이즈",
+          "하이웨이스트",
+          "high rise"
+        ]
+      },
+      {
+        "id": "trousers.rise.low",
+        "label": "로우라이즈",
+        "aliases": [
+          "로우 라이즈",
+          "low rise"
+        ]
+      }
+    ],
+    "length": [
+      {
+        "id": "trousers.length.ankle",
+        "label": "발목 기장",
+        "aliases": [
+          "앵클 기장",
+          "ankle length",
+          "ankle pants",
+          "ankle slacks"
+        ]
+      },
+      {
+        "id": "trousers.length.full",
+        "label": "풀렝스",
+        "aliases": [
+          "풀 렝스",
+          "풀기장",
+          "full length"
+        ]
+      },
+      {
+        "id": "trousers.length.bermuda",
+        "label": "버뮤다 기장",
+        "aliases": [
+          "버뮤다 쇼츠",
+          "bermuda shorts",
+          "bermuda pants"
+        ]
+      },
+      {
+        "id": "trousers.length.capri",
+        "label": "카프리 기장",
+        "aliases": [
+          "카프리 팬츠",
+          "capri pants",
+          "capri trousers",
+          "카프리"
+        ]
+      },
+      {
+        "id": "trousers.length.cropped",
+        "label": "크롭 기장",
+        "aliases": [
+          "크롭 팬츠",
+          "cropped pants",
+          "cropped jeans",
+          "cropped trousers"
+        ]
+      }
+    ],
+    "tuck": [
+      {
+        "id": "trousers.tuck.one",
+        "label": "원턱",
+        "aliases": [
+          "원 턱",
+          "원턱 팬츠",
+          "one tuck",
+          "one pleat"
+        ]
+      },
+      {
+        "id": "trousers.tuck.two",
+        "label": "투턱",
+        "aliases": [
+          "투 턱",
+          "투턱 팬츠",
+          "two tuck",
+          "two pleats"
+        ]
+      }
+    ],
+    "detail": [
+      {
+        "id": "trousers.detail.side_pintuck",
+        "label": "사이드 핀턱",
+        "aliases": [
+          "옆선 핀턱",
+          "side pintuck"
+        ],
+        "scope_note": "옆쪽 핀턱을 가리키는 디테일. 명시적 수량이 있을 때만 별도로 턱 수를 기록한다."
+      },
+      {
+        "id": "trousers.detail.double_knee",
+        "label": "더블니",
+        "aliases": [
+          "더블 니",
+          "double knee",
+          "double-knee"
+        ]
+      },
+      {
+        "id": "trousers.detail.pintuck",
+        "label": "핀턱",
+        "aliases": [
+          "핀턱 디테일",
+          "pintuck",
+          "pin tuck"
+        ],
+        "scope_note": "주름 디테일만 지시하며 앞주름의 수로 세지 않는다."
+      },
+      {
+        "id": "trousers.detail.belted",
+        "label": "벨티드",
+        "aliases": [
+          "벨트 부착 팬츠",
+          "벨티드 팬츠",
+          "belted trousers",
+          "belted pants"
+        ]
+      },
+      {
+        "id": "trousers.detail.cutoff",
+        "label": "컷오프",
+        "aliases": [
+          "컷 오프",
+          "cut-off hem",
+          "cutoff hem"
+        ]
+      },
+      {
+        "id": "trousers.detail.back_pocket",
+        "label": "뒤 포켓",
+        "aliases": [
+          "백포켓",
+          "뒷주머니",
+          "back pocket"
+        ]
+      }
+    ],
+    "waistband": [
+      {
+        "id": "trousers.waistband.elastic",
+        "label": "허리 밴딩",
+        "aliases": [
+          "허리밴드",
+          "밴딩 허리",
+          "밴딩 팬츠",
+          "밴딩팬츠",
+          "elastic waist",
+          "elasticated waistband",
+          "허리밴딩",
+          "히든 밴딩",
+          "허리 밴드",
+          "허리 전체 밴딩"
+        ],
+        "scope_note": "바지명에 직접 명명된 허리 밴딩. 다른 부위 밴딩은 해당하지 않는다."
+      },
+      {
+        "id": "trousers.waistband.back_elastic",
+        "label": "허리 뒷밴딩",
+        "aliases": [
+          "뒷밴딩",
+          "후면 밴딩",
+          "back elastic waistband"
+        ]
+      },
+      {
+        "id": "trousers.waistband.half_elastic",
+        "label": "허리 반밴딩",
+        "aliases": [
+          "반밴딩 팬츠",
+          "반밴딩 슬랙스"
+        ]
+      },
+      {
+        "id": "trousers.waistband.drawstring",
+        "label": "허리 스트링",
+        "aliases": [
+          "허리스트링",
+          "허리 조임끈",
+          "drawstring waist",
+          "drawcord waist",
+          "waist drawstring"
+        ]
+      }
+    ],
+    "form": [
+      {
+        "id": "trousers.form.cargo",
+        "label": "카고형",
+        "aliases": [
+          "카고 팬츠",
+          "카고 바지",
+          "카고팬츠",
+          "cargo pants",
+          "cargo trousers",
+          "카고",
+          "cargo shorts"
+        ],
+        "scope_note": "카고 형태로 명명된 바지. 포켓 수와 부위는 확인하지 않는다."
+      },
+      {
+        "id": "trousers.form.jogger",
+        "label": "조거형",
+        "aliases": [
+          "조거 팬츠",
+          "조거팬츠",
+          "조거 바지",
+          "jogger pants",
+          "joggers",
+          "jogger sweatpants"
+        ]
+      },
+      {
+        "id": "trousers.form.chino",
+        "label": "치노형",
+        "aliases": [
+          "치노 팬츠",
+          "치노팬츠",
+          "치노 바지",
+          "chino pants",
+          "chinos"
+        ]
+      },
+      {
+        "id": "trousers.form.fatigue",
+        "label": "퍼티그형",
+        "aliases": [
+          "퍼티그 팬츠",
+          "fatigue pants",
+          "fatigue trousers"
+        ]
+      },
+      {
+        "id": "trousers.form.carpenter",
+        "label": "카펜터형",
+        "aliases": [
+          "카펜터 팬츠",
+          "카펜터 진",
+          "carpenter pants",
+          "carpenter jeans"
+        ]
+      },
+      {
+        "id": "trousers.form.parachute",
+        "label": "파라슈트형",
+        "aliases": [
+          "파라슈트 팬츠",
+          "parachute pants"
+        ]
+      },
+      {
+        "id": "trousers.form.track",
+        "label": "트랙 팬츠형",
+        "aliases": [
+          "트랙 팬츠",
+          "트랙팬츠",
+          "track pants"
+        ]
+      }
+    ]
+  },
+  "scope_notes": [
+    "핏은 다리통의 여유, 레그 셰이프는 다리의 폭이 아래로 변하는 방식이다. 와이드와 스트레이트는 함께 나타날 수 있다.",
+    "허리 위치와 바지 전체 길이를 구분한다. 청바지 앞의 와이드를 재킷에 적용하지 않는다.",
+    "일반 품목 바지는 세부 품목이 드러나지 않을 때 사용한다. 청바지 한 벌을 일반 바지로도 중복 집계하지 않는다."
+  ],
+  "axis_parts": {
+    "fit": [
+      "leg"
+    ],
+    "leg_shape": [
+      "leg"
+    ],
+    "rise": [
+      "waist"
+    ],
+    "length": [
+      "leg"
+    ],
+    "tuck": [
+      "waist"
+    ],
+    "waistband": [
+      "waist"
+    ]
+  }
+}

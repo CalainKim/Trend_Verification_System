@@ -1,0 +1,125 @@
+{
+  "checked": "2026-12-09",
+  "watchNode": "tops.neck.mock",
+  "search": {
+    "source": "Google Trends",
+    "query": "모크넥",
+    "scope": "한국 웹 검색 · 보관본",
+    "queryStart": "2022-01-01",
+    "queryEnd": "2026-12-06",
+    "weeks": [
+      ["2026-10-11", 0], ["2026-10-18", 0], ["2026-10-25", 77], ["2026-11-01", 0],
+      ["2026-11-08", 49], ["2026-11-15", 65], ["2026-11-22", 86], ["2026-11-29", 64]
+    ]
+  },
+  "references": [
+    {
+      "nodes": ["tops.neck.mock", "tops.neck.turtle"],
+      "path": "모크넥 · 터틀넥 대안 문의",
+      "links": ["tops.neck.mock", "tops.neck.turtle"],
+      "sources": [
+        {
+          "source": "디시 남자패션", "section": "https://gall.dcinside.com/mgallery/board/lists/?id=mf",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=mf&no=366660",
+          "document": "dcinside:mf:366660", "date": "2022-12-27", "role": "착용감 문의",
+          "claim": "목이 예민한 작성자가 터틀넥 코디 분위기를 유지하면서 덜 거슬리는 대안을 찾음",
+          "quote": "대신 모크넥을 사려는데",
+          "comments": "게시물에 댓글 10개가 표시되지만 검색 도구에서 댓글 본문은 미확보"
+        }
+      ]
+    },
+    {
+      "nodes": ["tops.neck.mock", "brand:유니클로", "finish.brushed"],
+      "path": "모크넥 · 유니클로 U 브러시드 모크넥",
+      "links": ["tops.neck.mock", "brand:유니클로", "finish.brushed"],
+      "sources": [
+        {
+          "source": "디시 남자패션", "section": "https://gall.dcinside.com/mgallery/board/lists/?id=mf",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=mf&no=777795",
+          "document": "dcinside:mf:777795", "date": "2024-10-25", "role": "시착·구매 후기",
+          "claim": "유니클로 U 브러시드 모크넥을 시착하고 촉감·핏·색을 좋게 평가해 구매함",
+          "quote": "탄탄하고, 촉감 너무 좋고, 핏 괜찮고, 컬러 이쁘고 해서 샀고",
+          "comments": "게시물에 댓글 16개가 표시되지만 검색 도구에서 댓글 본문은 미확보"
+        }
+      ]
+    },
+    {
+      "nodes": ["tops.neck.mock", "expression:주우재", "brand:타미힐피거", "tops.closure.half_zip", "tops.knit"],
+      "path": "주우재 → 타미힐피거 케이블 니트 → 모크넥 · 반집업",
+      "links": ["expression:주우재", "brand:타미힐피거", "tops.closure.half_zip"],
+      "qualification": "착장 서비스가 방송 348회 30분 54초의 제품을 식별했습니다. MBC에서 방영일을 확인했고, 상품 상세의 품번 T12G7KPO130MT1Z00과 일치합니다.",
+      "sources": [
+        {
+          "source": "톺톺 방송 착장", "section": "https://toftof.kr/videos/hangout-with-yoo-wavve",
+          "url": "https://toftof.kr/videos/hangout-with-yoo-wavve?ep=348%ED%9A%8C",
+          "document": "toftof:hangout:348:30m54s", "date": "2026-10-17", "role": "착장 서비스의 모델 식별",
+          "claim": "주우재의 348회 착장을 타미힐피거 제품으로 식별. 날짜는 MBC 방송일",
+          "quote": "클래식 코튼 케이블 모크넥 하프 집업 (T12G7KPO130MT1Z00)",
+          "dateSource": "https://m.imbc.com/VOD/VodView?broadcastID=1004711101370100004&progCode=1004711100000100000&type=Clip",
+          "productSource": "https://www.eqlstore.com/product/GM0026081493218/detail?promtSn=16794",
+          "comments": "공개 착장 식별 페이지의 본문만 확인"
+        }
+      ]
+    },
+    {
+      "nodes": ["tops.neck.mock", "expression:김유정", "tops.knit"],
+      "path": "김유정 → 포츠 인터내셔널 반소매 니트 톱 → 모크넥",
+      "links": ["expression:김유정", "tops.knit"],
+      "sources": [
+        {
+          "source": "얼루어 코리아 화보", "section": "https://www.allurekorea.com/",
+          "url": "https://www.allurekorea.com/2026/07/20/red-reverie-%EA%B9%80%EC%9C%A0%EC%A0%95/",
+          "document": "allure:20260720:red-reverie", "date": "2026-07-20", "role": "화보의 착장 설명",
+          "claim": "화보에서 김유정이 입은 포츠 인터내셔널 제품을 모크넥 반소매 니트 톱으로 표기",
+          "quote": "모크넥 하프 슬리브 니트 톱과 플라워 미디스커트는 포츠 인터내셔널",
+          "comments": "화보의 의상 크레디트 확인"
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    {"id": "expression:김유정", "label": "김유정", "type": "person", "forms": ["김유정"]},
+    {"id": "brand:타미힐피거", "label": "타미힐피거", "type": "brand", "forms": ["타미힐피거", "타미 힐피거", "TOMMY HILFIGER"]}
+  ],
+  "background": [
+    {"source": "무신사 에디션", "url": "https://www.musinsa.com/content/1564799461728550385", "note": "르아브·패션플래닛 협업의 울 블렌드 모크넥 니트. 겨울 소재·단품 코디의 참고"},
+    {"source": "어미새 패션 쇼핑 정보", "url": "https://eomisae.co.kr/fs/213521542", "note": "2026-11-28 유니클로 모크넥 할인 글 후보. 원문이 HTTP 403을 반환해 본문과 댓글 미확보"}
+  ],
+  "threads": [
+    {"day": "2026-12-02", "posts": [
+      "터틀넥 니트 입으면 턱 긁혀서 못 버티겠더라. 모크넥 니트는 목 어디까지 올라옴?",
+      "나는 모크넥이 편했음. 니트는 터틀넥 입으면 접힌 데가 자꾸 살에 닿아서 못 입겠더라.",
+      "나는 모크넥도 답답함. 사이즈 작으면 목에 붙는 건 똑같더라. 목둘레 실측부터 봐."
+    ]},
+    {"day": "2026-12-03", "posts": [
+      "유니클로 브러시드 모크넥 티셔츠는 촉감이 부드러워서 좋았음. 니트 까슬한 거 못 입는 편이라 이건 손이 가네.",
+      "유니클로 모크넥 티셔츠 소매는 괜찮은데 목 늘어날까 봐 고민됨. 세탁해 본 사람?",
+      "목에 힘 있는 모크넥은 예쁨. 티셔츠도 넥 늘어지면 그냥 라운드넥처럼 보이더라."
+    ]},
+    {"day": "2026-12-04", "posts": [
+      "놀뭐 348회 주우재가 입은 타미힐피거 모크넥 반집업 니트 봤는데 저 정도 목 높이 깔끔하네.",
+      "반집업 니트 지퍼 조금만 내리면 셔츠 카라 보이는 게 좋음. 다 잠가 입을 거면 그냥 모크넥 니트 삼.",
+      "반집업 니트 샀는데 이 모크넥은 불편함. 지퍼 끝이 목에 닿는 거 사진으론 몰랐음."
+    ]},
+    {"day": "2026-12-05", "posts": [
+      "코트 안에 모크넥 니트를 이너로 추천함. 터틀넥처럼 접히는 데가 없어 깔끔해.",
+      "코트랑 맞출 거면 모크넥 니트는 얇은 거. 두꺼운 건 단추 잠그면 팔부터 답답함.",
+      "저는 모크넥이 좋더라고요. 니트 위에 재킷 걸쳤다가 실내에서 벗어도 목이 허전해 보이지 않아서요."
+    ]},
+    {"day": "2026-12-06", "posts": [
+      "얼루어 김유정 화보에 나온 모크넥 반소매 니트 톱 봄. 목만 살짝 올라온 게 예쁨.",
+      "반팔 모크넥 니트는 저런 화보에서 예쁜데 겨울엔 팔 추워서 저는 못 입겠어요.",
+      "반소매 모크넥 니트는 재킷 안에 입기 괜찮음. 소매가 안 겹쳐서 편해."
+    ]},
+    {"day": "2026-12-07", "posts": [
+      "모크넥 니트 두 개 입어봤는데 울 혼방은 목이 따가워서 내려놓음. 면 모크넥이 내 피부엔 편했어.",
+      "나는 모크넥이 따가웠음. 울 니트라 그런가 싶어서 면 혼방으로 다시 보는 중.",
+      "모크넥 니트 목 높이 3cm랑 5cm 차이 큼? 목 짧아서 매장 가서 둘 다 입어봐야 하나."
+    ]},
+    {"day": "2026-12-08", "posts": [
+      "모크넥 니트 반집업 이거 지퍼 열면 깔끔한데 끝까지 잠그니까 턱에 걸림. 딱 중간까지만 올려 입을 듯.",
+      "주우재 타미힐피거 모크넥 반집업 니트 조합 예쁜 건 알겠는데 난 케이블 짜임보다 무지 쪽이 더 좋더라.",
+      "반폴라 티셔츠 얇은 걸로 갈아탔음. 터틀넥 니트는 출퇴근 때 덥고, 이건 사무실에서 입기 편함."
+    ]}
+  ]
+}

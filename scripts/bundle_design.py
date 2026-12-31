@@ -449,6 +449,11 @@ def bundle(html: str, assets: Path) -> tuple[str, dict]:
             print(f"  경고. {src} 가 없다. 태그를 남긴다")
             return m.group(0)
         stats["js"] += 1
+        # The design runtime parses helmet content as a template. Keep JS tokens
+        # intact when it copies these script elements into the document head.
+        if m.string.rfind("<helmet>",0,m.start()) > m.string.rfind("</helmet>",0,m.start()):
+            encoded = base64.b64encode(f.read_bytes()).decode("ascii")
+            return f'<script src="data:text/javascript;charset=utf-8;base64,{encoded}"></script>'
         # </script> 가 글자로 들어 있으면 거기서 태그가 닫힌다.
         body = f.read_text(encoding="utf-8").replace("</script>", "<\\/script>")
         return f"<script>\n{hide_dc_markers(body)}\n</script>"
@@ -669,6 +674,8 @@ def main(argv=None) -> int:
     ap.add_argument("--assets", type=Path, required=True,
                     help="support.js 와 _ds 가 있는 폴더")
     ap.add_argument("-o", "--out", type=Path, required=True)
+    ap.add_argument("--external-images", action="store_true",
+                    help="로컬 웹 미리보기에서 상품 사진을 원래 주소로 로드")
     ap.add_argument("--relay", action="store_true",
                     help="중계 배포판을 만든다. 키를 넣지 않고 같은 출처의 "
                          f"{RELAY_ENDPOINT} 를 부른다. Cloudflare Pages 배포용이다")
@@ -706,7 +713,9 @@ def main(argv=None) -> int:
     shim = RELAY_SHIM if args.relay else BROWSER_SHIM
     note = RELAY_NOTE if args.relay else OFFLINE_NOTE
     html, n_err = soften_llm(html, shim, note)
-    html, n_img = inline_remote_images(html)
+    n_img = 0
+    if not args.external_images:
+        html, n_img = inline_remote_images(html)
     html, n_dot = strip_middle_dot(html)
     # 아래 셋은 가운뎃점 치환 뒤에 와야 한다. Babel 은 3MB 짜리 압축 코드라
     # 거기에 가운뎃점이 한 글자라도 있으면 치환이 코드를 망가뜨린다.
